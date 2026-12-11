@@ -107,6 +107,90 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 .cmpcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
 .cmpcols select{font:inherit;width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;margin-bottom:8px}
 @media(max-width:720px){.cmpcols{grid-template-columns:1fr}.srleft{flex:1 1 100%}.statrow{grid-template-columns:96px 1fr 70px}}
+
+/* ===== MENU REFAIT : EN-TÊTE, PROFIL, ANIMATIONS ===== */
+#menu{max-width:1080px;margin:0 auto;text-align:center}
+.mhead{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px;margin:0 -6px}
+.mhead .logo{font-size:1.25rem;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+.mhead .logo span{background:linear-gradient(90deg,#e5484d,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.profilchip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;transition:border-color .15s,transform .15s;font:inherit;color:inherit}
+.profilchip:hover{border-color:var(--ac);transform:translateY(-1px)}
+.profilchip .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e5484d33,#f59e0b33);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.profilchip .pn{font-weight:700;font-size:.9rem;line-height:1.1;text-align:left}
+.profilchip .pt{font-size:.68rem;opacity:.65;text-align:left}
+.hpills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;white-space:nowrap}
+#tabs{margin-top:12px}
+.tabs .tb{transition:transform .12s,background .15s,color .15s,border-color .15s}
+.tabs .tb:active{transform:scale(.95)}
+.tab{animation:tabin .28s ease both}
+@keyframes tabin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card,.vcard,.tcard{animation:popin .3s ease both}
+@keyframes popin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#modal .mbox,#sroom .srbox,#cmp .srbox,.sdlgbox{animation:popin .22s ease both}
+body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
+
+/* Boutique */
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:8px 14px;max-width:980px;margin:0 auto}
+.shopitem{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;transition:transform .15s,border-color .15s}
+.shopitem:hover{border-color:var(--ac);transform:translateY(-2px)}
+.shopitem .si-ico{font-size:1.8rem}
+.shopitem b{display:block;margin:4px 0 2px}
+.shopitem small{opacity:.7;display:block;line-height:1.35;min-height:2.6em}
+.shopitem .si-buy{margin-top:8px;width:100%}
+.shopitem.owned{border-color:#22c55e}
+
+/* Stats */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:8px 14px;max-width:980px;margin:0 auto}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.scard .v{font-size:1.25rem;font-weight:800}
+.scard .l{font-size:.72rem;opacity:.65;margin-top:2px}
+
+/* Historique & classement */
+.histlist{max-width:640px;margin:0 auto;padding:8px 14px;display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;text-align:left;font-size:.85rem}
+.hrow .hm{font-size:1.2rem}
+.hrow .ht{flex:1}
+.hrow .hv{font-weight:800;white-space:nowrap}
+.lbtable{max-width:640px;margin:0 auto;padding:8px 14px}
+.lbrow{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:.88rem;text-align:left}
+.lbrow .rk{width:2em;font-weight:800}
+.lbrow .nm{flex:1}
+.lbrow .sc{font-weight:800}
+
+/* Carte du monde */
+#mapcv{width:min(92vw,420px);height:auto;border-radius:16px;border:1px solid var(--line);background:#20303f;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.maplegend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.78rem;opacity:.85;margin-top:6px}
+
+/* Paramètres */
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-width:560px;margin:8px auto;text-align:left;flex-wrap:wrap}
+.setrow b{font-size:.9rem}
+.setrow small{display:block;opacity:.65;font-size:.75rem}
+#pseudoIn{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;width:150px}
+.avgrid{display:flex;gap:6px;flex-wrap:wrap;max-width:560px;margin:6px auto}
+.avopt{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.2rem;cursor:pointer;padding:0;transition:transform .12s,border-color .12s}
+.avopt.act{border-color:var(--ac);transform:scale(1.12)}
+
+/* Tutoriel */
+#tuto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30;align-items:center;justify-content:center;padding:16px}
+.tutbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%;text-align:center;animation:popin .25s ease both}
+.tutbox .ti{font-size:2.6rem;margin:6px 0}
+.tutbox .td{font-size:.95rem;opacity:.85;min-height:3.2em;line-height:1.45}
+.tutdots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.tutdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.tutdots i.act{background:var(--ac);transform:scale(1.25)}
+
+@media(max-width:640px){
+  .mhead{padding:8px 10px;gap:8px}
+  .mhead .logo{font-size:1.05rem}
+  .profilchip .pt{display:none}
+  .hpill{font-size:.72rem;padding:4px 9px}
+  h1{font-size:1.7rem;margin-top:14px}
+  .menu{gap:10px;padding:8px 10px}
+  .card{width:min(100%,250px);padding:14px}
+  .shopgrid,.statgrid{padding:6px 8px;gap:8px}
+  .top-btns{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -116,13 +200,29 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 </div>
 
 <div id="menu">
-  <h1>🏁 <span>calcul.com</span></h1>
+  <div class="mhead">
+    <div class="logo">🏁 <span>calcul.com</span></div>
+    <button class="profilchip" onclick="openProfilEdit()" title="Modifier mon profil">
+      <span class="av" id="hAv">🏎️</span>
+      <span><span class="pn" id="hPseudo">Pilote</span><br><span class="pt" id="hTitle">Nouveau pilote</span></span>
+    </button>
+    <div class="hpills">
+      <span class="hpill">💰 <span id="hCred">0</span></span>
+      <span class="hpill">⭐ Niv. <span id="hLvl">1</span></span>
+    </div>
+  </div>
+  <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
   <p class="sub">Jeux de conduite arcade</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
+    <button class="fbtn tb" data-t="boutique">🛒 Boutique</button>
+    <button class="fbtn tb" data-t="carte">🗺️ Carte</button>
     <button class="fbtn tb" data-t="ach">🏅 Succès</button>
-    <button class="fbtn tb" data-t="save">⚙️ Sauvegarde</button>
+    <button class="fbtn tb" data-t="stats">📊 Stats</button>
+    <button class="fbtn tb" data-t="hist">🏁 Historique</button>
+    <button class="fbtn tb" data-t="lb">🏆 Classement</button>
+    <button class="fbtn tb" data-t="save">⚙️ Paramètres</button>
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
   <div class="menu">
@@ -145,14 +245,57 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
   </div>
   <div id="pick"></div>
   <div id="stats" class="stat-box"></div>
-  </div><div class="tab" id="t-save" style="display:none"><p>
+  </div>
+  <div class="tab" id="t-boutique" style="display:none"><h2>🛒 Boutique</h2>
+  <p id="shopcred" style="font-weight:700"></p>
+  <div class="shopgrid" id="shopgrid"></div>
+  </div>
+  <div class="tab" id="t-carte" style="display:none"><h2>🗺️ Carte du monde</h2>
+  <p id="mapinfo" style="font-size:.85rem;opacity:.8"></p>
+  <canvas id="mapcv" width="680" height="680"></canvas>
+  <div class="maplegend"><span>🏘️ Villages</span><span>⛽ Stations</span><span>🔧 Garages</span><span>📍 Ta position</span><span>⭐ Étoiles</span></div>
+  </div>
+  <div class="tab" id="t-stats" style="display:none"><h2>📊 Statistiques générales</h2>
+  <div class="statgrid" id="statgrid"></div>
+  </div>
+  <div class="tab" id="t-hist" style="display:none"><h2>🏁 Historique des courses</h2>
+  <p style="font-size:.8rem;opacity:.7">Tes 20 dernières courses et parties.</p>
+  <div class="histlist" id="histlist"></div>
+  </div>
+  <div class="tab" id="t-lb" style="display:none"><h2>🏆 Classement</h2>
+  <p style="font-size:.8rem;opacity:.7;margin-bottom:0">Classements locaux de tes records. Les classements mondiaux entre joueurs arriveront avec le serveur en ligne.</p>
+  <div class="lbtable" id="lblist"></div>
+  </div>
+  <div class="tab" id="t-save" style="display:none"><h2>⚙️ Paramètres</h2>
+  <h2 style="font-size:.9rem;opacity:.7;margin-top:10px">Profil</h2>
+  <div class="setrow"><span><b>Pseudo</b><small>Affiché dans le menu</small></span><input id="pseudoIn" maxlength="16" placeholder="Pilote"></div>
+  <div class="avgrid" id="avgrid"></div>
+  <h2 style="font-size:.9rem;opacity:.7">Préférences</h2>
+  <div class="setrow"><span><b>Thème</b><small>Clair, sombre ou automatique</small></span><button class="btn sec" id="setTheme">🌓</button></div>
+  <div class="setrow"><span><b>Son</b><small>Effets sonores et moteur</small></span><button class="btn sec" id="setSound">🔊</button></div>
+  <div class="setrow"><span><b>Animations</b><small>Transitions du menu (désactive si le jeu rame)</small></span><button class="btn sec" id="setAnim">✨</button></div>
+  <div class="setrow"><span><b>Tutoriel</b><small>Revoir le guide du nouveau joueur</small></span><button class="btn sec" id="setTuto">▶ Revoir</button></div>
+  <h2 style="font-size:.9rem;opacity:.7">Sauvegarde</h2>
+  <p>
     <button class="btn sec" id="expBtn" style="font-size:.8rem">💾 Copier ma sauvegarde</button>
     <button class="btn sec" id="impBtn" style="font-size:.8rem">📥 Importer</button>
     <button class="btn sec" id="rst" style="opacity:.7;font-size:.8rem">Effacer ma progression</button>
   </p>
   </div><div class="tab" id="t-ach" style="display:none"><h2>Succès <span id="achn"></span></h2>
   <div id="ach"></div></div>
-  <footer>Ta progression est sauvegardée sur cet appareil.</footer>
+  <footer>Ta progression est sauvegardée sur cet appareil. Sauvegarde en ligne multi-appareils : bientôt !</footer>
+</div>
+
+<!-- Tutoriel nouveau joueur -->
+<div id="tuto">
+  <div class="tutbox">
+    <h2 style="margin:0" id="tutTitle">Bienvenue !</h2>
+    <div class="ti" id="tutIco">👋</div>
+    <div class="td" id="tutDesc"></div>
+    <div class="tutdots" id="tutDots"></div>
+    <button class="btn" id="tutNext">Suivant →</button>
+    <button class="btn sec" id="tutSkip" style="font-size:.8rem">Passer</button>
+  </div>
 </div>
 
 <!-- Modale choix du circuit -->
@@ -230,7 +373,7 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{}},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{}},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -239,6 +382,12 @@ try{
     SV.ach=(r.ach&&typeof r.ach==='object')?r.ach:{};
     SV.stat=(r.stat&&typeof r.stat==='object')?r.stat:{};
     SV.cols=(r.cols&&typeof r.cols==='object')?r.cols:{};
+    SV.profil=(r.profil&&typeof r.profil==='object')?{pseudo:String(r.profil.pseudo||'Pilote').slice(0,16),avatar:String(r.profil.avatar||'🏎️').slice(0,4)}:{pseudo:'Pilote',avatar:'🏎️'};
+    SV.title=String(r.title||'').slice(0,24);
+    SV.hist=Array.isArray(r.hist)?r.hist.slice(0,20):[];
+    SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
+    SV.tuto=r.tuto?1:0;
+    SV.anim=r.anim===0?0:1;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
@@ -258,7 +407,7 @@ document.getElementById('themeBtn').onclick=()=>{
 applyTheme();
 
 let NOSAVE=false;
-function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}}
+function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}}
 function st(k){return SV.stat[k]||0}
 function inc(k,n){SV.stat[k]=(SV.stat[k]||0)+(n||1)}
 function stMax(k,v){if(v>(SV.stat[k]||0))SV.stat[k]=v}
@@ -565,7 +714,7 @@ function upd(){
   document.getElementById('xp').innerHTML='XP : <b>'+Math.floor(SV.xp)+'</b>'+(nx?' • prochain : '+nx.n+' à '+nx.at+' XP':' • tous les véhicules XP débloqués 🏆')+'<div class="bar"><i style="width:'+(nx?Math.min(100,100*(SV.xp-pv)/(nx.at-pv)):100)+'%"></i></div>Record Autoroute : '+best.auto+(bestLapAny?' • Meilleur tour : '+bestLapAny.toFixed(2)+' s':'')+'<br><small style="opacity:.7">🏁 '+st('runs')+' parties • 🏆 '+st('wins')+' victoires • 📦 '+st('del')+' livraisons • 💥 '+st('crash')+' accidents</small>';
   const q=mine.ss,s6=stats6(mine),activeCol=getCarCol(mine);
   const bar=(lbl,frac,val)=>'<div class="statrow"><span>'+lbl+'</span><div class="statbar"><i style="width:'+Math.round(Math.max(0,Math.min(1,frac))*100)+'%"></i></div><span style="text-align:right">'+val+'</span></div>';
-  const swatches=PALETTE.map(c=>`<button class="cswatch${c===activeCol?' act':''}" style="background:${c}" data-col="${c}" title="Peinture"></button>`).join('');
+  const swatches=palAll().map(c=>`<button class="cswatch${c===activeCol?' act':''}" style="background:${c}" data-col="${c}" title="Peinture"></button>`).join('');
   document.getElementById('stats').innerHTML=
     '<div style="font-weight:700;font-size:1.05rem;margin-bottom:4px">'+mine.n+' <span class="srbadge">'+CAT_NAME[carCat(mine)]+'</span></div>'+
     bar('⚡ Vitesse max',s6.vmax/320,s6.vmax+' km/h')+
@@ -668,7 +817,7 @@ function renderSrPanel(){
   if(srTab==='col'){
     const cur=getCarCol(srCar);
     pn.innerHTML='<span style="font-size:.75rem;opacity:.7;width:100%">Peinture (gratuite) :</span>'+
-      PALETTE.map(c=>'<button class="cswatch'+(c===cur?' act':'')+'" data-col="'+c+'" style="background:'+c+'" title="Peindre"></button>').join('');
+      palAll().map(c=>'<button class="cswatch'+(c===cur?' act':'')+'" data-col="'+c+'" style="background:'+c+'" title="Peindre"></button>').join('');
     pn.querySelectorAll('.cswatch').forEach(b=>{
       b.onclick=()=>{SV.cols[st]=b.dataset.col;save();renderShowroom();snd('pick')};
     });
@@ -777,7 +926,7 @@ document.getElementById('sok').onclick=()=>{
 let armed=0;
 document.getElementById('rst').onclick=function(){
   if(!armed){armed=1;this.textContent='Sûr ? Clique encore pour tout effacer';setTimeout(()=>{armed=0;this.textContent='Effacer ma progression'},4000)}
-  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{}};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd()}
+  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};SV.hist=[];SV.shop={};SV.title='';SV.tuto=0;syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{}};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd();showTuto()}
 };
 
 /* ===== DESSIN DES VEHICULES (GRAPHISMES ENRICHIS) ===== */
@@ -1790,11 +1939,263 @@ function aventure(){
 }
 
 upd();
+
+/* ===== EN-TÊTE, PROFIL, HISTORIQUE, BOUTIQUE, CARTE, STATS, CLASSEMENT, PARAMÈTRES, TUTO ===== */
+function renderHeader(){
+  const p=SV.profil||{pseudo:'Pilote',avatar:'🏎️'};
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('hAv',p.avatar);set('hPseudo',p.pseudo);set('hPseudo2',p.pseudo);
+  set('hTitle',SV.title||'Nouveau pilote');
+  set('hCred',(SV.credits||0).toLocaleString('fr-FR'));
+  set('hLvl',Math.floor((SV.xp||0)/150)+1);
+}
+function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
+
+function addHist(mode,info){
+  SV.hist=SV.hist||[];
+  SV.hist.unshift(Object.assign({t:Date.now(),m:mode},info||{}));
+  if(SV.hist.length>20)SV.hist.length=20;
+  save();
+}
+const HIST_META={auto:{ico:'🚗',n:'Autoroute'},circuit:{ico:'🏎️',n:'Circuit'},aventure:{ico:'🌍',n:'Aventure'}};
+
+/* ---- Boutique ---- */
+const PREMIUM_COLS=[
+  {id:'gold',n:'Or métallisé',c:'#d4af37',price:600},
+  {id:'titan',n:'Titane brossé',c:'#8f9aa6',price:600},
+  {id:'neon',n:'Rose néon',c:'#ff2fb3',price:700},
+  {id:'acid',n:'Vert acide',c:'#a3ff12',price:700},
+  {id:'glacier',n:'Bleu glacier',c:'#9adcff',price:700},
+  {id:'royal',n:'Pourpre royal',c:'#7b2ff7',price:800}
+];
+const SHOP_TITLES=[
+  {id:'roi',n:'Roi de la Route',price:1500},
+  {id:'faucon',n:'Faucon du Bitume',price:2500},
+  {id:'legende',n:'Légende Vivante',price:5000}
+];
+const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',faucon:'Faucon du Bitume',legende:'Légende Vivante'};
+function palAll(){return PALETTE.concat((SV.shop&&SV.shop.cols||[]).map(id=>(PREMIUM_COLS.find(p=>p.id===id)||{}).c).filter(Boolean))}
+
+function renderShop(){
+  document.getElementById('shopcred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
+  const g=document.getElementById('shopgrid');g.innerHTML='';
+  SV.shop.cols=SV.shop.cols||[];SV.shop.titles=SV.shop.titles||[];
+  function item(ico,name,desc,price,owned,act,ownedTxt){
+    const d=document.createElement('div');d.className='shopitem'+(owned?' owned':'');
+    d.innerHTML='<div class="si-ico">'+ico+'</div><b>'+name+'</b><small>'+desc+'</small>';
+    const btn=document.createElement('button');btn.className='btn si-buy'+(owned?' sec':'');
+    btn.textContent=owned?(ownedTxt||'✓ Acquis'):price+' 💰';btn.disabled=owned;
+    btn.onclick=act;d.appendChild(btn);g.appendChild(d);
+  }
+  PREMIUM_COLS.forEach(c=>item('🎨','Peinture '+c.n,'Couleur premium pour tous tes véhicules (dans le garage et le showroom).',c.price,SV.shop.cols.includes(c.id),()=>{
+    if((SV.credits||0)<c.price){toast('❌ Pas assez de crédits !');snd('fail');return}
+    SV.credits-=c.price;SV.shop.cols.push(c.id);save();renderShop();upd();snd('win');toast('🎨 Peinture '+c.n+' débloquée !');
+  }));
+  SHOP_TITLES.forEach(t=>item('👑','Titre : '+t.n,'Un titre prestige affiché sous ton pseudo dans le menu.',t.price,SV.shop.titles.includes(t.id),()=>{
+    if((SV.credits||0)<t.price){toast('❌ Pas assez de crédits !');snd('fail');return}
+    SV.credits-=t.price;SV.shop.titles.push(t.id);SV.title=t.id;save();renderShop();renderHeader();snd('win');toast('👑 Titre « '+t.n+' » équipé !');
+  },'✓ Acquis — clique'));
+  item('📦','Caisse mystère','Une récompense aléatoire : crédits (x0,5 à x4), XP, ou une peinture premium !',750,false,()=>{
+    if((SV.credits||0)<750){toast('❌ Pas assez de crédits !');snd('fail');return}
+    SV.credits-=750;
+    const r=Math.random();
+    if(r<.55){const amt=Math.round(375+Math.random()*2625);SV.credits+=amt;toast('📦 La caisse contient '+amt+' 💰 !');snd(amt>=1000?'win':'coin')}
+    else if(r<.8){const amt=Math.round(80+Math.random()*420);SV.xp+=amt;syncOwned();toast('📦 La caisse contient '+amt+' XP !');snd('unlock')}
+    else{
+      const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
+      if(left.length){const c=left[Math.floor(Math.random()*left.length)];SV.shop.cols.push(c.id);toast('📦 Rare ! Peinture '+c.n+' débloquée !');snd('win')}
+      else{SV.credits+=1500;toast('📦 Toutes les peintures déjà acquises : +1 500 💰 !');snd('win')}
+    }
+    save();renderShop();upd();
+  },'Ouvrir');
+  // Équiper un titre déjà acquis
+  if(SV.shop.titles.length){
+    const d=document.createElement('div');d.className='shopitem owned';
+    d.innerHTML='<div class="si-ico">🏷️</div><b>Mes titres</b><small>Choisis le titre affiché sous ton pseudo.</small>';
+    const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
+    const titles=['',...SV.shop.titles];
+    titles.forEach(tid=>{
+      const b=document.createElement('button');b.className='chip'+(SV.title===tid?' act':'');
+      b.textContent=TITLE_NAME[tid]||'Aucun';
+      b.onclick=()=>{SV.title=tid;save();renderShop();renderHeader();snd('pick')};
+      wrap.appendChild(b);
+    });
+    d.appendChild(wrap);g.appendChild(d);
+  }
+}
+
+/* ---- Carte du monde ---- */
+const MAP_LANDMARKS=[
+  {name:'Bourg-Val',x:4800,y:4500,ico:'🏘️'},{name:'Port-Azuré',x:2500,y:3900,ico:'⚓'},
+  {name:'Oasis-Dunes',x:7500,y:7400,ico:'🏜️'},{name:'Sylve-Nord',x:6400,y:1700,ico:'🌲'},
+  {name:'Pic-Granit',x:1900,y:1900,ico:'⛰️'},{name:'Plage-Soleil',x:4200,y:8450,ico:'🏖️'}];
+const MAP_STATIONS=[[4760,4450],[1840,1840],[7800,2150],[7850,6600],[1920,7580]];
+const MAP_GARAGES=[[5600,1540],[4120,8320],[1420,5480],[8280,4120]];
+function drawWorldMap(){
+  const c=document.getElementById('mapcv'),g=c.getContext('2d'),S=680,WS=9600,k=S/WS;
+  g.clearRect(0,0,S,S);
+  g.fillStyle='#2c5282';g.fillRect(0,0,S,S);
+  g.fillStyle='#5fa35f';g.fillRect(0,0,S,S);
+  g.fillStyle='rgba(119,113,108,.5)';g.fillRect(0,0,3200*k,3000*k);
+  g.fillStyle='rgba(168,85,247,.25)';g.fillRect(5200*k,0,4400*k,3400*k);
+  g.fillStyle='#e2c792';g.fillRect(5600*k,5600*k,4000*k,3050*k);
+  g.fillStyle='#cde8f6';g.fillRect(6600*k,7600*k,3000*k,2000*k);
+  g.fillStyle='#3b82f6';g.globalAlpha=.6;g.fillRect(0,8600*k,S,1000*k);g.globalAlpha=1;
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;
+  g.beginPath();g.moveTo(1900*k,1900*k);g.quadraticCurveTo(3300*k,2900*k,4800*k,4500*k);g.quadraticCurveTo(6400*k,4000*k,7800*k,2150*k);g.stroke();
+  g.beginPath();g.moveTo(4800*k,4500*k);g.quadraticCurveTo(5200*k,6500*k,7500*k,7400*k);g.stroke();
+  g.beginPath();g.moveTo(2500*k,3900*k);g.quadraticCurveTo(1800*k,5600*k,1920*k,7580*k);g.stroke();
+  g.beginPath();g.moveTo(4800*k,4500*k);g.quadraticCurveTo(4400*k,6800*k,4200*k,8450*k);g.stroke();
+  g.font='bold 26px system-ui';g.textAlign='center';
+  MAP_LANDMARKS.forEach(l=>{g.font='30px system-ui';g.fillText(l.ico,l.x*k,l.y*k);g.font='bold 17px system-ui';g.fillStyle='#fff';g.fillText(l.name,l.x*k,l.y*k+22);g.fillStyle='#000'});
+  MAP_STATIONS.forEach(s=>g.fillText('⛽',s[0]*k,s[1]*k));
+  MAP_GARAGES.forEach(s=>g.fillText('🔧',s[0]*k,s[1]*k));
+  g.fillStyle='#fde047';g.font='bold 24px system-ui';g.fillText('⭐',8300*k,5350*k);g.fillText('⭐',2700*k,6600*k);g.fillText('⭐',6200*k,7600*k);
+  const A=SV.adv;
+  if(A&&A.x){
+    g.fillStyle='#fff';g.strokeStyle='#e5484d';g.lineWidth=4;
+    g.beginPath();g.arc(A.x*k,A.y*k,11,0,7);g.fill();g.stroke();
+    g.fillStyle='#000';
+  }
+  const mi=document.getElementById('mapinfo');
+  if(mi){
+    if(A&&A.expl&&A.expl.length){
+      const pct=Math.round(100*(A.expl.split('1').length-1)/A.expl.length);
+      mi.innerHTML='Exploration : <b>'+pct+' %</b> • 📦 '+(A.del||0)+' livraisons • ⭐ '+(A.stars||0)+' étoiles'+(A.x?' • ta position est marquée 📍':'');
+    }else mi.innerHTML='Lance le mode <b>Aventure</b> pour explorer ce monde géant de 9 600 × 9 600 : villages, stations, garages, radars et étoiles t\'attendent !';
+  }
+}
+
+/* ---- Stats ---- */
+function renderStats(){
+  const g=document.getElementById('statgrid');g.innerHTML='';
+  const rows=[
+    ['🏁',st('runs'),'Parties jouées'],['🏆',st('wins'),'Victoires en Circuit'],['🥈',st('podium'),'Podiums'],
+    ['💥',st('crash'),'Accidents'],['📦',st('del'),'Livraisons'],['🌟',st('stars'),'Étoiles'],
+    ['📸',st('radars'),'Radars (bientôt)'],['⚡',st('boost'),'Turbos utilisés'],['🐉',st('near'),'Frôlements'],
+    ['📣',st('horn'),'Klaxons'],['🛣️',best.auto,'Record Autoroute (pts)'],
+    ['⏱️',SV.best.lap?SV.best.lap.toFixed(2)+' s':'—','Meilleur tour (Ovale)'],
+    ['🚗',isOwned(mine)?mine.n:'—','Véhicule actuel'],['🏅',achCount()+'/'+ACH.length,'Succès'],
+    ['⭐','Niv. '+(Math.floor((SV.xp||0)/150)+1),'Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
+  ];
+  rows.forEach(r=>{const d=document.createElement('div');d.className='scard';d.innerHTML='<div class="v">'+r[1]+'</div><div class="l">'+r[2]+'</div>';g.appendChild(d)});
+}
+
+/* ---- Historique ---- */
+function renderHist(){
+  const l=document.getElementById('histlist');l.innerHTML='';
+  if(!(SV.hist||[]).length){l.innerHTML='<p style="opacity:.6">Aucune course pour le moment — lance ta première partie !</p>';return}
+  SV.hist.forEach(h=>{
+    const m=HIST_META[h.m]||{ico:'🎮',n:h.m};
+    const d=document.createElement('div');d.className='hrow';
+    const dt=new Date(h.t);
+    let val='',sub='';
+    if(h.m==='auto'){val=(h.score||0)+' pts';sub=h.rec?'🎉 Nouveau record !':''}
+    else if(h.m==='circuit'){val=h.time+' s';sub=(h.place===1?'🏆 Victoire':h.place+'e / 4')+' • '+(h.trn||'')}
+    else{val=Math.round((h.dur||0)/60)+' min';sub='📦 '+(h.del||0)+' • ⭐ '+(h.sta||0)}
+    d.innerHTML='<span class="hm">'+m.ico+'</span><span class="ht"><b>'+m.n+'</b><br><small style="opacity:.65">'+dt.toLocaleDateString('fr-FR')+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+(sub?' • '+sub:'')+'</small></span><span class="hv">'+val+'</span>';
+    l.appendChild(d);
+  });
+}
+
+/* ---- Classement ---- */
+function renderLb(){
+  const l=document.getElementById('lblist');l.innerHTML='';
+  const p=SV.profil||{pseudo:'Pilote',avatar:'🏎️'};
+  const head=t=>{const h=document.createElement('h2');h.style.cssText='font-size:.95rem;opacity:.75;margin:14px 0 4px;text-align:left';h.textContent=t;l.appendChild(h)};
+  head('🚗 Autoroute — top 10 de tes parties');
+  const autos=(SV.hist||[]).filter(h=>h.m==='auto').sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,10);
+  if(!autos.length)l.insertAdjacentHTML('beforeend','<p style="opacity:.6">Joue en Autoroute pour classer tes scores !</p>');
+  autos.forEach((h,i)=>l.insertAdjacentHTML('beforeend','<div class="lbrow"><span class="rk">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1))+'</span><span>'+p.avatar+'</span><span class="nm">'+p.pseudo+(h.rec?' • record !':'')+'</span><span class="sc">'+(h.score||0)+' pts</span></div>'));
+  head('🏎️ Circuit — tes records par tracé');
+  const tracks={oval:'🏟️ Ovale',gp:'🏎️ Grand Prix',desert:'🏜️ Canyon',ice:'❄️ Polaire'};
+  let any=false;
+  Object.keys(tracks).forEach(tid=>{
+    const v=(SV.best.laps||{})[tid];
+    if(v){any=true;l.insertAdjacentHTML('beforeend','<div class="lbrow"><span class="rk">🏁</span><span class="nm">'+tracks[tid]+'</span><span class="sc">'+v.toFixed(2)+' s</span></div>')}
+  });
+  if(!any)l.insertAdjacentHTML('beforeend','<p style="opacity:.6">Termine un tour sur un circuit pour enregistrer ton record !</p>');
+  head('🌍 Aventure — exploration');
+  const A=SV.adv;
+  if(A&&A.expl){const pct=Math.round(100*(A.expl.split('1').length-1)/A.expl.length);l.insertAdjacentHTML('beforeend','<div class="lbrow"><span class="rk">🗺️</span><span class="nm">Carte explorée</span><span class="sc">'+pct+' %</span></div>')}
+  else l.insertAdjacentHTML('beforeend','<p style="opacity:.6">Explore le monde en Aventure pour remplir ta carte !</p>');
+}
+
+/* ---- Paramètres ---- */
+const AVATARS=['🏎️','🚗','🚙','🏍️','🛻','👾','🦊','🐙','🤖','👑','🎩','⚡'];
+function renderSettings(){
+  document.getElementById('pseudoIn').value=(SV.profil||{}).pseudo||'Pilote';
+  const g=document.getElementById('avgrid');g.innerHTML='';
+  AVATARS.forEach(a=>{
+    const b=document.createElement('button');b.className='avopt'+((SV.profil||{}).avatar===a?' act':'');b.textContent=a;
+    b.onclick=()=>{SV.profil.avatar=a;save();upd();snd('pick')};
+    g.appendChild(b);
+  });
+  document.getElementById('setTheme').textContent=SV.theme==='dark'?'🌙 Sombre':SV.theme==='light'?'☀️ Clair':'🌓 Automatique';
+  document.getElementById('setSound').textContent=SV.mute?'🔇 Coupé':'🔊 Activé';
+  document.getElementById('setAnim').textContent=SV.anim?'✨ Activées':'⏸ Désactivées';
+}
+document.getElementById('pseudoIn').addEventListener('input',e=>{
+  SV.profil=SV.profil||{avatar:'🏎️'};
+  SV.profil.pseudo=e.target.value.slice(0,16)||'Pilote';
+  renderHeader();
+});
+document.getElementById('pseudoIn').addEventListener('change',()=>save());
+document.getElementById('setTheme').onclick=()=>{
+  SV.theme=SV.theme===''?'dark':SV.theme==='dark'?'light':'';applyTheme();save();renderSettings();
+};
+document.getElementById('setSound').onclick=()=>{
+  SV.mute=!SV.mute;muteIcon();if(SV.mute)engStop();else snd('beep');save();renderSettings();
+};
+document.getElementById('setAnim').onclick=()=>{
+  SV.anim=SV.anim?0:1;applyAnim();save();renderSettings();snd('pick');
+};
+document.getElementById('setTuto').onclick=()=>showTuto();
+function applyAnim(){document.body.classList.toggle('noanim',!SV.anim)}
+
+/* ---- Tutoriel ---- */
+const TUTO_STEPS=[
+  {t:'Bienvenue sur calcul.com !',i:'👋',d:'Je suis ton guide. Voici les 4 choses à savoir pour bien démarrer.'},
+  {t:'Choisis un mode de jeu',i:'🎮',d:'Autoroute pour l\'endurance, Circuit pour la course, Aventure pour explorer un monde ouvert géant.'},
+  {t:'Le garage & le showroom',i:'🚗',d:'Clique sur une voiture pour l\'ouvrir en grand, la tourner à 360°, la peindre, mettre des jantes, des ailerons et l\'améliorer.'},
+  {t:'Gagne des crédits',i:'💰',d:'Chaque partie rapporte des crédits (3 💰 par XP). Sers-t\'en pour acheter des véhicules, des peintures premium et ouvrir des caisses mystère à la boutique.'},
+  {t:'Suis ta progression',i:'📊',d:'Stats, historique des courses, records et carte du monde : tout est dans les onglets du menu. Bonne route !'}
+];
+let tutStep=0;
+function renderTuto(){
+  const s=TUTO_STEPS[tutStep];
+  document.getElementById('tutTitle').textContent=s.t;
+  document.getElementById('tutIco').textContent=s.i;
+  document.getElementById('tutDesc').textContent=s.d;
+  document.getElementById('tutDots').innerHTML=TUTO_STEPS.map((_,i)=>'<i class="'+(i===tutStep?'act':'')+'"></i>').join('');
+  document.getElementById('tutNext').textContent=tutStep>=TUTO_STEPS.length-1?'🏁 C\'est parti !':'Suivant →';
+}
+function showTuto(){tutStep=0;renderTuto();document.getElementById('tuto').style.display='flex'}
+function endTuto(){document.getElementById('tuto').style.display='none';SV.tuto=1;save()}
+document.getElementById('tutNext').onclick=()=>{if(tutStep>=TUTO_STEPS.length-1)endTuto();else{tutStep++;renderTuto();snd('pick')}};
+document.getElementById('tutSkip').onclick=endTuto;
+
+/* ---- Onglets : rendu à l'ouverture ---- */
 document.querySelectorAll('#tabs .tb').forEach(b=>{b.onclick=()=>{
   document.querySelectorAll('#tabs .tb').forEach(x=>x.classList.toggle('act',x===b));
   document.querySelectorAll('.tab').forEach(t=>{t.style.display=t.id==='t-'+b.dataset.t?'block':'none'});
+  const t=b.dataset.t;
+  if(t==='boutique')renderShop();
+  else if(t==='carte'){drawWorldMap()}
+  else if(t==='stats')renderStats();
+  else if(t==='hist')renderHist();
+  else if(t==='lb')renderLb();
+  else if(t==='save')renderSettings();
+  snd('pick');
 }});
+renderHeader();
+applyAnim();
+if(!SV.tuto)setTimeout(showTuto,600);
+
+let curMode=null,sessT0=0,sessDel0=0,sessSta0=0;
 function start(id){
+  curMode=id;sessT0=Date.now();
+  const A=SV.adv||{};sessDel0=A.del||0;sessSta0=A.stars||0;
   document.getElementById('menu').style.display='none';
   document.getElementById('game').style.display='block';
   document.getElementById('zoomBtn').style.display=id==='aventure'?'inline-block':'none';
@@ -1806,6 +2207,11 @@ function start(id){
 }
 function stop(){
   cancelAnimationFrame(raf);engStop();checkAch();save();upd();
+  if(curMode==='aventure'&&cur){
+    const A=SV.adv||{},dur=Date.now()-sessT0;
+    if(dur>60000)addHist('aventure',{dur:Math.round(dur/1000),del:Math.max(0,(A.del||0)-sessDel0),sta:Math.max(0,(A.stars||0)-sessSta0)});
+  }
+  curMode=null;cur=null;
   document.getElementById('game').style.display='none';
   document.getElementById('menu').style.display='block';
 }
@@ -1878,7 +2284,7 @@ function autoroute(){
           if(shield>0){
             shield=0;inv=45;e.kx=e.x>=px?5:-5;shk=10;spark(hx,hy,22,false,['#a855f7','#fff']);snd('hit');addFloat(px,470,'🛡️ BOUCLIER BRISÉ','#c084fc');
           }else if(lives>1){lives--;inv=90;e.kx=e.x>=px?4:-4;shk=14;spark(hx,hy,20,false);snd('hit')}
-          else{over=true;crashT=0;e.kx=e.x>=px?3:-3;shk=26;flash=8;spark(hx,hy,55,true);newRec=Math.floor(score)>startBest;inc('crash');inc('runs');stMax('score',Math.floor(score));stMax('lvl',lvl);best.auto=Math.max(best.auto,Math.floor(score));save();snd('crash');engStop();checkAch()}
+          else{over=true;crashT=0;e.kx=e.x>=px?3:-3;shk=26;flash=8;spark(hx,hy,55,true);newRec=Math.floor(score)>startBest;inc('crash');inc('runs');stMax('score',Math.floor(score));stMax('lvl',lvl);best.auto=Math.max(best.auto,Math.floor(score));addHist('auto',{score:Math.floor(score),rec:newRec});save();snd('crash');engStop();checkAch()}
         }
       }
      }
@@ -2060,6 +2466,7 @@ function circuit(){
           inc('races');inc('runs');
           if(place===1){inc('wins');inc('win_'+tr.id)}
           if(place<=2)inc('podium');
+          addHist('circuit',{time:+total.toFixed(2),place,trn:tr.name});
           save();snd(place===1?'win':'lap');engStop();checkAch();
         }
       }
