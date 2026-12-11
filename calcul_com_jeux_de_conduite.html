@@ -235,6 +235,82 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ==== Showroom, catégories & comparateur ==== */
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-btn, .sr-tab {
+    background: #0f172a; color: #cbd5e1; border: 1px solid rgba(148,163,184,.25);
+    border-radius: 999px; padding: 6px 14px; font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: .12s;
+  }
+  .cat-btn.on, .sr-tab.on {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff; border-color: #60a5fa;
+  }
+  .sr-card { max-width: 960px; text-align: left; gap: 12px; }
+  .sr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sr-badge {
+    font-size: 11px; background: #0f172a; border: 1px solid rgba(148,163,184,.3);
+    color: #cbd5e1; border-radius: 999px; padding: 3px 10px; font-weight: 700;
+  }
+  .sr-body { display: flex; gap: 18px; flex-wrap: wrap; }
+  .sr-left { flex: 0 0 320px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #srCv {
+    width: 320px; height: 320px; max-width: 100%;
+    background: radial-gradient(circle at 50% 42%, #24334d, #0b1120 72%);
+    border: 1px solid rgba(148,163,184,.25); border-radius: 20px;
+    cursor: grab; touch-action: none;
+  }
+  #srCv:active { cursor: grabbing; }
+  .sr-hint { font-size: 11px; color: #94a3b8; }
+  .sr-right { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 10px; }
+  .sr-desc { font-size: 13px; color: #cbd5e1; }
+  .sr-price { font-size: 16px; font-weight: 800; color: #facc15; }
+  .sr-kv { font-size: 12px; color: #94a3b8; }
+  .sr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sr-actions:empty { display: none; }
+  .stat-row {
+    display: grid; grid-template-columns: 116px 1fr 82px; gap: 8px;
+    align-items: center; font-size: 12px; color: #cbd5e1;
+  }
+  .stat-bar {
+    height: 9px; background: #0f172a; border-radius: 99px; overflow: hidden;
+    border: 1px solid rgba(148,163,184,.2);
+  }
+  .stat-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7); border-radius: 99px; }
+  .sr-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sr-panel {
+    background: #0f172a; border: 1px solid rgba(148,163,184,.2); border-radius: 14px;
+    padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 58px;
+  }
+  .shop-dot {
+    width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25);
+    cursor: pointer; transition: .12s; padding: 0;
+  }
+  .shop-dot.on { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 3px rgba(56,189,248,.5); }
+  .shop-chip {
+    background: #1e293b; border: 1px solid rgba(148,163,184,.3); color: #e2e8f0;
+    border-radius: 12px; padding: 8px 12px; font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: .12s;
+  }
+  .shop-chip.on { border-color: #22c55e; background: rgba(20,83,45,.4); }
+  .up-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    width: 100%; font-size: 13px; color: #e2e8f0; flex-wrap: wrap;
+  }
+  .up-pips { letter-spacing: 2px; color: #facc15; }
+  .shop-select {
+    background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 10px;
+    padding: 8px; font-family: inherit; width: 100%; margin-bottom: 8px;
+  }
+  .m-btn.warn { background: linear-gradient(135deg, #f97316, #ea580c); }
+  .m-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .cmp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) {
+    .cmp-cols { grid-template-columns: 1fr; }
+    .sr-left { flex: 1 1 100%; }
+    .stat-row { grid-template-columns: 96px 1fr 70px; }
+  }
 </style>
 </head>
 <body>
@@ -252,6 +328,7 @@
       </div>
       <div class="stats-pill">
         <div class="pill">⭐ Niveau <span id="uiLvl">1</span> (<span id="uiXp">0</span> XP)</div>
+        <div class="pill">💰 <span id="uiCred">0</span> crédits</div>
         <div class="pill">🏆 Missions <span id="uiDel">0</span></div>
         <div class="pill">🌟 Étoiles <span id="uiStars">0</span></div>
         <button class="btn-snd" id="btnAch">🏅 Succès (<span id="uiAchCnt">0</span>/12)</button>
@@ -322,9 +399,11 @@
     <div id="tabGarage" class="tab-pane">
       <div class="garage-box">
         <div class="garage-head">
-          <div class="sec-title">🚘 Garage &amp; Peinture (<span id="uiCarsCnt">35</span> voitures)</div>
+          <div class="sec-title">🚘 Garage (<span id="uiCarsCnt">35</span> voitures) — <span id="uiGarCred">0</span> 💰</div>
           <div class="colors" id="colorPicker"></div>
         </div>
+        <div class="cat-bar" id="catBar"></div>
+        <p style="font-size:12px;color:#94a3b8;margin:0;">Clique sur une voiture pour ouvrir son <strong style="color:#facc15;">showroom</strong> : fiche détaillée, prix, peinture, jantes, ailerons et améliorations.</p>
         <div class="cars-grid" id="carsGrid"></div>
       </div>
     </div>
@@ -435,6 +514,52 @@
   </div>
 </div>
 
+<!-- Showroom véhicule -->
+<div id="showroom" class="modal">
+  <div class="modal-card sr-card">
+    <div class="sr-head">
+      <div>
+        <h2 id="srName" style="text-align:left">Véhicule</h2>
+        <span class="sr-badge" id="srCat"></span>
+      </div>
+      <button class="m-btn sec" id="srClose">✕ Fermer</button>
+    </div>
+    <div class="sr-body">
+      <div class="sr-left">
+        <canvas id="srCv" width="640" height="640"></canvas>
+        <div class="sr-hint">🖱️ Glisse pour faire tourner le véhicule à 360°</div>
+      </div>
+      <div class="sr-right">
+        <div class="sr-desc" id="srDesc"></div>
+        <div class="sr-price" id="srPrice"></div>
+        <div class="sr-kv" id="srState"></div>
+        <div class="sr-actions" id="srActions"></div>
+        <div id="srStats"></div>
+      </div>
+    </div>
+    <div class="sr-tabs" id="srTabs"></div>
+    <div class="sr-panel" id="srPanel"></div>
+  </div>
+</div>
+
+<!-- Comparateur de véhicules -->
+<div id="cmpModal" class="modal">
+  <div class="modal-card">
+    <h2>⚖️ Comparateur</h2>
+    <div class="cmp-cols">
+      <div>
+        <select id="cmpA" class="shop-select"></select>
+        <div id="cmpAStats"></div>
+      </div>
+      <div>
+        <select id="cmpB" class="shop-select"></select>
+        <div id="cmpBStats"></div>
+      </div>
+    </div>
+    <div class="modal-btns"><button class="m-btn sec" id="cmpClose">Fermer</button></div>
+  </div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -466,6 +591,7 @@
   function gain(pts) {
     const prevLvl = getLevel();
     SV.xp = (SV.xp || 0) + pts;
+    SV.credits = (SV.credits || 0) + Math.max(1, Math.round(pts * 3));
     save();
     if (getLevel() > prevLvl) {
       toast(`🎉 Niveau ${getLevel()} atteint !`);
@@ -473,7 +599,7 @@
   }
 
   function getCarCol(car) {
-    return SV.col || (car && car.col) || '#ef4444';
+    return (car && SV.carCols && SV.carCols[car.id]) || SV.col || (car && car.col) || '#ef4444';
   }
 
   let audioCtx = null;
@@ -539,6 +665,13 @@
     xp: 0,
     sel: 'car_01',
     col: null,
+    credits: 1500,
+    owned: ['car_01'],
+    carCols: {},
+    rims: {},
+    spoil: {},
+    tune: {},
+    migSR: false,
     bestHw: 0,
     ach: [],
     adv: {
@@ -619,6 +752,88 @@
     desc: sp[6]
   }));
   const CAR_BY_ID = new Map(CARS.map(c => [c.id, c]));
+
+  // Migration showroom : les voitures déjà débloquées par XP deviennent possédées,
+  // la couleur globale devient une couleur personnalisée pour le véhicule sélectionné.
+  if (!SV.migSR) {
+    SV.carCols = (SV.carCols && typeof SV.carCols === 'object') ? SV.carCols : {};
+    if (SV.col) SV.carCols[SV.sel] = SV.col;
+    SV.rims = (SV.rims && typeof SV.rims === 'object') ? SV.rims : {};
+    SV.spoil = (SV.spoil && typeof SV.spoil === 'object') ? SV.spoil : {};
+    SV.tune = (SV.tune && typeof SV.tune === 'object') ? SV.tune : {};
+    SV.owned = CARS.filter(c => SV.xp >= c.req).map(c => c.id);
+    if (!SV.owned.includes('car_01')) SV.owned.unshift('car_01');
+    SV.credits = Math.max(1500, Math.round((SV.xp || 0) * 3));
+    SV.migSR = true;
+  }
+
+  /* ---- Showroom : catégories, prix, stats détaillées & tuning ---- */
+  const CATS = {
+    'Coupé Éclair': 'city', 'Taxi Chrono': 'util', 'Intercepteur': 'util',
+    'Dune Buggy': 'offroad', 'Hyperion X': 'super', 'Nova Astral': 'super',
+    'GT Rouge': 'sport', 'Cobalt R': 'sport', 'Émeraude V8': 'sport',
+    'Foudre Jaune': 'sport', 'Flamme Rose': 'sport', 'Ombre Noire': 'sport',
+    'Blanc Polaire': 'sport', 'Corail Drift': 'sport', 'Safari 4x4': 'suv',
+    'Canyon Crusher': 'offroad', 'Glacier GT': 'sport', 'Viper Violet': 'super',
+    'Pompiers Secours': 'util', 'Turbo Orange': 'sport', 'Menthe Sprint': 'sport',
+    'Or Impérial': 'super', 'Bordeaux Classique': 'city', 'Kaki Brousse': 'suv',
+    'Cyan Pulsar': 'super', 'Indigo Rallye': 'sport', 'Cuivre Désert': 'offroad',
+    'Magenta Sonic': 'super', 'Acier Titan': 'sport', 'Citron Fizz': 'sport',
+    'Saphir Royal': 'city', 'Magma X': 'super', 'Aurore Boréale': 'sport',
+    'Comète Z': 'super', 'Légende Suprême': 'super'
+  };
+  const CAT_LABEL = {
+    all: 'Toutes', city: '🚗 Citadines', sport: '🏎️ Sportives', super: '🚀 Supercars',
+    suv: '🚙 SUV & 4x4', offroad: '⛰️ Tout-terrain', util: '🚑 Spéciaux'
+  };
+  function carCat(car) {
+    return CATS[car.name.replace(/^#\d+\s*/, '')] || 'sport';
+  }
+  function carPrice(car) {
+    return 300 + car.req * 6;
+  }
+  function carSellPrice(car) {
+    return Math.round(carPrice(car) * 0.5);
+  }
+  function owned(id) {
+    return (SV.owned || []).includes(id);
+  }
+  const TUNE_COST = { eng: [500, 900, 1400], brk: [400, 750, 1150], tyr: [350, 650, 1000] };
+  const TUNE_LABEL = {
+    eng: '🔧 Moteur — vitesse & accélération',
+    brk: '🛑 Freins — freinage',
+    tyr: '🛞 Pneus — maniabilité & adhérence'
+  };
+  const RIM_LABEL = ['Standard', 'Sport Or', 'Chrome', 'Noir Mat', 'Néon'];
+  const RIM_COST = [0, 250, 300, 250, 400];
+  const SPOIL_LABEL = ['Aucun', 'Becquet', 'Aileron GT', 'Double aileron'];
+  const SPOIL_COST = [0, 350, 700, 1000];
+  function tuneOf(id) {
+    return (SV.tune && SV.tune[id]) || {};
+  }
+  // Véhicule avec améliorations appliquées (moteur → vitesse/accélération, pneus → maniabilité)
+  function effCar(id) {
+    const c = CAR_BY_ID.get(id) || CARS[0];
+    const t = tuneOf(c.id);
+    return Object.assign({}, c, {
+      spd: c.spd * (1 + 0.05 * (t.eng || 0)),
+      acc: c.acc * (1 + 0.06 * (t.eng || 0)),
+      trn: c.trn * (1 + 0.06 * (t.tyr || 0)),
+      brkLvl: t.brk || 0
+    });
+  }
+  // Fiche détaillée : vitesse max, 0-100 km/h, freinage, maniabilité, adhérence, solidité
+  function carStats6(car) {
+    const eff = effCar(car.id);
+    const t = tuneOf(car.id);
+    const vmax = Math.round(140 * eff.spd + 60);
+    const a100 = Math.max(2.5, 9.5 / eff.acc);
+    const brake = Math.min(5, Math.max(1, Math.round(1.4 + eff.acc * 1.2 + eff.trn * 0.6 + (t.brk || 0) * 0.85)));
+    const hand = Math.min(5, Math.max(1, Math.round(eff.trn * 4 - 1)));
+    const grip = Math.min(5, Math.max(1, Math.round(eff.trn * 2.2 + eff.acc * 1.6 - 1)));
+    const sol = Math.min(5, Math.max(1, Math.round(6.4 - eff.acc * 2 - eff.spd * 0.8)));
+    return { vmax, a100, brake, hand, grip, sol };
+  }
 
   const ACHIEVEMENTS = [
     { id: 'first_star', ico: '🌟', title: 'Première Étoile', desc: 'Ramasse au moins 1 étoile en aventure.', check: () => (SV.adv.stars || 0) >= 1 },
@@ -774,20 +989,56 @@
     ctx.fill();
   }
 
+  // Jantes personnalisables (style choisi dans le showroom, appliqué au véhicule sélectionné)
+  const RIM_COLS = ['#475569', '#fbbf24', '#e2e8f0', '#111827', '#38bdf8'];
+  let CUR_RIM = 0;
+
   // Pneu simple avec jante visible
   function tire(ctx, x, y, w, h) {
     fillRR(ctx, x, y, w, h, 2.5, INK);
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(x + w * 0.3, y + h * 0.35, w * 0.4, h * 0.3);
+    const rc = RIM_COLS[CUR_RIM] || RIM_COLS[0];
+    if (CUR_RIM === 4) { ctx.save(); ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 4; }
+    ctx.fillStyle = rc;
+    const rw = CUR_RIM ? w * 0.5 : w * 0.4, rh = CUR_RIM ? h * 0.5 : h * 0.3;
+    ctx.fillRect(x + (w - rw) / 2, y + (h - rh) / 2, rw, rh);
+    if (CUR_RIM === 4) ctx.restore();
   }
 
   // Pneu tout-terrain cramponné
   function knobby(ctx, x, y, w, h) {
     fillRR(ctx, x, y, w, h, 3, INK);
+    if (CUR_RIM) {
+      ctx.fillStyle = RIM_COLS[CUR_RIM] || RIM_COLS[0];
+      ctx.fillRect(x + w * 0.3, y + h * 0.3, w * 0.4, h * 0.4);
+    }
     ctx.fillStyle = '#334155';
     for (let i = 0; i < 4; i++) {
       ctx.fillRect(x + 1.5 + i * (w - 3) / 4, y + 0.5, 1.6, 1.6);
       ctx.fillRect(x + 1.5 + i * (w - 3) / 4, y + h - 2.1, 1.6, 1.6);
+    }
+  }
+
+  // Aileron / accessoire ajouté en surcouche (vue de dessus, arrière = -x)
+  function drawSpoiler(ctx, st) {
+    if (st === 1) {
+      fillRR(ctx, -27.5, -8, 5, 16, 2, 'rgba(15,23,42,0.92)');
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.fillRect(-27, -7, 1.4, 14);
+    } else if (st === 2) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-25, -9, 2.5, 4);
+      ctx.fillRect(-25, 5, 2.5, 4);
+      fillRR(ctx, -29.5, -12, 5, 24, 2, '#111827');
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx.fillRect(-28.8, -11, 1.4, 22);
+    } else if (st === 3) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-26, -10, 3, 5);
+      ctx.fillRect(-26, 5, 3, 5);
+      fillRR(ctx, -31.5, -13, 4.5, 26, 2, '#0b1120');
+      fillRR(ctx, -27.5, -10, 4, 20, 2, '#1e293b');
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(-30.8, -12, 1.3, 24);
     }
   }
 
@@ -1609,14 +1860,17 @@
       }
     }
 
+    CUR_RIM = (SV.rims && SV.rims[id]) || 0;
     d(ctx, col, t);
+    const sp = SV.spoil && SV.spoil[id];
+    if (sp) drawSpoiler(ctx, sp);
     ctx.restore();
   }
 
   /* ---- Aperçus du garage : rendus canvas mis en cache ---- */
   const previewCache = new Map();
   function carPreviewURL(id, col) {
-    const key = id + '|' + col;
+    const key = id + '|' + col + '|' + ((SV.rims && SV.rims[id]) || 0) + '|' + ((SV.spoil && SV.spoil[id]) || 0);
     if (previewCache.has(key)) return previewCache.get(key);
     const cw = 96, ch = 56;
     const c = document.createElement('canvas');
@@ -1644,6 +1898,9 @@
     $('uiBestHw').textContent = Math.floor(SV.bestHw || 0);
     $('uiAchCnt').textContent = SV.ach.length;
     $('achDone').textContent = SV.ach.length;
+    const cred = (SV.credits || 0).toLocaleString('fr-FR');
+    if ($('uiCred')) $('uiCred').textContent = cred;
+    if ($('uiGarCred')) $('uiGarCred').textContent = cred;
   }
 
   function refreshHomeUI() {
@@ -1672,43 +1929,303 @@
     cp.innerHTML = '';
     PALETTE.forEach(c => {
       const b = document.createElement('button');
-      b.className = 'col-dot' + (SV.col === c ? ' on' : '');
+      const cur = SV.carCols && SV.carCols[SV.sel];
+      b.className = 'col-dot' + ((c || null) === (cur || null) ? ' on' : '');
       b.style.background = c || 'linear-gradient(135deg,#ef4444,#3b82f6,#22c55e)';
-      b.title = c ? 'Couleur personnalisée' : 'Couleur d’origine';
-      b.onclick = () => { SV.col = c; save(); refreshHomeUI(); };
+      b.title = c ? 'Peindre le véhicule sélectionné' : 'Couleur d’origine';
+      b.onclick = () => {
+        SV.carCols = SV.carCols || {};
+        if (c) SV.carCols[SV.sel] = c;
+        else delete SV.carCols[SV.sel];
+        SV.col = c;
+        save();
+        refreshHomeUI();
+      };
       cp.appendChild(b);
     });
 
     refreshGarageOnly();
   }
 
+  let curCat = 'all';
   function refreshGarageOnly() {
     const cg = $('carsGrid');
     if (!cg) return;
+    const bar = $('catBar');
+    if (bar && !bar.dataset.built) {
+      bar.dataset.built = '1';
+      Object.entries(CAT_LABEL).forEach(([k, lbl]) => {
+        const b = document.createElement('button');
+        b.className = 'cat-btn' + (k === curCat ? ' on' : '');
+        b.textContent = lbl;
+        b.onclick = () => {
+          curCat = k;
+          bar.querySelectorAll('.cat-btn').forEach(x => x.classList.toggle('on', x === b));
+          refreshGarageOnly();
+          snd('coin');
+        };
+        bar.appendChild(b);
+      });
+    }
     cg.innerHTML = '';
     CARS.forEach(car => {
-      const unlocked = SV.xp >= car.req;
+      if (curCat !== 'all' && carCat(car) !== curCat) return;
+      const own = owned(car.id);
+      const xpOk = SV.xp >= car.req;
       const div = document.createElement('div');
-      div.className = 'car-item' + (SV.sel === car.id ? ' sel' : '') + (!unlocked ? ' lock' : '');
+      div.className = 'car-item' + (SV.sel === car.id ? ' sel' : '') + (!own ? ' lock' : '');
       const col = getCarCol(car);
+      let sub1, sub2;
+      if (own) {
+        sub1 = `⚡ Vmax ${Math.round(140 * car.spd + 60)} km/h • 🚀 ${car.acc.toFixed(2)} • 🔄 ${car.trn.toFixed(2)}`;
+        sub2 = SV.sel === car.id ? '⭐ Sélectionnée — clique pour le showroom' : '✓ Possédée — clique pour le showroom';
+      } else if (xpOk) {
+        sub1 = `🛒 ${carPrice(car).toLocaleString('fr-FR')} crédits`;
+        sub2 = 'Clique pour découvrir et acheter';
+      } else {
+        sub1 = `🔒 ${car.req} XP requis`;
+        sub2 = `ou achat immédiat : ${carPrice(car).toLocaleString('fr-FR')} 💰`;
+      }
       div.innerHTML = `
         <div style="display:flex;justify-content:center;align-items:center;min-height:52px;">
           <img src="${carPreviewURL(car.id, col)}" width="96" height="56" alt="${car.name}" draggable="false">
         </div>
         <div class="car-name">${car.name}</div>
-        <div class="car-sub">${unlocked ? `⚡${car.spd.toFixed(2)} • 🚀${car.acc.toFixed(2)} • 🔄${car.trn.toFixed(2)}` : `🔒 ${car.req} XP requis`}</div>
-        <div class="car-sub">${car.desc}</div>
+        <div class="car-sub">${CAT_LABEL[carCat(car)] || ''} • ${car.desc}</div>
+        <div class="car-sub">${sub1}</div>
+        <div class="car-sub">${sub2}</div>
       `;
-      div.onclick = () => {
-        if (!unlocked) { toast(`🔒 Gagne encore ${car.req - SV.xp} XP pour débloquer ${car.name} !`); return; }
-        SV.sel = car.id;
-        save();
-        refreshGarageOnly();
-        snd('coin');
-      };
+      div.onclick = () => openShowroom(car);
       cg.appendChild(div);
     });
   }
+
+  /* =========================================================================
+     4ter. SHOWROOM — fiche individuelle, achat/vente & personnalisation
+     ========================================================================= */
+  let srCar = null, srAng = 0.6, srAuto = true, srTab = 'col', srRaf = 0, srDrag = null;
+  const SR_TABS = [['col', '🎨 Couleur'], ['rim', '🛞 Jantes'], ['spoil', '🪽 Ailerons'], ['tune', '🔧 Améliorations']];
+
+  function openShowroom(car) {
+    srCar = car;
+    srAuto = true;
+    srTab = 'col';
+    $('showroom').classList.add('on');
+    renderShowroom();
+    startSrLoop();
+  }
+  function closeShowroom() {
+    $('showroom').classList.remove('on');
+    if (srRaf) { cancelAnimationFrame(srRaf); srRaf = 0; }
+    refreshGarageOnly();
+  }
+
+  function statBarsHtml(car) {
+    const s = carStats6(car);
+    const row = (lbl, frac, val) =>
+      `<div class="stat-row"><span>${lbl}</span><div class="stat-bar"><i style="width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%"></i></div><span style="text-align:right">${val}</span></div>`;
+    return row('⚡ Vitesse max', s.vmax / 340, s.vmax + ' km/h')
+      + row('🚀 Accélération', (10 - s.a100) / 8, s.a100.toFixed(1) + ' s (0-100)')
+      + row('🛑 Freinage', s.brake / 5, s.brake + '/5')
+      + row('🔄 Maniabilité', s.hand / 5, s.hand + '/5')
+      + row('🛞 Adhérence', s.grip / 5, s.grip + '/5')
+      + row('🛡️ Solidité', s.sol / 5, s.sol + '/5');
+  }
+
+  function renderShowroom() {
+    if (!srCar) return;
+    const car = srCar, id = car.id, own = owned(id);
+    $('srName').textContent = car.name;
+    $('srCat').textContent = (CAT_LABEL[carCat(car)] || 'Véhicule') + ` • XP requis : ${car.req}`;
+    $('srDesc').textContent = car.desc;
+    $('srPrice').textContent = own ? '✓ À toi !' : `Prix : ${carPrice(car).toLocaleString('fr-FR')} crédits (revente : ${carSellPrice(car).toLocaleString('fr-FR')})`;
+    $('srState').textContent = own
+      ? (SV.sel === id ? 'C’est le véhicule avec lequel tu joues.' : 'Possédée — sélectionne-la pour jouer avec.')
+      : (SV.xp >= car.req
+        ? `Débloquée par ton XP — achète-la pour l’utiliser. Ton solde : ${(SV.credits || 0).toLocaleString('fr-FR')} 💰`
+        : `Se débloque normalement à ${car.req} XP — ou achète-la tout de suite ! Solde : ${(SV.credits || 0).toLocaleString('fr-FR')} 💰`);
+    $('srStats').innerHTML = statBarsHtml(car);
+
+    const acts = [];
+    if (own) {
+      if (SV.sel === id) acts.push('<button class="m-btn ok" disabled>⭐ Sélectionnée</button>');
+      else acts.push('<button class="m-btn ok" id="srSel">🚗 Sélectionner</button>');
+      if (id !== 'car_01' && SV.sel !== id) acts.push(`<button class="m-btn warn" id="srSell">💱 Vendre (+${carSellPrice(car).toLocaleString('fr-FR')} 💰)</button>`);
+    } else {
+      acts.push(`<button class="m-btn ok" id="srBuy" ${((SV.credits || 0) < carPrice(car)) ? 'disabled' : ''}>🛒 Acheter — ${carPrice(car).toLocaleString('fr-FR')} 💰</button>`);
+    }
+    acts.push('<button class="m-btn sec" id="srCmp">⚖️ Comparer</button>');
+    $('srActions').innerHTML = acts.join('');
+
+    if ($('srSel')) $('srSel').onclick = () => { SV.sel = id; save(); renderShowroom(); snd('coin'); toast(`🚗 ${car.name} sélectionnée !`); };
+    if ($('srBuy')) $('srBuy').onclick = () => {
+      if ((SV.credits || 0) < carPrice(car)) { toast('❌ Pas assez de crédits !'); snd('fail'); return; }
+      SV.credits -= carPrice(car);
+      SV.owned = SV.owned || [];
+      SV.owned.push(id);
+      SV.sel = id;
+      save();
+      renderShowroom();
+      snd('win');
+      toast(`🎉 ${car.name} est à toi !`);
+    };
+    if ($('srSell')) $('srSell').onclick = () => {
+      SV.credits = (SV.credits || 0) + carSellPrice(car);
+      SV.owned = (SV.owned || []).filter(x => x !== id);
+      save();
+      renderShowroom();
+      snd('coin');
+      toast(`💱 ${car.name} vendue pour ${carSellPrice(car).toLocaleString('fr-FR')} crédits`);
+    };
+    $('srCmp').onclick = () => openCompare(id);
+
+    $('srTabs').innerHTML = SR_TABS.map(([k, lbl]) => `<button class="sr-tab${k === srTab ? ' on' : ''}" data-t="${k}">${lbl}</button>`).join('');
+    $('srTabs').querySelectorAll('.sr-tab').forEach(b => {
+      b.onclick = () => { srTab = b.dataset.t; renderShowroom(); snd('coin'); };
+    });
+    renderSrPanel();
+  }
+
+  function renderSrPanel() {
+    const id = srCar.id, p = $('srPanel');
+    if (srTab === 'col') {
+      const cur = SV.carCols && SV.carCols[id];
+      p.innerHTML = '<span style="font-size:12px;color:#94a3b8;width:100%;">Peinture (gratuite) :</span>' +
+        PALETTE.map(c => `<button class="shop-dot${(c || null) === (cur || null) ? ' on' : ''}" data-c="${c || ''}" style="background:${c || 'linear-gradient(135deg,#ef4444,#3b82f6,#22c55e)'}" title="${c ? 'Peindre' : 'Couleur d’origine'}"></button>`).join('');
+      p.querySelectorAll('.shop-dot').forEach(b => {
+        b.onclick = () => {
+          SV.carCols = SV.carCols || {};
+          const c = b.dataset.c || null;
+          if (c) SV.carCols[id] = c;
+          else delete SV.carCols[id];
+          if (SV.sel === id) SV.col = c;
+          save();
+          renderShowroom();
+          snd('coin');
+        };
+      });
+    } else if (srTab === 'rim' || srTab === 'spoil') {
+      const isRim = srTab === 'rim';
+      const labels = isRim ? RIM_LABEL : SPOIL_LABEL;
+      const costs = isRim ? RIM_COST : SPOIL_COST;
+      const cur = (isRim ? SV.rims : SV.spoil)[id] || 0;
+      p.innerHTML = '<span style="font-size:12px;color:#94a3b8;width:100%;">' + (isRim ? 'Style de jantes (prix de la pose) :' : 'Ailerons & accessoires (prix de la pose) :') + '</span>' +
+        labels.map((lbl, i) => `<button class="shop-chip${i === cur ? ' on' : ''}" data-i="${i}">${lbl}${costs[i] ? ` — ${costs[i]} 💰` : ''}</button>`).join('');
+      p.querySelectorAll('.shop-chip').forEach(b => {
+        b.onclick = () => {
+          const i = +b.dataset.i;
+          if (i === cur) return;
+          if (costs[i] > (SV.credits || 0)) { toast('❌ Pas assez de crédits pour cette pose !'); snd('fail'); return; }
+          SV.credits -= costs[i];
+          (isRim ? SV.rims : SV.spoil)[id] = i;
+          save();
+          renderShowroom();
+          snd('coin');
+          toast(`🔧 ${labels[i]} installé${isRim ? 'es' : ''} sur ${srCar.name} !`);
+        };
+      });
+    } else {
+      const t = tuneOf(id);
+      p.innerHTML = Object.keys(TUNE_COST).map(k => {
+        const lvl = t[k] || 0;
+        const max = lvl >= 3;
+        const cost = max ? 0 : TUNE_COST[k][lvl];
+        const pips = '●'.repeat(lvl) + '○'.repeat(3 - lvl);
+        return `<div class="up-row"><span>${TUNE_LABEL[k]}</span><span class="up-pips">${pips}</span>` +
+          `<button class="m-btn${max ? ' sec' : ' ok'}" data-k="${k}" ${max || (SV.credits || 0) < cost ? 'disabled' : ''}>${max ? 'MAX' : `Améliorer — ${cost.toLocaleString('fr-FR')} 💰`}</button></div>`;
+      }).join('') + '<span style="font-size:11px;color:#94a3b8;width:100%;">Les améliorations s’appliquent réellement dans tous les modes de jeu.</span>';
+      p.querySelectorAll('button[data-k]').forEach(b => {
+        b.onclick = () => {
+          const k = b.dataset.k, lvl = t[k] || 0;
+          const cost = TUNE_COST[k][lvl];
+          if (lvl >= 3 || (SV.credits || 0) < cost) { snd('fail'); return; }
+          SV.credits -= cost;
+          SV.tune = SV.tune || {};
+          SV.tune[id] = SV.tune[id] || {};
+          SV.tune[id][k] = lvl + 1;
+          save();
+          renderShowroom();
+          snd('win');
+          toast(`🔧 ${TUNE_LABEL[k].split('—')[0].trim()} niveau ${lvl + 1} sur ${srCar.name} !`);
+        };
+      });
+    }
+  }
+
+  function startSrLoop() {
+    if (srRaf) cancelAnimationFrame(srRaf);
+    const cv = $('srCv'), g = cv.getContext('2d');
+    const draw = () => {
+      if (!$('showroom').classList.contains('on')) { srRaf = 0; return; }
+      if (srAuto && !srDrag) srAng += 0.011;
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, 320, 320);
+      g.save();
+      g.translate(160, 170);
+      g.scale(1, 0.5);
+      g.beginPath();
+      g.arc(0, 0, 118, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(56,189,248,0.07)';
+      g.fill();
+      g.lineWidth = 2;
+      g.strokeStyle = 'rgba(56,189,248,0.28)';
+      g.stroke();
+      g.restore();
+      g.save();
+      g.translate(160, 160);
+      g.scale(3.05, 3.05);
+      drawCar(g, 0, 0, srAng, getCarCol(srCar), srCar.id, 0, 0, performance.now() / 20);
+      g.restore();
+      srRaf = requestAnimationFrame(draw);
+    };
+    srRaf = requestAnimationFrame(draw);
+  }
+
+  (function bindShowroom() {
+    const cv = $('srCv');
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      srDrag = { x: e.clientX };
+      cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!srDrag) return;
+      srAng += (e.clientX - srDrag.x) * 0.012;
+      srDrag.x = e.clientX;
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, () => { srDrag = null; }));
+    cv.addEventListener('dblclick', () => { srAuto = !srAuto; });
+    $('srClose').onclick = closeShowroom;
+    $('showroom').addEventListener('click', e => { if (e.target === $('showroom')) closeShowroom(); });
+  })();
+
+  /* ---- Comparateur de deux véhicules ---- */
+  function cmpCard(selId) {
+    const car = CAR_BY_ID.get(selId) || CARS[0];
+    const s = carStats6(car);
+    return `<div style="font-weight:800;color:#fff;margin-bottom:2px;">${car.name}</div>` +
+      `<div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">${CAT_LABEL[carCat(car)]} • ${owned(car.id) ? '✓ Possédée' : `${carPrice(car).toLocaleString('fr-FR')} 💰`}</div>` +
+      statBarsHtml(car);
+  }
+  function renderCompare() {
+    $('cmpAStats').innerHTML = cmpCard($('cmpA').value);
+    $('cmpBStats').innerHTML = cmpCard($('cmpB').value);
+  }
+  function openCompare(prefId) {
+    const fill = sel => {
+      sel.innerHTML = CARS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    };
+    fill($('cmpA'));
+    fill($('cmpB'));
+    $('cmpA').value = prefId || SV.sel;
+    $('cmpB').value = CARS.find(c => c.id !== $('cmpA').value).id;
+    $('cmpModal').classList.add('on');
+    renderCompare();
+  }
+  $('cmpA').onchange = renderCompare;
+  $('cmpB').onchange = renderCompare;
+  $('cmpClose').onclick = () => $('cmpModal').classList.remove('on');
+  $('cmpModal').addEventListener('click', e => { if (e.target === $('cmpModal')) $('cmpModal').classList.remove('on'); });
 
   function showTab(tabId) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === tabId));
@@ -1995,7 +2512,7 @@
       vz: 0
     };
     const cam = { x: c.x, y: c.y, zoom: 1.0 };
-    const mine = CAR_BY_ID.get(SV.sel) || CARS[0];
+    const mine = effCar(SV.sel);
     const pCol = getCarCol(mine);
 
     let del = A.del || 0;
@@ -2222,7 +2739,7 @@
         c.v = Math.min(maxSpd, c.v + acc);
         if (!isPowerMode) fuel = Math.max(0, fuel - 0.012);
       } else if (K.dn) {
-        c.v = Math.max(-maxSpd * 0.45, c.v - acc * 1.15);
+        c.v = Math.max(-maxSpd * 0.45, c.v - acc * (1.15 + 0.12 * (mine.brkLvl || 0)));
       } else {
         c.v *= 0.965;
       }
@@ -2797,7 +3314,7 @@
      7. MODE AUTOROUTE TURBO (RÉÉCRIT : TRAFIC DENSE ET FLUIDE)
      ========================================================================= */
   function highway() {
-    const mine = CAR_BY_ID.get(SV.sel) || CARS[0];
+    const mine = effCar(SV.sel);
     const pCol = getCarCol(mine);
     const LANES = [-157.5, -52.5, 52.5, 157.5];
     const ROAD_HALF = 210;
@@ -2898,7 +3415,7 @@
       if (laneLeftEdge) lane = Math.max(0, lane - 1);
       if (laneRightEdge) lane = Math.min(3, lane + 1);
 
-      const maxS = (K.up ? 15.5 : (K.dn ? 6.5 : 10.5)) * mine.spd;
+      const maxS = (K.up ? 15.5 : (K.dn ? Math.max(3.2, 6.5 - 0.9 * (mine.brkLvl || 0)) : 10.5)) * mine.spd;
       spd += (maxS - spd) * 0.045;
 
       prevPx = px;
@@ -3101,7 +3618,7 @@
      8. MODE GRAND PRIX CIRCUIT (3 TOURS — CORRIGÉ)
      ========================================================================= */
   function circuit() {
-    const mine = CAR_BY_ID.get(SV.sel) || CARS[0];
+    const mine = effCar(SV.sel);
     const pCol = getCarCol(mine);
     const rx = Math.min(460, W * 0.4);
     const ry = Math.min(270, H * 0.34);
@@ -3124,7 +3641,7 @@
         if (r.player) {
           const maxV = r.base * mine.spd;
           if (K.up) r.v = Math.min(maxV, r.v + 0.00045 * mine.acc);
-          else if (K.dn) r.v = Math.max(0.004, r.v - 0.0006);
+          else if (K.dn) r.v = Math.max(0.004, r.v - 0.0006 * (1 + 0.3 * (mine.brkLvl || 0)));
           else r.v *= 0.985;
           if (K.lt) r.radOff = Math.max(-52, r.radOff - 1.8);
           if (K.rt) r.radOff = Math.min(52, r.radOff + 1.8);
