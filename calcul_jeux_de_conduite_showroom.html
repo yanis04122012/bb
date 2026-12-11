@@ -209,6 +209,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
   <button class="icon-btn" id="mute" aria-label="Son">🔊</button>
+  <button class="icon-btn" id="fsBtn" aria-label="Plein écran">⛶</button>
 </div>
 
 <div id="menu">
@@ -237,6 +238,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="fbtn tb" data-t="save">⚙️ Paramètres</button>
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
+  <p style="text-align:center;margin:0 0 10px"><button class="btn" id="dailyBtn">🎁 Bonus quotidien</button></p>
   <div class="menu">
     <button class="card" onclick="start('auto')"><span>🚗</span><b>Autoroute</b>Esquive le trafic, frôle les voitures et attrape les bonus.<small>Mode endurance • combo & turbo</small></button>
     <button class="card" onclick="openTrackModal()"><span>🏎️</span><b>Circuit</b>4 tracés variés avec boost et adversaires redoutables.<small>Course 3 tours • records par circuit</small></button>
@@ -246,6 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-garage" style="display:none"><h2>Ton garage (<span id="vcount"></span>)</h2>
   <p id="xp"></p>
   <p id="cred" style="font-weight:700;font-size:.95rem"></p>
+  <p style="margin:2px 12px 8px"><button class="btn sec" id="randBtn" style="font-size:.82rem">🎲 Voiture aléatoire</button></p>
   <p style="font-size:.8rem;opacity:.75;margin:2px 12px 8px">Clique sur une voiture pour ouvrir son <b>showroom</b> : fiche détaillée, prix, peinture, jantes, ailerons et améliorations.</p>
   <div class="filters" id="filters">
     <button class="fbtn act" data-f="all">Toutes</button>
@@ -397,7 +400,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''}};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:''};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -413,6 +416,7 @@ try{
     SV.tuto=r.tuto?1:0;
     SV.anim=r.anim===0?0:1;
     SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
+    SV.daily=String(r.daily||'');
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
@@ -569,6 +573,12 @@ function engStop(){
     setTimeout(()=>{[e.a,e.b,e.sub,e.w,e.sk].forEach(x=>{try{x.stop();x.disconnect()}catch(y){}})},120)}catch(x){}}
 function muteIcon(){document.getElementById('mute').textContent=SV.mute?'🔇':'🔊'}
 document.getElementById('mute').onclick=()=>{SV.mute=!SV.mute;muteIcon();save();if(SV.mute)engStop();else{if(gameOpen()&&!paused)engStart();snd('beep')}};muteIcon();
+document.getElementById('fsBtn').onclick=()=>{
+  try{
+    if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  }catch(e){}
+};
 
 let paused=false;
 function gameOpen(){return document.getElementById('game').style.display==='block'}
@@ -729,6 +739,13 @@ document.querySelectorAll('#filters .fbtn').forEach(btn=>{
     btn.classList.add('act');curFilter=btn.dataset.f;upd();
   };
 });
+document.getElementById('randBtn').onclick=()=>{
+  const own=PICKS.map((p,i)=>i).filter(i=>isOwned(PICKS[i]));
+  if(!own.length){toast('🚗 Achète d\'abord une voiture au showroom !');snd('fail');return}
+  let i=own[Math.floor(Math.random()*own.length)];
+  if(own.length>1&&i===SV.sel)i=own[(own.indexOf(i)+1)%own.length];
+  SV.sel=i;mine=effP(PICKS[i]);save();upd();snd('pick');toast('🎲 '+PICKS[i].n+' sélectionnée !');
+};
 
 const ACH=[
  {id:'a1',t:'Premier tour de piste',d:'Termine une partie ou une course',xp:50,ok:()=>st('runs')>=1},
@@ -2093,6 +2110,21 @@ function renderHeader(){
 }
 function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
 
+/* ---- Bonus quotidien ---- */
+function dailyAvail(){return SV.daily!==new Date().toDateString()}
+function updDailyBtn(){
+  const b=document.getElementById('dailyBtn');if(!b)return;
+  if(dailyAvail()){b.disabled=false;b.textContent='🎁 Bonus quotidien !'}
+  else{b.disabled=true;b.textContent='🎁 Bonus déjà récupéré — reviens demain !'}
+}
+document.getElementById('dailyBtn').onclick=()=>{
+  if(!dailyAvail())return;
+  const amt=100+Math.floor(Math.random()*201);
+  SV.credits=(SV.credits||0)+amt;SV.daily=new Date().toDateString();
+  save();snd('coin');toast('🎁 Bonus quotidien : +'+amt+' 💰 !');renderHeader();updDailyBtn();
+};
+updDailyBtn();
+
 function addHist(mode,info){
   SV.hist=SV.hist||[];
   SV.hist.unshift(Object.assign({t:Date.now(),m:mode},info||{}));
@@ -2395,14 +2427,14 @@ function mode3d(){
   const NSEG=segs.length,TOT=NSEG*SEG;
   const ENC=['#b91c1c','#1d4ed8','#ca8a04','#0f766e','#5b21b6','#334155'];
 
-  let pos=0,px=0,spd=0,score=0,dist=0,tick=0,shk=0,newRec=false,mtnS=0,startBest=0,en=[];
+  let pos=0,px=0,spd=0,score=0,dist=0,tick=0,shk=0,newRec=false,mtnS=0,startBest=0,nitro=100,en=[];
   function spawnEn(init){
     en.push({z:(pos+(init?2500+Math.random()*TOT*.8:TOT*.6+Math.random()*8000))%TOT,
       x:Math.random()*1.5-.75,sp:1.4+Math.random()*2,
       col:ENC[Math.floor(Math.random()*ENC.length)]});
   }
   function reset(){
-    pos=0;px=0;spd=0;score=0;dist=0;tick=0;shk=0;newRec=false;startBest=SV.best.r3d||0;
+    pos=0;px=0;spd=0;score=0;dist=0;tick=0;shk=0;newRec=false;startBest=SV.best.r3d||0;nitro=100;
     en=[];for(let i=0;i<14;i++)spawnEn(true);engStart();
   }
   reset();
@@ -2420,8 +2452,14 @@ function mode3d(){
     ctx.fillStyle='#fecaca';ctx.fillRect(cx2-w2*.42,cy2-h*.5,w2*.18,h*.16);ctx.fillRect(cx2+w2*.24,cy2-h*.5,w2*.18,h*.16);
     ctx.fillStyle='#111827';ctx.fillRect(cx2-w2*.14,cy2-h*.28,w2*.28,h*.16);
   }
-  function drawMe3d(col){
+  function drawMe3d(col,boost){
     const cx2=180-px*7,cy2=498+((tick%2)&&spd>1?1:0),w2=96,h=58;
+    if(boost){
+      ctx.fillStyle='#f59e0b';
+      [[-1,1],[1,1]].forEach(sd=>{
+        ctx.beginPath();ctx.moveTo(cx2+sd*w2*.36,cy2-6);ctx.lineTo(cx2+sd*w2*.3,cy2+10+Math.random()*10);ctx.lineTo(cx2+sd*w2*.24,cy2-6);ctx.closePath();ctx.fill();
+      });
+    }
     ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx2,cy2+4,w2*.56,8,0,0,7);ctx.fill();
     ctx.fillStyle='#0b0f14';
     rr(cx2-w2*.52,cy2-16,w2*.2,22,4);rr(cx2+w2*.32,cy2-16,w2*.2,22,4);
@@ -2438,7 +2476,10 @@ function mode3d(){
     const maxSpd=5.2*mine.spd;
     const bi=Math.floor(pos/SEG)%NSEG,bp=(pos%SEG)/SEG;
     const curve=segs[bi].c;
-    if(K.ArrowUp)spd+=.05*mine.acc;else if(K.ArrowDown)spd-=.11;else spd*=.992;
+    const boosting=(K.Shift&&nitro>0&&K.ArrowUp);
+    if(boosting)nitro=Math.max(0,nitro-.8);else nitro=Math.min(100,nitro+.18);
+    if(K.ArrowUp)spd+=.05*mine.acc*(boosting?1.5:1);else if(K.ArrowDown)spd-=.11;else spd*=.992;
+    if(boosting&&spd>maxSpd*1.15)spd=maxSpd*1.15;
     if(Math.abs(px)>1.15){spd=Math.min(spd,maxSpd*.38);if(tick%4===0)shk=3;if(tick%6===0)snd('fail')}
     spd=Math.max(0,Math.min(spd,maxSpd));
     if(K.ArrowLeft)px-=.021*mine.hnd*(.35+spd/maxSpd);
@@ -2509,7 +2550,7 @@ function mode3d(){
       for(let i=0;i<6;i++){const lx2=30+i*60+((tick*13+i*31)%20)-10;ctx.moveTo(lx2,300+((tick*17+i*23)%60));ctx.lineTo(lx2,340+((tick*17+i*23)%60))}
       ctx.stroke();
     }
-    drawMe3d(getCarCol(mine));
+    drawMe3d(getCarCol(mine),boosting);
     ctx.restore();
 
     /* HUD */
@@ -2521,11 +2562,13 @@ function mode3d(){
     ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.textAlign='center';
     ctx.fillText(Math.round(spd/maxSpd*250)+'',310,520);
     ctx.font='bold 9px system-ui';ctx.fillText('km/h',310,532);
+    ctx.fillStyle='rgba(255,255,255,.25)';rr(276,528,68,5,2);
+    ctx.fillStyle=nitro>30?'#38bdf8':'#f59e0b';rr(276,528,Math.max(2,nitro*.68),5,2);
     if(Math.abs(px)>1.15){ctx.fillStyle='#ef4444';ctx.font='bold 16px system-ui';ctx.fillText('⚠️ HORS PISTE !',180,120)}
     if(tick<300){
       ctx.fillStyle='rgba(0,0,0,.55)';rr(40,70,280,30,8);
       ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.textAlign='center';
-      ctx.fillText('⬆️ accélérer ← → diriger ⬇️ freiner (mode test)',180,89);
+      ctx.fillText('⬆️ accélérer ← → diriger ⬇️ freiner • ⇧ Shift = nitro',180,89);
     }
   }};
 }
