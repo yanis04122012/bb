@@ -275,6 +275,16 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Son</b><small>Effets sonores et moteur</small></span><button class="btn sec" id="setSound">🔊</button></div>
   <div class="setrow"><span><b>Animations</b><small>Transitions du menu (désactive si le jeu rame)</small></span><button class="btn sec" id="setAnim">✨</button></div>
   <div class="setrow"><span><b>Tutoriel</b><small>Revoir le guide du nouveau joueur</small></span><button class="btn sec" id="setTuto">▶ Revoir</button></div>
+  <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
+  <div class="setrow"><span><b>État</b><small id="acctState">Non connecté</small></span><span id="acctBadge" style="font-size:1.2rem">☁️</span></div>
+  <div class="setrow"><span><b>Serveur</b><small>URL de ton serveur (voir README-SERVEUR.md)</small></span><input id="srvUrl" style="max-width:170px;font-size:.75rem" placeholder="http://localhost:3000"></div>
+  <div class="setrow"><span><b>Code PIN</b><small>4 à 8 chiffres, protège ton compte</small></span><input id="acctPin" style="max-width:120px;font-size:.75rem" maxlength="8" placeholder="1234"></div>
+  <p>
+    <button class="btn sec" id="acctCreate" style="font-size:.8rem">✨ Créer le compte</button>
+    <button class="btn sec" id="acctLogin" style="font-size:.8rem">🔑 Se connecter</button>
+    <button class="btn sec" id="acctSync" style="font-size:.8rem">🔄 Synchroniser</button>
+    <button class="btn sec" id="acctOut" style="opacity:.7;font-size:.8rem">Quitter</button>
+  </p>
   <h2 style="font-size:.9rem;opacity:.7">Sauvegarde</h2>
   <p>
     <button class="btn sec" id="expBtn" style="font-size:.8rem">💾 Copier ma sauvegarde</button>
@@ -283,7 +293,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </p>
   </div><div class="tab" id="t-ach" style="display:none"><h2>Succès <span id="achn"></span></h2>
   <div id="ach"></div></div>
-  <footer>Ta progression est sauvegardée sur cet appareil. Sauvegarde en ligne multi-appareils : bientôt !</footer>
+  <footer>Ta progression est sauvegardée sur cet appareil et, si tu es connecté, envoyée sur ton serveur pour la retrouver partout.</footer>
 </div>
 
 <!-- Tutoriel nouveau joueur -->
@@ -373,7 +383,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{}},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{}},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''}};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -388,6 +398,7 @@ try{
     SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
     SV.tuto=r.tuto?1:0;
     SV.anim=r.anim===0?0:1;
+    SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
@@ -407,7 +418,76 @@ document.getElementById('themeBtn').onclick=()=>{
 applyTheme();
 
 let NOSAVE=false;
-function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}}
+function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
+
+/* ---- Compte en ligne (serveur calcul.com) ---- */
+function apiBase(){return String((SV.acct||{}).srv||'').trim().replace(/\/+$/,'')}
+function api(path,opt){
+  if(typeof fetch!=='function')return Promise.reject(new Error('Ce navigateur ne gère pas la connexion en ligne'));
+  opt=opt||{};
+  opt.method=opt.method||'GET';
+  opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{});
+  if(opt.body&&typeof opt.body!=='string')opt.body=JSON.stringify(opt.body);
+  return fetch(apiBase()+path,opt).then(r=>r.json().then(j=>{
+    if(!r.ok)throw new Error(j.error||('Erreur '+r.status));
+    return j;
+  }));
+}
+function acctOn(){return !!(SV.acct&&SV.acct.srv&&SV.acct.token)}
+let lastPush=0,pushTimer=null;
+function pushSave(force){
+  if(!acctOn()||NOSAVE)return;
+  if(typeof fetch!=='function')return;
+  const now=Date.now();
+  if(!force&&now-lastPush<8000)return;
+  lastPush=now;
+  api('/api/save',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{save:SV}})
+    .then(()=>setAcctState('☁️ Sauvegardé en ligne à '+new Date().toLocaleTimeString()))
+    .catch(e=>setAcctState('⚠️ Sync impossible : '+e.message));
+}
+function pushScore(mode,value,meta){
+  if(!acctOn()||typeof fetch!=='function'||typeof value!=='number'||!isFinite(value))return;
+  api('/api/score',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{mode,value,meta:meta||null}}).catch(()=>{});
+}
+function setAcctState(t){const el=document.getElementById('acctState');if(el)el.textContent=t}
+function acctSettings(){
+  const u=document.getElementById('srvUrl'),p=document.getElementById('acctPin');
+  if(!u)return;
+  u.value=SV.acct.srv||'';
+  u.onchange=()=>{SV.acct.srv=u.value.trim();save();setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté')};
+  p.onchange=()=>{};
+  document.getElementById('acctCreate').onclick=()=>{
+    const pin=p.value.trim();
+    if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
+    if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
+    if(!/^[0-9]{4,8}$/.test(pin)){setAcctState('⚠️ PIN invalide (4 à 8 chiffres)');return}
+    api('/api/register',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
+      .then(j=>{SV.acct.token=j.token;save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
+      .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
+  };
+  document.getElementById('acctLogin').onclick=()=>{
+    const pin=p.value.trim();
+    if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
+    if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
+    api('/api/login',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
+      .then(j=>{
+        SV.acct.token=j.token;save();snd('unlock');
+        if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
+          localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
+        }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
+      })
+      .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
+  };
+  document.getElementById('acctSync').onclick=()=>{
+    if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
+    if(!acctOn()){setAcctState('⚠️ Connecte-toi d\'abord');return}
+    pushSave(true);
+  };
+  document.getElementById('acctOut').onclick=()=>{
+    SV.acct.token='';save();setAcctState('Non connecté');snd('pick');
+  };
+  setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté');
+}
 function st(k){return SV.stat[k]||0}
 function inc(k,n){SV.stat[k]=(SV.stat[k]||0)+(n||1)}
 function stMax(k,v){if(v>(SV.stat[k]||0))SV.stat[k]=v}
@@ -1357,6 +1437,7 @@ function aventure(){
   let del=A.del||0,nstar=A.stars||0,got=new Set(A.got||[]),goals=(A.goals||[]).slice(),clk=A.clk||0;
   let mis=null,cool=0,tick=0,exCount=0,expPct=0,lastSector=-1,nitro=100;
   let fuel=A.fuel!=null?A.fuel:100,hp=A.hp!=null?A.hp:100,wanted=0,wantedTimer=0,boostPadT=0,radarCd=0;
+  let rainT=0,rainNext=1800+Math.floor(Math.random()*3600),puddles=[];
   let zoom=1; // 1 = vue normale, 0.72 = vue élargie panoramique
   const doneRadars=new Set(A.radars||[]);
   const expl=new Uint8Array(EXPL_N*EXPL_N);
@@ -1559,6 +1640,23 @@ function aventure(){
     snap(){SV.adv={x:c.x,y:c.y,a:c.a,del,stars:nstar,got:[...got],expl:Array.from(expl).join(''),goals,clk,fuel,hp,radars:[...doneRadars]}},
     step(){
       tick++;clk++;if(cool>0)cool--;if(boostPadT>0)boostPadT--;if(radarCd>0)radarCd--;
+      // Météo dynamique : pluie, flaques, adhérence réduite
+      if(rainT>0){
+        rainT--;
+        if(rainT===0)toast("☀️ La pluie s'arrête.");
+        if(rainT%12===0&&puddles.length<50){
+          const ra=Math.random()*Math.PI*2,rd=80+Math.random()*280;
+          puddles.push({x:c.x+Math.cos(ra)*rd,y:c.y+Math.sin(ra)*rd,r:10+Math.random()*16,l:900+Math.floor(Math.random()*900)});
+        }
+        puddles=puddles.filter(p=>(p.l--)>(rainT>0?200:0));
+        if(tick%3===0)fuel=Math.max(0,fuel-.02);
+      }else{
+        rainNext--;
+        if(rainNext<=0){
+          rainT=2400+Math.floor(Math.random()*3600);rainNext=4800+Math.floor(Math.random()*6000);
+          toast('🌧️ La pluie se met à tomber ! Adhérence réduite');
+        }
+      }
       if(wanted>0){
         wantedTimer--;
         if(wantedTimer<=0){wanted=Math.max(0,wanted-1);wantedTimer=wanted>0?480:0;if(wanted===0)toast('🚓 La police a perdu ta trace !')}
@@ -1583,6 +1681,7 @@ function aventure(){
       else if(inWater)fric=0.38;
       else if(biome==='beach'||biome==='desert')fric=mine.off?0.96:0.78;
       else fric=mine.off?0.95:0.74;
+      if(rainT>0)fric*=0.9;
 
       const boosting=(K.Shift&&nitro>0&&K.ArrowUp)||boostPadT>0;
       if(K.Shift&&nitro>0&&K.ArrowUp){nitro=Math.max(0,nitro-.8);if(tick%4===0)spark((c.x-cam.x)*zoom,(c.y-cam.y)*zoom,2,false,['#38bdf8','#f59e0b'])}
@@ -1881,6 +1980,15 @@ function aventure(){
         txt(lm.icon+' '+lm.name,lm.x,lm.y-44,11,'#f8fafc','center');
       });
 
+      // Flaques de pluie (monde)
+      puddles.forEach(p=>{
+        if(p.x<minX||p.x>maxX||p.y<minY||p.y>maxY)return;
+        ctx.fillStyle='rgba(125,211,252,'+(rainT>0?0.35:0.2)+')';
+        ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*0.6,0.3,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,0.12)';
+        ctx.beginPath();ctx.ellipse(p.x-p.r*0.25,p.y-p.r*0.15,p.r*0.4,p.r*0.2,0.3,0,Math.PI*2);ctx.fill();
+      });
+
       // Cycle Jour / Nuit & Phares
       const dark=(1-Math.cos(2*Math.PI*clk/(60*240)))/2,al=Math.min(.46,Math.max(0,dark-.35)*.8);
       if(al>0){
@@ -1898,6 +2006,16 @@ function aventure(){
 
       // Particules & textes flottants en coordonnées écran
       drawParts();
+      // Pluie à l'écran + teinte sombre
+      if(rainT>0){
+        ctx.strokeStyle='rgba(174,214,241,0.5)';ctx.lineWidth=1.4;ctx.beginPath();
+        for(let i=0;i<70;i++){
+          const rx=(i*53+tick*17)%371,ry=(i*97+tick*29)%571;
+          ctx.moveTo(rx,ry);ctx.lineTo(rx-4,ry+14);
+        }
+        ctx.stroke();
+        ctx.fillStyle='rgba(30,58,138,0.08)';ctx.fillRect(0,0,360,560);
+      }
       if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash/10+')';ctx.fillRect(0,0,360,560);flash--}
 
       // HUD Mission + Indice de recherche
@@ -1955,6 +2073,8 @@ function addHist(mode,info){
   SV.hist=SV.hist||[];
   SV.hist.unshift(Object.assign({t:Date.now(),m:mode},info||{}));
   if(SV.hist.length>20)SV.hist.length=20;
+  if(mode==='auto'&&typeof info.score==='number')pushScore('auto',info.score,{date:info.t||Date.now()});
+  if(mode==='circuit'&&typeof info.time==='number'&&(info.place===1||!info.place))pushScore('circuit',Math.round(100000/Math.max(1,info.time)),{track:info.trn||''});
   save();
 }
 const HIST_META={auto:{ico:'🚗',n:'Autoroute'},circuit:{ico:'🏎️',n:'Circuit'},aventure:{ico:'🌍',n:'Aventure'}};
@@ -2119,7 +2239,24 @@ function renderLb(){
   const A=SV.adv;
   if(A&&A.expl){const pct=Math.round(100*(A.expl.split('1').length-1)/A.expl.length);l.insertAdjacentHTML('beforeend','<div class="lbrow"><span class="rk">🗺️</span><span class="nm">Carte explorée</span><span class="sc">'+pct+' %</span></div>')}
   else l.insertAdjacentHTML('beforeend','<p style="opacity:.6">Explore le monde en Aventure pour remplir ta carte !</p>');
+  const gw=document.createElement('div');gw.id='lbGlobal';l.appendChild(gw);
+  head('🌐 Classement mondial');
+  if(!acctOn()){gw.insertAdjacentHTML('beforeend','<p style="opacity:.6">Connecte-toi dans Paramètres → Compte en ligne pour voir le classement mondial !</p>');return}
+  const me=SV.profil.pseudo;
+  MODE_GLB.forEach(mode=>{
+    api('/api/leaderboard?mode='+mode+'&top=10').then(j=>{
+      gw.insertAdjacentHTML('beforeend','<h2 style="font-size:.85rem;opacity:.7;margin:8px 0 2px;text-align:left">'+GLB_NAMES[mode]+'</h2>');
+      if(!j.list.length){gw.insertAdjacentHTML('beforeend','<p style="opacity:.6">Personne n\'a encore de score — sois le premier !</p>');return}
+      j.list.forEach((e,i)=>{
+        const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+        const mine=e.pseudo===me?'color:#fbbf24;font-weight:700':'';
+        gw.insertAdjacentHTML('beforeend','<div class="lbrow" style="'+mine+'"><span class="rk">'+medal+'</span><span class="nm">'+e.pseudo+'</span><span class="sc">'+e.value+(mode==='auto'?' pts':'')+'</span></div>');
+      });
+    }).catch(()=>gw.insertAdjacentHTML('beforeend','<p style="opacity:.6">⚠️ Serveur injoable : vérifie l\'URL dans Paramètres.</p>'));
+  });
 }
+const MODE_GLB=['auto','circuit'];
+const GLB_NAMES={auto:'🚗 Autoroute — points',circuit:'🏎️ Circuit — performance'};
 
 /* ---- Paramètres ---- */
 const AVATARS=['🏎️','🚗','🚙','🏍️','🛻','👾','🦊','🐙','🤖','👑','🎩','⚡'];
@@ -2134,6 +2271,7 @@ function renderSettings(){
   document.getElementById('setTheme').textContent=SV.theme==='dark'?'🌙 Sombre':SV.theme==='light'?'☀️ Clair':'🌓 Automatique';
   document.getElementById('setSound').textContent=SV.mute?'🔇 Coupé':'🔊 Activé';
   document.getElementById('setAnim').textContent=SV.anim?'✨ Activées':'⏸ Désactivées';
+  acctSettings();
 }
 document.getElementById('pseudoIn').addEventListener('input',e=>{
   SV.profil=SV.profil||{avatar:'🏎️'};
