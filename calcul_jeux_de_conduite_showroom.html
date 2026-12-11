@@ -46,6 +46,18 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 .vcard.sel{border-color:var(--ac);box-shadow:0 4px 12px rgba(229,72,77,.25)}
 .vcard:disabled{opacity:.48;cursor:not-allowed}
 .vcard canvas{display:block;margin:0 auto;border:0;border-radius:0}
+.vcard.locked{border-style:dashed;border-color:rgba(229,72,77,.75);background:color-mix(in srgb,var(--card) 88%,#000)}
+.vcard.locked canvas{filter:grayscale(.9) brightness(.75)}
+.vcard.locked b,.vcard.locked small{opacity:.75}
+.vcard.locked .lk{position:absolute;top:5px;right:6px;font-size:1.25rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.locktag{position:absolute;left:5px;bottom:5px;right:5px;font-size:.6rem;font-weight:800;padding:2px 4px;border-radius:8px;text-align:center;color:#fff;letter-spacing:.02em}
+.locktag.ok{background:#16a34a;box-shadow:0 0 10px rgba(34,197,94,.65);animation:lockpulse 1.6s infinite}
+.locktag.ko{background:rgba(229,72,77,.92)}
+@keyframes lockpulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+body.noanim .locktag.ok{animation:none}
+.srleft{position:relative}
+#srlock{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(229,72,77,.96);color:#fff;padding:9px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:86%;z-index:2}
+#srlock small{display:block;font-weight:600;font-size:.76rem;opacity:.95;margin-top:2px}
 .vcard b{font-size:.84rem;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcard small{display:block;font-size:.7rem;opacity:.82}
 .bar{height:8px;background:var(--line);border-radius:6px;margin:6px auto;max-width:320px;overflow:hidden}
@@ -328,6 +340,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <div class="srbody">
       <div class="srleft">
         <canvas id="srcv" width="640" height="640"></canvas>
+        <div id="srlock" style="display:none"></div>
         <div class="srhint">🖱️ Glisse pour faire tourner le véhicule à 360°</div>
       </div>
       <div class="srright">
@@ -776,13 +789,17 @@ function upd(){
     if(curFilter!=='all'&&carCat(p)!==curFilter)return;
     const own=isOwned(p),lock=!own;
     const b=document.createElement('button');
-    b.className='vcard'+(p.st===mine.st?' sel':'');
+    b.className='vcard'+(p.st===mine.st?' sel':'')+(lock?' locked':'');
     let reqLabel;
     if(own)reqLabel=SV.sel===i?'⭐ Sélectionnée — clique pour le showroom':'✓ Possédée — clique pour le showroom';
     else if(p.ach)reqLabel='🔒 '+p.ach+' succès ou '+carPrice(p).toLocaleString('fr-FR')+' 💰';
     else if(p.reqStat)reqLabel='🔒 '+p.reqVal+' '+({wins:'victoires',del:'livraisons',expl:'% carte',score:'pts',near:'frôlements',boost:'boosts'}[p.reqStat]||'')+' ou '+carPrice(p).toLocaleString('fr-FR')+' 💰';
     else reqLabel='🔒 '+p.at+' XP ou '+carPrice(p).toLocaleString('fr-FR')+' 💰';
     b.innerHTML='<canvas width="60" height="72"></canvas><b>'+p.n+'</b><small>'+CAT_NAME[carCat(p)]+'</small><small>'+reqLabel+'</small>';
+    if(lock){
+      const can=(SV.credits||0)>=carPrice(p);
+      b.innerHTML+='<span class="lk">🔒</span><span class="locktag '+(can?'ok':'ko')+'">'+(can?'✓ TU PEUX L\'ACHETER !':'+'+carPrice(p).toLocaleString('fr-FR')+' 💰')+'</span>';
+    }
     b.onclick=()=>openShowroom(p,i);
     pk.appendChild(b);
     const c2=b.firstChild.getContext('2d'),d=STY[p.st],sc=Math.min(48/d.w,64/d.h),main=ctx;
@@ -849,7 +866,12 @@ function renderShowroom(){
   document.getElementById('srn').textContent=p.n;
   document.getElementById('srcat').textContent=CAT_NAME[carCat(p)]+' • '+(p.ach?p.ach+' succès':p.reqStat?p.reqTxt:p.at+' XP requis');
   document.getElementById('srdesc').textContent=(p.tip?p.tip:p.n+' — '+CAT_NAME[carCat(p)])+(p.reqStat?' (ou débloquée : '+p.reqTxt+')':'');
-  document.getElementById('srprice').textContent=own?'✓ À toi !':'Prix : '+carPrice(p).toLocaleString('fr-FR')+' crédits (revente : '+carSell(p).toLocaleString('fr-FR')+')';
+  const canBuy=(SV.credits||0)>=carPrice(p);
+  document.getElementById('srprice').innerHTML=own?'✓ À toi !':'Prix : <b style="color:'+(canBuy?'#16a34a':'#e5484d')+'">'+carPrice(p).toLocaleString('fr-FR')+' 💰</b> (revente : '+carSell(p).toLocaleString('fr-FR')+')';
+  const lk=document.getElementById('srlock');
+  lk.style.display=own?'none':'block';
+  lk.innerHTML='🔒 VERROUILLÉE<small>'+(p.ach?p.ach+' succès':p.reqStat?p.reqTxt:p.at+' XP')+' — ou '+carPrice(p).toLocaleString('fr-FR')+' 💰'+(canBuy?' • achetable maintenant !':'')+'</small>';
+  document.getElementById('srcv').style.filter=own?'':'grayscale(.85)';
   document.getElementById('srstate').textContent=own
     ?(SV.sel===srIdx?'C’est le véhicule avec lequel tu joues.':'Possédée — sélectionne-la pour jouer avec.')
     :('Débloquée normalement à '+(p.ach?p.ach+' succès':p.reqStat?p.reqTxt:p.at+' XP')+' — ou achète-la tout de suite ! Solde : '+(SV.credits||0).toLocaleString('fr-FR')+' 💰');
