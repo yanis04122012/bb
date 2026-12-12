@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
-const MODES = ['auto', 'circuit', 'lap', 'aventure'];
+const MODES = ['auto', 'circuit', 'lap', 'aventure', 'drag'];
 
 function hashPin(pin) {
   return crypto.createHash('sha256').update('calcul.com:' + pin).digest('hex');
@@ -34,6 +34,7 @@ function loadDb() {
     db.users = parsed.users || {};
     db.scores = parsed.scores || {};
     MODES.forEach(m => { if (!Array.isArray(db.scores[m])) db.scores[m] = []; });
+    Object.values(db.users).forEach(u => { if (!Array.isArray(u.friends)) u.friends = []; });
   } catch (e) { /* première exécution : base vide */ }
 }
 
@@ -81,7 +82,11 @@ function publicProfile(u) {
     level: Math.floor((s.xp || 0) / 150) + 1,
     ach: s.ach ? Object.keys(s.ach).length : 0,
     vehicles: Array.isArray(s.owned) ? s.owned.length : 0,
-    best: { auto: best.auto || 0, r3d: best.r3d || 0 },
+    best: { auto: best.auto || 0, r3d: best.r3d || 0, drag: best.drag || 0, park: best.park || 0 },
+    garage: (Array.isArray(s.owned) ? s.owned : [])
+      .filter(id => !(Array.isArray(s.sold) && s.sold.includes(id)))
+      .slice(0, 40)
+      .map(id => ({ id: String(id), col: (s.cols && s.cols[id]) || '' })),
     laps: (best.laps && typeof best.laps === 'object') ? best.laps : {},
     tops,
     runs: (s.stat && s.stat.runs) || 0,
@@ -197,6 +202,44 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ---------- Profil public d'un joueur ----------
+    // ---------- Amis ----------
+    if (route === '/api/friends' && req.method === 'GET') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      if (!Array.isArray(u.friends)) u.friends = [];
+      const list = u.friends
+        .map(n => db.users[n])
+        .filter(Boolean)
+        .map(x => {
+          const sv = x.save || {};
+          const pf = publicProfile(x);
+          return { pseudo: x.pseudo, avatar: pf.avatar, level: pf.level, xp: pf.xp,
+                   best: pf.best, vehicles: pf.vehicles, updated: x.updated };
+        });
+      return send(res, 200, { ok: true, list });
+    }
+
+    if (route === '/api/friends' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      if (!Array.isArray(u.friends)) u.friends = [];
+      const b = await readBody(req);
+      const name = String(b.pseudo || '');
+      if (!validPseudo(name)) return send(res, 400, { error: 'Pseudo invalide' });
+      if (b.del) {
+        u.friends = u.friends.filter(f => f !== name);
+        saveDb();
+        return send(res, 200, { ok: true });
+      }
+      if (name === u.pseudo) return send(res, 400, { error: 'Tu ne peux pas t\'ajouter toi-même !' });
+      if (!db.users[name]) return send(res, 404, { error: 'Aucun joueur avec ce pseudo' });
+      if (u.friends.includes(name)) return send(res, 400, { error: 'Déjà dans tes amis' });
+      if (u.friends.length >= 20) return send(res, 400, { error: 'Maximum 20 amis' });
+      u.friends.push(name);
+      saveDb();
+      return send(res, 200, { ok: true });
+    }
+
     if (route === '/api/profile' && req.method === 'GET') {
       const name = url.searchParams.get('pseudo') || '';
       if (!validPseudo(name)) return send(res, 400, { error: 'Pseudo invalide' });
