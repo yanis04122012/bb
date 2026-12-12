@@ -1054,11 +1054,10 @@ let gqTxtV='',gqPv=0,gqWv=0;
   if(b2)b2.onchange=()=>{gqPv=+b2.value;upd();snd('pick')};
   if(c3)c3.onchange=()=>{gqWv=+c3.value;upd();snd('pick')};
 })();
-function upd(){
+let cardsDefer=false,cardsDirty=false;
+function buildCards(){
   pk.innerHTML='';
   const cvJobs=[];
-  document.getElementById('vcount').textContent=nUn()+'/'+PICKS.length;
-  document.getElementById('cred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
   PICKS.forEach((p,i)=>{
     if(curFilter==='fav'&&!(SV.fav||[]).includes(p.st))return;
     if(curFilter!=='all'&&curFilter!=='fav'&&carCat(p)!==curFilter)return;
@@ -1095,6 +1094,12 @@ function upd(){
     }
     if(cvJobs.length)requestAnimationFrame(drawCards);
   })();
+  cardsDirty=false;
+}
+function upd(){
+  document.getElementById('vcount').textContent=nUn()+'/'+PICKS.length;
+  document.getElementById('cred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
+  if(cardsDefer){cardsDirty=true}else buildCards();
   const nx=PICKS.find(p=>!p.ach&&!p.reqStat&&p.at>SV.xp),pvList=PICKS.filter(p=>!p.ach&&!p.reqStat&&p.at<=SV.xp);
   const pv=pvList.length?pvList[pvList.length-1].at:0;
   const bestLapAny=Object.values(SV.best.laps).filter(v=>v>0).sort((a,b)=>a-b)[0]||SV.best.lap;
@@ -2436,7 +2441,8 @@ function aventure(){
   };
 }
 
-upd();
+cardsDefer=true;upd();
+setTimeout(()=>{cardsDefer=false;if(cardsDirty)upd()},180);
 
 /* ===== EN-TÊTE, PROFIL, HISTORIQUE, BOUTIQUE, CARTE, STATS, CLASSEMENT, PARAMÈTRES, TUTO ===== */
 function renderHeader(){
@@ -2866,7 +2872,7 @@ applyAnim();
   const b=document.getElementById('boot');if(!b)return;
   const tips=['💡 Astuce : Shift = nitro !','🛞 Passe au showroom pour personnaliser ta voiture','⭐ Mets tes voitures préférées en favori','🌧️ Il pleut parfois en MODE 3D… allume tes phares !','☁️ Connecte ton compte pour retrouver ta progression partout','🪄 Plaque, vitres teintées, bandes : onglet Extras du showroom'];
   const bt=document.getElementById('bootTip');if(bt)bt.textContent=tips[Math.floor(Math.random()*tips.length)];
-  setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},460)},600);
+  setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},300)},300);
 })();
 if(!SV.tuto)setTimeout(showTuto,600);
 
