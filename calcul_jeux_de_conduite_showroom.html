@@ -65,6 +65,11 @@ body.noanim .locktag.ok{animation:none}
 .lbsearch input{flex:1;min-width:0}
 .srvhelp{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:8px 12px;font-size:.78rem;margin:6px 12px 10px;line-height:1.5}
 .srvhelp code{background:rgba(128,128,128,.18);border-radius:4px;padding:1px 5px;font-size:.72rem}
+.tutocard{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.12));border:2px solid rgba(99,102,241,.5);border-radius:12px;padding:10px 14px;font-size:.85rem;text-align:left;line-height:1.5}
+.tutocard.done{border-color:#16a34a;background:linear-gradient(135deg,rgba(22,163,74,.15),rgba(34,197,94,.1))}
+.tutocard .bar{margin-top:6px}
+#finale{position:fixed;inset:0;background:rgba(8,10,20,.82);display:flex;align-items:center;justify-content:center;z-index:200}
+.finbox{background:linear-gradient(160deg,#1e293b,#0f172a);border:3px solid #fbbf24;border-radius:20px;padding:24px 26px;max-width:340px;text-align:center;color:#fff;box-shadow:0 0 40px rgba(251,191,36,.35)}
 .srleft{position:relative}
 #srlock{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(229,72,77,.96);color:#fff;padding:9px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:86%;z-index:2}
 #srlock small{display:block;font-weight:600;font-size:.76rem;opacity:.95;margin-top:2px}
@@ -235,7 +240,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.10</b> 🎥caméra • ☁️en ligne • 🔍joueurs • 🧪3D</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.11</b> 🎓tuto • 🛒boutique • 🏆fin • 🎥caméra</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -250,6 +255,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
   <p style="text-align:center;margin:0 0 10px"><button class="btn" id="dailyBtn">🎁 Bonus quotidien</button></p>
+  <p id="tutoCard" style="margin:4px 12px 8px"></p>
   <div class="menu">
     <button class="card" onclick="start('auto')"><span>🚗</span><b>Autoroute</b>Esquive le trafic, frôle les voitures et attrape les bonus.<small>Mode endurance • combo & turbo</small></button>
     <button class="card" onclick="openTrackModal()"><span>🏎️</span><b>Circuit</b>4 tracés variés avec boost et adversaires redoutables.<small>Course 3 tours • records par circuit</small></button>
@@ -330,6 +336,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.11 — 🎓 Tuto à jouer, boutique XXL & fin du jeu</h3><ul>
+      <li>🎓 <b>Gros tuto à jouer</b> : 10 missions qui se valident en jouant (course, showroom, achat, peinture, livraison, boutique, 3D…) + 500 XP bonus à la fin</li>
+      <li>🖥️ Bouton <b>Plein écran</b> directement pendant le jeu (à côté de Pause)</li>
+      <li>🚗 <b>4 nouvelles voitures de luxe</b> jusqu'à 54 300 💰 : Aurore S1, Faucon Noir, Éclair Solaire, Titan Royal</li>
+      <li>🛒 <b>Boutique relookée</b> en 3 sections : 10 peintures premium, 6 titres, et <b>3 caisses mystère</b> (Bronze 400, Argent 900, Or 2000 — jackpot 10 000 💰)</li>
+      <li>🏆 <b>Fin du jeu</b> : atteins 15 succès + niveau 8 + 10 véhicules pour devenir <b>Légende de calcul.com</b> (écran de victoire doré, +3 000 💰) — environ 2 h de jeu !</li>
+      <li>⏱️ Temps de jeu total compté et affiché dans l'écran de victoire</li>
+    </ul></div>
     <div class="majcard"><h3>v1.10 — 🎥 Caméra voiture (Aventure)</h3><ul>
       <li>🎥 Nouvelle caméra : le monde tourne autour de ta voiture, qui reste <b>toujours pointée vers le haut</b> (le sens de tes flèches !)</li>
       <li>⌨️ Touche <b>V</b> en Aventure pour activer/désactiver (réglage mémorisé)</li>
@@ -398,6 +412,18 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </ul></div>
   </div>
   <footer>Ta progression est sauvegardée sur cet appareil et, si tu es connecté, envoyée sur ton serveur pour la retrouver partout.</footer>
+</div>
+
+<!-- Fin de carrière -->
+<div id="finale" onclick="if(event.target===this)this.style.display='none'" style="display:none">
+  <div class="finbox">
+    <div style="font-size:3rem">🏆</div>
+    <h2 style="margin:4px 0">TU AS FINI CALCUL.COM !</h2>
+    <p style="opacity:.9;font-size:.9rem">Tu es devenu une <b>Légende de calcul.com</b> : 15 succès, niveau 8 et 10 véhicules !<br>Titre <b>« Légende Vivante »</b> débloqué + <b>3 000 💰</b> de prime !</p>
+    <p id="finStats" style="font-size:.85rem;opacity:.9"></p>
+    <p style="font-size:.75rem;opacity:.7">Le jeu continue : reste des véhicules, des succès et des records à chercher !</p>
+    <button class="btn" onclick="document.getElementById('finale').style.display='none'">Continuer à jouer !</button>
+  </div>
 </div>
 
 <!-- Tutoriel nouveau joueur -->
@@ -471,6 +497,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <button class="btn sec" onclick="stop()">← Menu</button>
   <button class="btn" onclick="cur&&cur.restart()">↻ Recommencer</button>
   <button class="btn sec" id="pz" onclick="togglePause()">⏸ Pause</button>
+  <button class="btn sec" onclick="toggleFS()">⛶ Plein écran</button>
   <button class="btn sec" id="zoomBtn" style="display:none" onclick="cur&&cur.toggleZoom&&cur.toggleZoom()">🔍 Zoom</button>
   <div id="info"></div>
   <canvas id="c" width="360" height="560"></canvas>
@@ -528,7 +555,7 @@ document.getElementById('themeBtn').onclick=()=>{
 applyTheme();
 
 let NOSAVE=false;
-function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
+function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{checkTuto()}catch(e){}try{checkFin()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
 
 /* ---- Compte en ligne (serveur calcul.com) ---- */
 const SRV_DEFAUT='https://bb-tfha.onrender.com';
@@ -666,12 +693,13 @@ function engStop(){
     setTimeout(()=>{[e.a,e.b,e.sub,e.w,e.sk].forEach(x=>{try{x.stop();x.disconnect()}catch(y){}})},120)}catch(x){}}
 function muteIcon(){document.getElementById('mute').textContent=SV.mute?'🔇':'🔊'}
 document.getElementById('mute').onclick=()=>{SV.mute=!SV.mute;muteIcon();save();if(SV.mute)engStop();else{if(gameOpen()&&!paused)engStart();snd('beep')}};muteIcon();
-document.getElementById('fsBtn').onclick=()=>{
+function toggleFS(){
   try{
     if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}
     else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
   }catch(e){}
-};
+}
+document.getElementById('fsBtn').onclick=toggleFS;
 
 let paused=false;
 function gameOpen(){return document.getElementById('game').style.display==='block'}
@@ -754,6 +782,10 @@ const PICKS=[
  {n:'Hypercar',st:'hypercar',col:'#06b6d4',at:17500,spd:1.65,acc:2.1,hnd:1.35,lives:1,pt:1.8,ss:[5,5,5,2],tip:'Prototype ultime de vitesse pure'},
  {n:'GT3 RS',st:'gt3',col:'#f97316',at:22000,spd:1.6,acc:1.95,hnd:1.5,lives:1,pt:1.75,ss:[5,5,5,2],tip:'Aérodynamique d’endurance chirurgicale'},
  {n:'Concept Vision',st:'concept',col:'#ec4899',at:28000,spd:1.72,acc:2.15,hnd:1.45,lives:2,pt:1.9,ss:[5,5,5,3],tip:'Ligne futuriste et double châssis renforcé'},
+ {n:'Aurore S1',st:'hypercar',col:'#fde047',at:38000,spd:1.8,acc:2.3,hnd:1.5,lives:2,pt:2.05,ss:[5,5,5,3],tip:'Édition dorée de l\'hypercar : luxe et vitesse'},
+ {n:'Faucon Noir',st:'gt3',col:'#111827',at:48000,spd:1.82,acc:2.32,hnd:1.6,lives:2,pt:2.1,ss:[5,5,5,3],tip:'Noire mate, presque invisible la nuit'},
+ {n:'Éclair Solaire',st:'concept',col:'#f59e0b',at:65000,spd:1.92,acc:2.42,hnd:1.55,lives:2,pt:2.15,ss:[5,5,5,3],tip:'Panneaux solaires intégrés : le futur'},
+ {n:'Titan Royal',st:'cyber',col:'#d4af37',at:90000,spd:1.5,acc:1.9,hnd:1.3,lives:6,pt:1.9,off:5.0,ss:[5,5,4,5],tip:'Le SUV royal à 6 vies : le plus cher du jeu !'},
  {n:'Monster Truck',st:'monster',col:'#16a34a',at:0,ach:15,spd:.9,acc:.85,hnd:.8,lives:6,pt:.4,off:4.5,ss:[3,2,2,5],tip:'Récompense des 15 succès : 6 vies !'},
  {n:'Char Blindé',st:'tank',col:'#4d7c0f',at:0,reqStat:'wins',reqVal:5,reqTxt:'5 victoires en Circuit',spd:.85,acc:.8,hnd:.85,lives:7,pt:.45,off:4.8,ss:[2,2,3,5],tip:'Débloqué après 5 victoires : 7 vies !'},
  {n:'Dakar Raid',st:'dakar',col:'#eab308',at:0,reqStat:'del',reqVal:12,reqTxt:'12 livraisons en Aventure',spd:1.25,acc:1.4,hnd:1.3,lives:4,pt:1.35,off:4.9,ss:[4,4,4,4],tip:'12 livraisons : taillé pour le désert et les pistes'},
@@ -967,6 +999,7 @@ function statBarsHtml(p){
 }
 
 function openShowroom(p,i){
+  inc('sroom');
   srCar=p;srIdx=i;srTab='col';srAuto(true);
   document.getElementById('sroom').style.display='flex';
   renderShowroom();startSrLoop();
@@ -2235,6 +2268,59 @@ document.getElementById('dailyBtn').onclick=()=>{
 };
 updDailyBtn();
 
+/* ---- Tuto à jouer : 10 missions ---- */
+const TUTO_QUESTS=[
+  {t:'Lance une partie',d:'Clique sur 🚗 Autoroute et joue ta première course !',xp:30,ok:()=>st('runs')>=1},
+  {t:'Marque 500 pts',d:'Atteins 500 points en Autoroute (frôle les voitures pour le combo !)',xp:50,ok:()=>st('score')>=500},
+  {t:'Ouvre un showroom',d:'Dans le Garage, clique sur une voiture pour la voir en grand',xp:30,ok:()=>st('sroom')>=1},
+  {t:'Achète un véhicule',d:'Achète une voiture avec tes crédits dans le showroom',xp:60,ok:()=>(SV.owned||[]).length>=2},
+  {t:'Peins ta voiture',d:'Choisis une couleur dans le showroom 🎨',xp:40,ok:()=>Object.keys(SV.cols||{}).length>=1},
+  {t:'Fais une livraison',d:'En Aventure 🌍, va chercher le colis et livre-le',xp:80,ok:()=>st('del')>=1},
+  {t:'Achète à la boutique',d:'Achète un article à la boutique 🛒 (caisse conseillée !)',xp:50,ok:()=>st('shopbuy')>=1},
+  {t:'Teste le Test 3D',d:'Joue au mode 🧪 et ramasse 5 pièces 🪙',xp:80,ok:()=>st('coins')>=5},
+  {t:'Cumule 2 000 crédits',d:'Économise jusqu\'à 2 000 💰',xp:100,ok:()=>(SV.credits||0)>=2000},
+  {t:'Débloque 5 véhicules',d:'Possède 5 véhicules dans ton garage',xp:150,ok:()=>(SV.owned||[]).length>=5}
+];
+function checkTuto(){
+  SV.tq=SV.tq||0;let moved=false;
+  while(SV.tq<TUTO_QUESTS.length&&TUTO_QUESTS[SV.tq].ok()){
+    const q=TUTO_QUESTS[SV.tq];SV.tq++;moved=true;
+    toast('🎓 Mission '+(SV.tq)+'/'+TUTO_QUESTS.length+' réussie : '+q.t+' (+'+q.xp+' XP)');snd('unlock');gain(q.xp);
+    if(SV.tq===TUTO_QUESTS.length){toast('🏆 TUTORIEL TERMINÉ ! Tu maîtrises calcul.com ! +500 XP bonus');gain(500);snd('win')}
+  }
+  if(moved)renderTutoWidget();
+}
+function renderTutoWidget(){
+  const el=document.getElementById('tutoCard');if(!el)return;
+  SV.tq=SV.tq||0;
+  const lvl=Math.floor((SV.xp||0)/150)+1;
+  const carPct=Math.round(100*Math.min(1,(achCount()/15+lvl/8+(SV.owned||[]).length/10)/3));
+  const career=SV.finished?'🏆 Carrière terminée — tu es une <b>LÉGENDE</b> !':'🏆 Carrière (fin du jeu) : '+carPct+'% — 15 succès • niveau 8 • 10 véhicules';
+  if(SV.tq>=TUTO_QUESTS.length){
+    el.innerHTML='<div class="tutocard done"><b>🎓 Tutoriel terminé, bravo !</b><br><small>'+career+'</small><div class="bar"><i style="width:'+carPct+'%"></i></div></div>';
+    return;
+  }
+  const q=TUTO_QUESTS[SV.tq];
+  el.innerHTML='<div class="tutocard"><b>🎓 Mission '+(SV.tq+1)+'/'+TUTO_QUESTS.length+' : '+q.t+'</b><br><small>'+q.d+' — récompense : +'+q.xp+' XP</small><div class="bar"><i style="width:'+Math.round(100*SV.tq/TUTO_QUESTS.length)+'%"></i></div><small style="opacity:.7">'+career+'</small></div>';
+}
+function checkFin(){
+  if(SV.finished)return;
+  const lvl=Math.floor((SV.xp||0)/150)+1;
+  if(achCount()<15||lvl<8||(SV.owned||[]).length<10)return;
+  SV.finished=1;SV.title='legende';
+  SV.shop.titles=SV.shop.titles||[];if(!SV.shop.titles.includes('legende'))SV.shop.titles.push('legende');
+  SV.credits=(SV.credits||0)+3000;
+  showFin();
+}
+function fmtPlay(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>0?h+' h '+m+' min':m+' min'}
+function showFin(){
+  const o=document.getElementById('finale');if(!o)return;
+  const st2=document.getElementById('finStats');
+  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+Math.floor((SV.xp||0)/150)+1+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
+  o.style.display='flex';snd('win');renderHeader();
+}
+renderTutoWidget();
+
 function addHist(mode,info){
   SV.hist=SV.hist||[];
   SV.hist.unshift(Object.assign({t:Date.now(),m:mode},info||{}));
@@ -2252,20 +2338,29 @@ const PREMIUM_COLS=[
   {id:'neon',n:'Rose néon',c:'#ff2fb3',price:700},
   {id:'acid',n:'Vert acide',c:'#a3ff12',price:700},
   {id:'glacier',n:'Bleu glacier',c:'#9adcff',price:700},
-  {id:'royal',n:'Pourpre royal',c:'#7b2ff7',price:800}
+  {id:'royal',n:'Pourpre royal',c:'#7b2ff7',price:800},
+  {id:'nuit',n:'Nuit arctique',c:'#1e3a8a',price:900},
+  {id:'perle',n:'Blanc nacré',c:'#f8fafc',price:950},
+  {id:'lava',n:'Orange lave',c:'#ea580c',price:1000},
+  {id:'menthe',n:'Menthe givrée',c:'#6ee7b7',price:1100}
 ];
 const SHOP_TITLES=[
   {id:'roi',n:'Roi de la Route',price:1500},
+  {id:'tete',n:'Tête Brûlée',price:900},
+  {id:'champ3d',n:'Champion du 3D',price:1400},
   {id:'faucon',n:'Faucon du Bitume',price:2500},
+  {id:'tycoon',n:'Magnat du Volant',price:4000},
   {id:'legende',n:'Légende Vivante',price:5000}
 ];
-const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',faucon:'Faucon du Bitume',legende:'Légende Vivante'};
+const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',tete:'Tête Brûlée',champ3d:'Champion du 3D',faucon:'Faucon du Bitume',tycoon:'Magnat du Volant',legende:'Légende Vivante'};
 function palAll(){return PALETTE.concat((SV.shop&&SV.shop.cols||[]).map(id=>(PREMIUM_COLS.find(p=>p.id===id)||{}).c).filter(Boolean))}
 
 function renderShop(){
   document.getElementById('shopcred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
   const g=document.getElementById('shopgrid');g.innerHTML='';
   SV.shop.cols=SV.shop.cols||[];SV.shop.titles=SV.shop.titles||[];
+  function section(t,d){const h=document.createElement('h2');h.style.cssText='font-size:.95rem;opacity:.75;margin:12px 0 4px;text-align:left;width:100%';h.textContent=t;g.appendChild(h);
+    const s=document.createElement('small');s.style.cssText='opacity:.6;width:100%;display:block;margin-bottom:6px;text-align:left';s.textContent=d;g.appendChild(s)}
   function item(ico,name,desc,price,owned,act,ownedTxt){
     const d=document.createElement('div');d.className='shopitem'+(owned?' owned':'');
     d.innerHTML='<div class="si-ico">'+ico+'</div><b>'+name+'</b><small>'+desc+'</small>';
@@ -2273,25 +2368,40 @@ function renderShop(){
     btn.textContent=owned?(ownedTxt||'✓ Acquis'):price+' 💰';btn.disabled=owned;
     btn.onclick=act;d.appendChild(btn);g.appendChild(d);
   }
-  PREMIUM_COLS.forEach(c=>item('🎨','Peinture '+c.n,'Couleur premium pour tous tes véhicules (dans le garage et le showroom).',c.price,SV.shop.cols.includes(c.id),()=>{
-    if((SV.credits||0)<c.price){toast('❌ Pas assez de crédits !');snd('fail');return}
-    SV.credits-=c.price;SV.shop.cols.push(c.id);save();renderShop();upd();snd('win');toast('🎨 Peinture '+c.n+' débloquée !');
+  function pay(price){if((SV.credits||0)<price){toast('❌ Pas assez de crédits !');snd('fail');return false}SV.credits-=price;inc('shopbuy');return true}
+  section('🎨 Peintures premium ('+SV.shop.cols.length+'/'+PREMIUM_COLS.length+')','Une couleur premium s\'applique à tous tes véhicules.');
+  PREMIUM_COLS.forEach(c=>item('🎨','Peinture '+c.n,'Couleur premium exclusive pour le garage et le showroom.',c.price,SV.shop.cols.includes(c.id),()=>{
+    if(!pay(c.price))return;SV.shop.cols.push(c.id);save();renderShop();upd();snd('win');toast('🎨 Peinture '+c.n+' débloquée !');
   }));
-  SHOP_TITLES.forEach(t=>item('👑','Titre : '+t.n,'Un titre prestige affiché sous ton pseudo dans le menu.',t.price,SV.shop.titles.includes(t.id),()=>{
-    if((SV.credits||0)<t.price){toast('❌ Pas assez de crédits !');snd('fail');return}
-    SV.credits-=t.price;SV.shop.titles.push(t.id);SV.title=t.id;save();renderShop();renderHeader();snd('win');toast('👑 Titre « '+t.n+' » équipé !');
+  section('👑 Titres prestige','Le titre s\'affiche sous ton pseudo. Tu peux changer quand tu veux.');
+  SHOP_TITLES.forEach(t=>item('👑',t.n,'Titre prestige unique. Prix : '+t.price+' 💰.',t.price,SV.shop.titles.includes(t.id),()=>{
+    if(!pay(t.price))return;SV.shop.titles.push(t.id);SV.title=t.id;save();renderShop();renderHeader();snd('win');toast('👑 Titre « '+t.n+' » acheté et équipé !');
   },'✓ Acquis — clique'));
-  item('📦','Caisse mystère','Une récompense aléatoire : crédits (x0,5 à x4), XP, ou une peinture premium !',750,false,()=>{
-    if((SV.credits||0)<750){toast('❌ Pas assez de crédits !');snd('fail');return}
-    SV.credits-=750;
-    const r=Math.random();
-    if(r<.55){const amt=Math.round(375+Math.random()*2625);SV.credits+=amt;toast('📦 La caisse contient '+amt+' 💰 !');snd(amt>=1000?'win':'coin')}
-    else if(r<.8){const amt=Math.round(80+Math.random()*420);SV.xp+=amt;syncOwned();toast('📦 La caisse contient '+amt+' XP !');snd('unlock')}
-    else{
-      const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
-      if(left.length){const c=left[Math.floor(Math.random()*left.length)];SV.shop.cols.push(c.id);toast('📦 Rare ! Peinture '+c.n+' débloquée !');snd('win')}
-      else{SV.credits+=1500;toast('📦 Toutes les peintures déjà acquises : +1 500 💰 !');snd('win')}
+  section('🎁 Caisses mystère (3 niveaux)','Plus la caisse est chère, plus le jackpot est gros !');
+  item('📦','Caisse Bronze','Récompense aléatoire : crédits (x0,5 à x2,5) ou XP.',400,false,()=>{
+    if(!pay(400))return;const r=Math.random();
+    if(r<.6){const amt=Math.round(200+Math.random()*800);SV.credits+=amt;toast('📦 La caisse contient '+amt+' 💰 !');snd(amt>=600?'win':'coin')}
+    else{const amt=Math.round(50+Math.random()*150);SV.xp+=amt;syncOwned();toast('📦 La caisse contient '+amt+' XP !');snd('unlock')}
+    save();renderShop();upd();
+  },'Ouvrir');
+  item('🥈','Caisse Argent','Meilleurs lots : crédits (x1 à x4), grosse XP, ou une peinture premium !',900,false,()=>{
+    if(!pay(900))return;const r=Math.random();
+    if(r<.5){const amt=Math.round(900+Math.random()*2700);SV.credits+=amt;toast('🥈 La caisse contient '+amt+' 💰 !');snd(amt>=1800?'win':'coin')}
+    else if(r<.8){const amt=Math.round(150+Math.random()*450);SV.xp+=amt;syncOwned();toast('🥈 La caisse contient '+amt+' XP !');snd('unlock')}
+    else{const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
+      if(left.length){const c=left[Math.floor(Math.random()*left.length)];SV.shop.cols.push(c.id);toast('🥈 Rare ! Peinture '+c.n+' débloquée !');snd('win')}
+      else{SV.credits+=1800;toast('🥈 Peintures complètes : +1 800 💰 !');snd('win')}
     }
+    save();renderShop();upd();
+  },'Ouvrir');
+  item('👑','Caisse Or','LA grosse loterie : jackpot jusqu\'à 10 000 💰, peinture rare garantie ou trésor d\'XP !',2000,false,()=>{
+    if(!pay(2000))return;const r=Math.random();
+    if(r<.35){const amt=Math.round(2000+Math.random()*8000);SV.credits+=amt;toast('👑 JACKPOT ! '+amt+' 💰 !');snd('win')}
+    else if(r<.6){const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
+      if(left.length){const c=left[Math.floor(Math.random()*left.length)];SV.shop.cols.push(c.id);toast('👑 Peinture rare '+c.n+' débloquée !');snd('win')}
+      else{const amt=Math.round(1200+Math.random()*900);SV.xp+=amt;syncOwned();toast('👑 Trésor d\'XP : +'+amt+' XP !');snd('unlock')}
+    }
+    else{const amt=Math.round(300+Math.random()*900);SV.xp+=amt;syncOwned();toast('👑 Trésor d\'XP : +'+amt+' XP !');snd('unlock')}
     save();renderShop();upd();
   },'Ouvrir');
   // Équiper un titre déjà acquis
@@ -2556,10 +2666,11 @@ function start(id){
   cur=id==='auto'?autoroute():id==='circuit'?circuit():id==='3d'?mode3d():aventure();
   cancelAnimationFrame(raf);paused=false;document.getElementById('pz').textContent='⏸ Pause';
   let lt=performance.now(),acc=0,fc=0;
-  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){cur.step();acc-=16.67;n++}if(++fc%30===0)checkAch();})(performance.now());
+  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){cur.step();acc-=16.67;n++}if(++fc%30===0){checkAch();try{checkFin()}catch(e){}}})(performance.now());
 }
 function stop(){
   cancelAnimationFrame(raf);engStop();checkAch();save();upd();
+  SV.playSec=(SV.playSec||0)+(Date.now()-(sessT0||Date.now()))/1000;
   if(curMode==='aventure'&&cur){
     const A=SV.adv||{},dur=Date.now()-sessT0;
     if(dur>60000)addHist('aventure',{dur:Math.round(dur/1000),del:Math.max(0,(A.del||0)-sessDel0),sta:Math.max(0,(A.stars||0)-sessSta0)});
