@@ -248,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.21</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.22</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -270,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.21</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.22</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -288,7 +288,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="menu">
     <button class="card" onclick="start('auto')"><span>🚗</span><b>Autoroute</b>Esquive le trafic, frôle les voitures et attrape les bonus.<small>Mode endurance • combo & turbo</small></button>
     <button class="card" onclick="openTrackModal()"><span>🏎️</span><b>Circuit</b>4 tracés variés avec boost et adversaires redoutables.<small>Course 3 tours • records par circuit</small></button>
-    <button class="card" onclick="start('aventure')"><span>🌍</span><b>Aventure</b>Monde ouvert organique immense : routes sinueuses, ponts, plages, désert, forêt.<small>Livraisons • radars • police • stations</small></button>
+    <button class="card" onclick="start('aventure')"><span>🌍</span><b>Aventure</b>Monde ouvert organique immense : routes sinueuses, ponts, plages, désert, forêt.<small>Livraisons • radars • police • stations</small><small id="avPct"></small></button>
     <button class="card" onclick="start('3d')"><span>🧪</span><b>Test 3D</b>Mode expérimental : route en relief avec virages, collines et trafic à doubler.<small>Béta • essai de la future 3D</small></button>
   </div></div>
   <div class="tab" id="t-garage" style="display:none"><h2>Ton garage (<span id="vcount"></span>)</h2>
@@ -374,6 +374,17 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#a855f7"><h3>v2.22 — 📖 Mode Histoire : « L'Épopée de la Grande Route »</h3><ul>
+      <li>📖 <b>Une vraie histoire</b> avec un début, un milieu et une fin : 12 chapitres de missions !</li>
+      <li>🏙️ <b>6 villes à débloquer</b> progressivement à travers les 5 régions du monde (Prairies, Côte, Forêt, Désert, Montagnes)</li>
+      <li>💬 <b>6 personnages</b> à rencontrer avec dialogues : Marco 🔧, Capitaine Némo ⚓, Luna 🏄, Élo 🌲, Karim 🐪 et Yetti 🏔️</li>
+      <li>🏎️ <b>Rex « l'Éclair »</b>, ton rival, qui évolue avec toi et te défie au duel final !</li>
+      <li>🎬 <b>3 cinématiques</b> : l'intro, l'apparition de Rex et la grande victoire</li>
+      <li>🎯 <b>Objectifs principaux + objectifs secondaires</b> (livraisons, étoiles, radars)</li>
+      <li>📊 Progression de l'histoire affichée en % (dans le menu et pendant le jeu)</li>
+      <li>👑 Récompense finale : 5 000 💰 + le titre « Faucon du Bitume »</li>
+      <li>💾 Sauvegarde automatique de la progression de l'histoire</li>
+    </ul></div>
             <div class="majcard" style="border-color:#ef4444"><h3>v2.21 — 🛠️ Correction du crash du showroom</h3><ul>
       <li>🛠️ <b>Correction du bug « own is not defined »</b> : cliquer sur les onglets de personnalisation (Extras, Jantes…) faisait planter le jeu avec l'écran rouge</li>
     </ul></div>
@@ -552,6 +563,25 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 
 
 
+<!-- 📖 Dialogue de personnage -->
+<div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:flex-end;justify-content:center;padding:16px">
+  <div style="background:var(--bg);border:2px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span id="dlgIco" style="font-size:2rem">🔧</span><b id="dlgWho" style="font-size:1rem"></b></div>
+    <p id="dlgTxt" style="margin:6px 0 12px;font-size:.92rem;line-height:1.5;min-height:3.2em"></p>
+    <button class="btn" id="dlgNext" style="width:100%">Continuer ▶</button>
+  </div>
+</div>
+<!-- 🎬 Cinématique -->
+<div id="cine" style="display:none;position:fixed;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:linear-gradient(160deg,#0b1220,#3b0d1c);color:#fff;text-align:center">
+  <div id="cineIco" style="font-size:4.2rem;animation:bpulse 2s ease infinite">🌍</div>
+  <h2 id="cineT" style="margin:0;font-size:1.5rem"></h2>
+  <p id="cineD" style="max-width:560px;font-size:1rem;line-height:1.6;opacity:.92"></p>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center">
+    <button class="btn" id="cineNext">Continuer ▶</button>
+    <button class="btn" id="cineSkip" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">Passer ⏭</button>
+    <small id="cineCount" style="opacity:.6">1/3</small>
+  </div>
+</div>
 <!-- Modale choix du circuit -->
 <div id="modal" onclick="if(event.target===this)closeTrackModal()">
   <div class="mbox">
@@ -652,14 +682,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.21 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.22 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
 })();
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -672,6 +702,7 @@ try{
     SV.title=String(r.title||'').slice(0,24);
     SV.hist=Array.isArray(r.hist)?r.hist.slice(0,20):[];
     SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
+  if(r.story&&typeof r.story==='object')SV.story=Object.assign({ch:0,cities:[],seen:[],vip:0,intro:0,rex:0,duel:0,fin:0},r.story);
     SV.anim=r.anim===0?0:1;
     SV.credits=(typeof r.credits==='number'&&r.credits>=0)?Math.round(r.credits):2500;
     SV.owned=Array.isArray(r.owned)?r.owned.map(String).slice(0,200):[];
@@ -1186,6 +1217,8 @@ function buildCards(){
 function upd(){
   document.getElementById('vcount').textContent=nUn()+'/'+PICKS.length;
   document.getElementById('cred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
+  const ap=document.getElementById('avPct');
+  if(ap){const st2=storyObj();ap.textContent=st2.fin?'📖 Histoire : terminée à 100 % ! 🏆':'📖 Histoire : ch. '+Math.min((st2.ch||0)+1,12)+'/12 • '+Math.round((st2.ch||0)/12*100)+' %'}
   if(cardsDefer){cardsDirty=true}else buildCards();
   const nx=PICKS.find(p=>!p.ach&&!p.reqStat&&p.at>SV.xp),pvList=PICKS.filter(p=>!p.ach&&!p.reqStat&&p.at<=SV.xp);
   const pv=pvList.length?pvList[pvList.length-1].at:0;
@@ -1920,6 +1953,44 @@ function buildOrganicWorld(){
   };
 }
 
+
+/* ===== 📖 Système d'histoire : dialogues & cinématiques ===== */
+let AV_PAUSE=0;
+function storyObj(){SV.story=SV.story||{ch:0,cities:[],seen:[],vip:0,intro:0,rex:0,duel:0,fin:0};return SV.story}
+const CINES={
+ intro:[{ico:'🌍',t:"L'Épopée de la Grande Route",d:"Bourg-Val, un petit village paisible. Tu es le nouveau livreur, et ton camion... hum, ta voiture, n'attend que toi."},
+        {ico:'🔧',t:"Marco a un plan",d:"« Livre des colis, explore les 5 régions, débloque les villes... et deviens une légende de la route ! »"},
+        {ico:'🏎️',t:"Mais un rival rôde...",d:"Rex « l'Éclair » domine la région depuis des années. Tout le monde le salue. Pour l'instant..."}],
+ rex:[{ico:'🏎️',t:"REX « L'ÉCLAIR »",d:"« Alors c'est toi, le nouveau ? Tu livres des colis... moi je gagne des courses ! On ne joue pas dans la même cour. »"},
+      {ico:'😎',t:"Rex te nargue",d:"« Rejoins-moi au Pic-Granit si tu oses. En attendant... reste sur ta route, petit. »"}],
+ duel:()=>{const st=SV.story||{},lv=Math.floor((SV.xp||0)/150)+1,rv=Math.max(1,Math.min(lv,st.ch||1));
+   return[{ico:'🏔️',t:'Le duel final',d:'Rex (niveau '+rv+', contre ton niveau '+lv+') te défie au sommet ! « Premier à réussir une livraison VIP : le patron. Prêt ? »'}]},
+ fin:[{ico:'🏁',t:'TU AS GAGNÉ !',d:'Rex est battu ! Toute la région acclame ton nom : tu es la nouvelle LÉGENDE DE LA ROUTE !'},
+      {ico:'👑',t:"Rex s'incline",d:"« Bien joué... t'es le meilleur, point final. La route est à toi maintenant. »"},
+      {ico:'🌟',t:"Merci d'avoir joué !",d:"Histoire terminée à 100 % ! Continue d'explorer, de collectionner les voitures et de battre tes records !"}]
+};
+function say(who,ico,lines,done){
+  AV_PAUSE++;
+  const o=document.getElementById('dlg');o.style.display='flex';
+  let i=0;
+  const box=document.getElementById('dlgTxt'),nm=document.getElementById('dlgWho'),ic=document.getElementById('dlgIco'),bt=document.getElementById('dlgNext');
+  const step=()=>{if(i>=lines.length){o.style.display='none';AV_PAUSE--;if(done)done();return}
+    nm.textContent=who;ic.textContent=ico;box.textContent=lines[i];
+    bt.textContent=i>=lines.length-1?'✔ Terminer':'Continuer ▶';i++};
+  bt.onclick=step;step();
+}
+function cine(key,done){
+  const src=CINES[key];const sl=typeof src==='function'?src():src;
+  AV_PAUSE++;
+  const o=document.getElementById('cine');o.style.display='flex';
+  let i=0;
+  const t2=document.getElementById('cineT'),d2=document.getElementById('cineD'),ic2=document.getElementById('cineIco'),ct=document.getElementById('cineCount');
+  const paint=()=>{const sl2=sl[i];ic2.textContent=sl2.ico;t2.textContent=sl2.t;d2.textContent=sl2.d;ct.textContent=(i+1)+'/'+sl.length};
+  const end=()=>{o.style.display='none';AV_PAUSE--;if(done)done()};
+  document.getElementById('cineNext').onclick=()=>{i++;if(i>=sl.length)end();else paint()};
+  document.getElementById('cineSkip').onclick=end;
+  paint();
+}
 function aventure(){
   const W=buildOrganicWorld(),PT=W.pts,stars=W.stars,A=SV.adv||{};
   const c={x:A.x||4800,y:A.y||4500,a:A.a!=null?A.a:0,v:0},cam={x:0,y:0};
@@ -1971,6 +2042,77 @@ function aventure(){
     {t:'50 % de la carte explorée',ok:()=>expPct>=50,xp:500},
     {t:'Flasher tous les radars',ok:()=>doneRadars.size>=W.radars.length,xp:450}
   ];
+  /* ===== 📖 HISTOIRE : « L'Épopée de la Grande Route » ===== */
+  SV.story=SV.story||{ch:0,cities:[],seen:[],vip:0,intro:0,rex:0,duel:0,fin:0};
+  const story=SV.story,vipDel=0;
+  const CITIES=[
+   {n:'Bourg-Val',reg:'Les Prairies',lm:0,need:0,who:'Marco le Mécanicien',ico:'🔧',lines:["Alors c'est TOI, le nouveau ? Moi c'est Marco, je répare tout ce qui roule ici.","Le monde est grand : la Côte, la Forêt, le Désert, les Montagnes...","Commence par livrer des colis : chaque livraison te rendra plus fort. Bonne route !"]},
+   {n:'Port-Azuré',reg:'La Côte',lm:1,need:2,who:'Capitaine Némo',ico:'⚓',lines:["Ahoy ! Bienvenue à Port-Azuré, le port des casse-cou.","J'ai navigué toutes les mers, mais jamais vu un livreur aussi rapide que la rumeur le dit...","Prouve-le : la Plage-Soleil t'attend plus au sud !"]},
+   {n:'Plage-Soleil',reg:'La Côte',lm:5,need:4,who:'Luna la Surfeuse',ico:'🏄',lines:["Yo ! T'as traversé toute la côte ? Respect.","Rex est passé ici avant toi. Il se prend pour le roi de la route...","Continue comme ça et tu le dépasseras, c'est sûr !"]},
+   {n:'Sylve-Nord',reg:'La Forêt',lm:3,need:6,who:'Élo la Garde-Forêt',ico:'🌲',lines:["Chut... tu es en terrain mystique, pilote.","Les arbres ici sont anciens. Reste sur la piste et ouvre les yeux.","Rex s'est perdu trois fois ici. Il crie encore très fort, tu l'entends ?"]},
+   {n:'Oasis-Dunes',reg:'Le Désert',lm:2,need:8,who:'Karim le Nomade',ico:'🐪',lines:["Salam ! Peu de pilotes trouvent mon oasis.","Le désert récompense la patience : vise les étoiles, elles brillent loin.","Quand tu seras prêt, le Pic-Granit se dresse au nord-ouest. Montre à Rex qui est le chef !"]},
+   {n:'Pic-Granit',reg:'Les Montagnes',lm:4,need:10,who:'Yetti le Guide',ico:'🏔️',lines:["...Bienvenue au sommet, jeune pilote.","Ici, Rex attend son rival. Tout le monde parle de toi en bas.","Montre-lui le sommet de ton talent !"]}
+  ];
+  const QUESTS=[
+   {t:"Le vieux garagiste",d:"Va voir Marco à Bourg-Val 🏘️",visit:0,xp:100},
+   {t:"Premier colis",d:"Réussis ta première livraison 📦",ok:()=>del>=1,xp:150,unlock:1},
+   {t:"Bienvenue sur la côte",d:"Rejoins le Capitaine Némo à Port-Azuré ⚓",visit:1,xp:150},
+   {t:"Livreur de la côte",d:"Réussis 3 livraisons 📦",ok:()=>del>=3,xp:250,unlock:2},
+   {t:"L'appel de la plage",d:"Va voir Luna à Plage-Soleil 🏖️",visit:5,xp:200},
+   {t:"Rex l'Éclair",d:"Un rival apparaît... montre-lui qui est le patron !",cine:'rex',xp:300,unlock:3},
+   {t:"La forêt mystique",d:"Trouve Élo à Sylve-Nord 🌲",visit:3,xp:250},
+   {t:"Trésor du désert",d:"Réussis 10 livraisons 📦",ok:()=>del>=10,xp:400,unlock:4},
+   {t:"L'oasis secrète",d:"Va voir Karim à Oasis-Dunes 🏜️",visit:2,xp:300},
+   {t:"L'ascension",d:"Ramasse 8 étoiles ⭐",ok:()=>nstar>=8,xp:400,unlock:5},
+   {t:"Le sommet",d:"Gravis le Pic-Granit et trouve Yetti 🏔️",visit:4,xp:300},
+   {t:"Le duel final",d:"Bats Rex : réussis 1 livraison VIP 💎",ok:()=>story.vip>=1,xp:500}
+  ];
+  let lastLockT=0;
+  function storyPct(){const q=story.ch/QUESTS.length*76,ct=story.cities.length/CITIES.length*14,sg=goals.filter(Boolean).length/GOALS.length*10;return Math.min(100,Math.round(q+ct+sg))}
+  function storyHud(){if(story.fin)return'🏆 Histoire terminée : LÉGENDE DE LA ROUTE ! • 100%';const q=QUESTS[Math.min(story.ch,QUESTS.length-1)];return'📖 Ch.'+(story.ch+1)+'/'+QUESTS.length+' : '+q.d+' • '+storyPct()+'%'}
+  function storyFin(){
+    story.fin=1;save();
+    cine('fin',()=>{
+      SV.credits=(SV.credits||0)+5000;
+      SV.shop=SV.shop||{};SV.shop.titles=SV.shop.titles||[];
+      if(!SV.shop.titles.includes('faucon'))SV.shop.titles.push('faucon');
+      SV.title='faucon';
+      toast('👑 Titre « Faucon du Bitume » + 5 000 💰 !');
+      save();snd('win');
+    });
+  }
+  function storyAdvance(){
+    const q=QUESTS[story.ch];story.ch++;gain(q.xp);snd('unlock');
+    toast('📖 Chapitre terminé : '+q.t+' (+'+q.xp+' XP)');
+    if(q.unlock!=null){const ct=CITIES[q.unlock];toast('🏙️ Nouvelle ville débloquée : '+ct.n+' ('+ct.reg+')')}
+    save();
+    if(story.ch>=QUESTS.length){storyFin();return}
+    const nx=QUESTS[story.ch];
+    if(nx.cine==='rex'&&!story.rex){story.rex=1;save();setTimeout(()=>cine('rex'),350)}
+    if(nx.cine==='duel'&&!story.duel){story.duel=1;save();setTimeout(()=>cine('duel'),350)}
+  }
+  function storyCheck(){
+    if(story.fin)return;
+    const q=QUESTS[story.ch];if(!q)return;
+    if(q.cine==='rex'){if(story.rex)storyAdvance();return}
+    if(q.visit!=null){if(story.cities.includes(q.visit)&&story.ch===QUESTS.indexOf(q))storyAdvance();return}
+    try{if(q.ok&&q.ok())storyAdvance()}catch(e){}
+  }
+  function storyVisit(){
+    for(let i=0;i<CITIES.length;i++){
+      const ct=CITIES[i],lm=landmarks[ct.lm];
+      const d=Math.hypot(c.x-lm.x,c.y-lm.y);
+      if(d>240||story.cities.includes(ct.lm))continue;
+      if(story.ch<ct.need){
+        if(tick-lastLockT>600){lastLockT=tick;toast('🔒 '+ct.n+' est verrouillée — avance dans l\'histoire !')}
+        continue;
+      }
+      story.cities.push(ct.lm);save();snd('unlock');
+      say(ct.who,ct.ico,ct.lines,()=>storyCheck());
+    }
+  }
+  if(!story.intro){story.intro=1;save();setTimeout(()=>cine('intro'),400)}
+
 
   function newMission(){
     const near=PT.filter(p=>{const d=Math.hypot(p.x-c.x,p.y-c.y);return d>700&&d<2800}),pool=near.length?near:PT,a=pool[Math.floor(Math.random()*pool.length)];
@@ -2129,6 +2271,7 @@ function aventure(){
     restart:()=>respawn('🔄 Véhicule rapatrié à Bourg-Val'),
     snap(){SV.adv={x:c.x,y:c.y,a:c.a,del,stars:nstar,got:[...got],expl:Array.from(expl).join(''),goals,clk,fuel,hp,radars:[...doneRadars]}},
     step(){
+      if(AV_PAUSE>0){return}
       tick++;clk++;if(cool>0)cool--;if(boostPadT>0)boostPadT--;if(radarCd>0)radarCd--;
       // Météo dynamique : pluie, flaques, adhérence réduite
       if(rainT>0){
@@ -2258,9 +2401,9 @@ function aventure(){
       if(mis.ph){mis.t--;if(mis.t<=0){toast('⏱ Trop tard ! Livraison manquée');snd('fail');newMission()}}
       if(Math.hypot(c.x-tg.x,c.y-tg.y)<48){
         if(!mis.ph){mis.ph=1;mis.t=mis.lim*60;snd('pick');toast((mis.vip?'💎 Livraison VIP':'📦 Colis')+' récupéré ! Livre-le à temps')}
-        else{del++;gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
+        else{del++;if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
       }
-      if(tick%30===0)GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🏆 Objectif : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});
+      if(tick%30===0){GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🎯 Objectif secondaire : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});storyCheck();storyVisit()}
       if(tick%30===0){stMax('del',del);stMax('stars',nstar);stMax('expl',expPct)}
       if(tick%180===0)save();
 
@@ -2522,6 +2665,7 @@ function aventure(){
       txt((mis.ph?'🏁 Livre le colis':(mis.vip?'💎 Livraison VIP':'📦 Va chercher le colis'))+(wanted>0?'  '+'🚨'.repeat(wanted):'')+(SV.camUp?'  🎥':''),16,26,13);
       const dist=Math.round(Math.hypot(c.x-tg.x,c.y-tg.y)/10);
       txt(dist+' m'+(mis.ph?'  ⏱ '+Math.ceil(mis.t/60)+' s':'  📸 '+doneRadars.size+'/'+W.radars.length),16,44,12,mis.ph&&mis.t<600?'#fca5a5':'#e5e7eb');
+      txt(storyHud(),16,62,11,'#93c5fd');
 
       // Mini-carte organique 96x96 + Brouillard de guerre + Points d'intérêt
       const msc=96/WSIZE;
