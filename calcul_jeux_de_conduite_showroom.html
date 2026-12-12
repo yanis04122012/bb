@@ -231,7 +231,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.6</b> 🪙pièces • 🌙nuit • 🎵musique • 🧪3D</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.7</b> ⌨️R=rejouer • 🪙pièces • 🎵musique • 🧪3D</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -310,6 +310,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="btn sec" id="acctOut" style="opacity:.7;font-size:.8rem">Quitter</button>
   </p>
   <h2 style="font-size:.9rem;opacity:.7">Sauvegarde</h2>
+  <p id="lastPlay" style="font-size:.8rem;opacity:.7;margin:4px 12px"></p>
   <p>
     <button class="btn sec" id="expBtn" style="font-size:.8rem">💾 Copier ma sauvegarde</button>
     <button class="btn sec" id="impBtn" style="font-size:.8rem">📥 Importer</button>
@@ -320,6 +321,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.7 — ⌨️ Confort de jeu</h3><ul>
+      <li>⌨️ Touche <b>R</b> en jeu : recommence la partie instantanément (même après un crash !)</li>
+      <li>🎉 Message « Niveau X atteint ! » quand tu gagnes un niveau</li>
+      <li>🏅 3 nouveaux succès 3D : Ramasseur d'or (50 🪙), Grand routier (5 km), As de la 3D (100 pts)</li>
+      <li>📅 Date de ta dernière partie affichée dans Paramètres</li>
+      <li>🖱️ Showroom : double-clic pour la rotation automatique (astuce affichée)</li>
+    </ul></div>
     <div class="majcard"><h3>v1.6 — 🎵 Musique & 3D améliorée</h3><ul>
       <li>🪙 <b>Pièces à ramasser</b> dans le Test 3D : 2 💰 chacune, elles réapparaissent !</li>
       <li>🌙 <b>Nuit</b> dans le Test 3D : cycle complet avec phares qui éclairent la route et lune</li>
@@ -398,7 +406,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       <div class="srleft">
         <canvas id="srcv" width="640" height="640"></canvas>
         <div id="srlock" style="display:none"></div>
-        <div class="srhint">🖱️ Glisse pour faire tourner le véhicule à 360°</div>
+        <div class="srhint">🖱️ Glisse pour tourner • double-clic = rotation auto on/off</div>
       </div>
       <div class="srright">
         <div class="srdesc" id="srdesc"></div>
@@ -453,7 +461,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -471,6 +479,7 @@ try{
     SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
     SV.daily=String(r.daily||'');
     SV.music=r.music?1:0;
+    SV.lastPlay=+r.lastPlay||0;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
@@ -644,6 +653,7 @@ function togglePause(){
 }
 addEventListener('keydown',e=>{
   if((e.key==='h'||e.key==='H')&&gameOpen()){e.preventDefault();if(!paused&&!e.repeat){snd('horn');inc('horn')}}
+  if((e.key==='r'||e.key==='R')&&gameOpen()&&cur&&cur.restart&&!paused&&!e.repeat){e.preventDefault();cur.restart();toast('🔄 Partie relancée !')}
   if((e.key==='p'||e.key==='P'||e.key==='Escape')&&gameOpen())togglePause();
   if((e.key==='z'||e.key==='Z')&&gameOpen()&&cur&&cur.toggleZoom&&!e.repeat){
     // Ne pas déclencher zoom si on avance avec Z en mode ZQSD, utiliser C pour zoom ou bouton
@@ -784,6 +794,8 @@ function nextToast(){const t=document.getElementById('toast');if(!TQ.length){TB=
 function gain(n){
   const o=SV.xp;SV.xp+=n;SV.credits=(SV.credits||0)+Math.max(1,Math.round(n*3));
   PICKS.forEach(p=>{if(!p.ach&&!p.reqStat&&p.at>o&&p.at<=SV.xp){toast('🎉 Nouveau véhicule débloqué : '+p.n+' !');snd('unlock')}});
+  const l0=Math.floor(o/150),l1=Math.floor(SV.xp/150);
+  if(l1>l0){toast('🎉 Niveau '+(l1+1)+' atteint ! Continue comme ça !');snd('win')}
   syncOwned();
 }
 
@@ -826,7 +838,10 @@ const ACH=[
  {id:'a22',t:'Mine d’XP',d:'Cumule 5 000 XP',xp:300,ok:()=>SV.xp>=5000},
  {id:'a23',t:'Champion des circuits',d:'Gagne sur les 4 circuits différents',xp:450,ok:()=>['oval','gp','desert','ice'].every(k=>st('win_'+k)>=1)},
  {id:'a24',t:'Frôleur fou',d:'Réussis 15 frôlements en Autoroute',xp:180,ok:()=>st('near')>=15},
- {id:'a25',t:'Maître du boost',d:'Active 25 turbos / plaques boost',xp:160,ok:()=>st('boost')>=25}
+ {id:'a25',t:'Maître du boost',d:'Active 25 turbos / plaques boost',xp:160,ok:()=>st('boost')>=25},
+ {id:'a26',t:'Ramasseur d’or',d:'Ramasse 50 pièces en Test 3D',xp:150,ok:()=>st('coins')>=50},
+ {id:'a27',t:'Grand routier',d:'Parcours 5 km en Test 3D',xp:200,ok:()=>st('dist')>=5000},
+ {id:'a28',t:'As de la 3D',d:'Score de 100 en Test 3D',xp:250,ok:()=>(SV.best.r3d||0)>=100}
 ];
 
 function checkAch(){
@@ -2384,6 +2399,8 @@ function renderSettings(){
   document.getElementById('setSound').textContent=SV.mute?'🔇 Coupé':'🔊 Activé';
   document.getElementById('setAnim').textContent=SV.anim?'✨ Activées':'⏸ Désactivées';
   document.getElementById('setMusic').textContent=SV.music?'🎵 Activée':'🔇 Coupée';
+  const lp=document.getElementById('lastPlay');
+  if(lp)lp.textContent='Dernière partie : '+(SV.lastPlay?new Date(SV.lastPlay).toLocaleDateString()+' à '+new Date(SV.lastPlay).toLocaleTimeString():'jamais joué — lance ton premier jeu !');
   acctSettings();
 }
 document.getElementById('pseudoIn').addEventListener('input',e=>{
@@ -2465,7 +2482,7 @@ if(!SV.tuto)setTimeout(showTuto,600);
 
 let curMode=null,sessT0=0,sessDel0=0,sessSta0=0;
 function start(id){
-  curMode=id;sessT0=Date.now();
+  curMode=id;sessT0=Date.now();SV.lastPlay=Date.now();
   const A=SV.adv||{};sessDel0=A.del||0;sessSta0=A.stars||0;
   document.getElementById('menu').style.display='none';
   document.getElementById('game').style.display='block';
