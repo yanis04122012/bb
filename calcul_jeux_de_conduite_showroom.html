@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.30</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.31</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.30</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.31</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -377,6 +377,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#fbbf24"><h3>v2.31 — 📋 PANNEAU D'OBJECTIFS : les tâches enfin bien visibles !</h3><ul>
+  <li>📋 <b>Nouveau panneau de quêtes</b> en haut à droite pendant l'Aventure : chapitre en cours, description, barre de progression et % d'histoire.</li>
+  <li>🎯 <b>Progression en direct</b> : « Livraisons : 3 / 10 », « Étoiles : 5 / 8 » et la distance en mètres vers la ville à visiter !</li>
+  <li>✅ <b>Objectifs secondaires affichés</b> : les 6 défis (livraisons, étoiles, exploration, radars) cochés en temps réel.</li>
+  <li>📖 La ligne d'histoire en jeu affiche aussi la progression du chapitre (ex. 3/10).</li>
+</ul></div>
             <div class="majcard" style="border-color:#e5484d"><h3>v2.30 — 🚗 26 NOUVELLES VOITURES + aventure vérifiée !</h3><ul>
       <li>🚗 <b>26 nouveaux véhicules</b> : le jeu passe de 40 à 66 voitures, dont des légendaires !</li>
       <li>🆕 Nouveaux modèles dessinés : Citadine Zoom, Coupé GT, Cabriolet, SUV Royal, Rallye Neige, Hot-Rod, Moto-Cross, Tracteur Turbo, Camion Glace 🍦 et Turbo Jet 🚀</li>
@@ -664,6 +670,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
 </div>
+<div id="qhud" style="display:none;position:fixed;top:8px;right:8px;z-index:30;width:224px;max-width:48vw;background:rgba(10,14,25,.86);border:1px solid rgba(148,163,184,.35);border-radius:12px;padding:9px 11px;color:#fff;pointer-events:none;backdrop-filter:blur(3px)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="qTitle" style="font-size:.8rem">📖</b><b id="qPct" style="font-size:.72rem;color:#93c5fd"></b></div>
+  <div id="qDesc" style="font-size:.76rem;line-height:1.35;margin-top:3px;color:#fbbf24"></div>
+  <div style="height:6px;background:rgba(255,255,255,.14);border-radius:3px;margin-top:5px;overflow:hidden"><div id="qBar" style="height:6px;width:0%;background:#fbbf24;border-radius:3px"></div></div>
+  <div id="qProg" style="font-size:.7rem;color:#93c5fd;margin-top:3px;font-weight:700"></div>
+  <div id="qSec" style="font-size:.66rem;opacity:.92;margin-top:5px;line-height:1.5;border-top:1px solid rgba(148,163,184,.25);padding-top:5px;white-space:pre-line"></div>
+</div>
 <!-- Modale choix du circuit -->
 <div id="modal" onclick="if(event.target===this)closeTrackModal()">
   <div class="mbox">
@@ -764,7 +777,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.30 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.31 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2291,21 +2304,21 @@ function aventure(){
   ];
   const QUESTS=[
    {t:"Le vieux garagiste",d:"Va voir Marco à Bourg-Val 🏘️",visit:0,xp:100},
-   {t:"Premier colis",d:"Réussis ta première livraison 📦",ok:()=>del>=1,xp:150,unlock:1},
+   {t:"Premier colis",d:"Réussis ta première livraison 📦",ok:()=>del>=1,prog:()=>[Math.min(del,1),1],xp:150,unlock:1},
    {t:"Bienvenue sur la côte",d:"Rejoins le Capitaine Némo à Port-Azuré ⚓",visit:1,xp:150},
-   {t:"Livreur de la côte",d:"Réussis 3 livraisons 📦",ok:()=>del>=3,xp:250,unlock:2},
+   {t:"Livreur de la côte",d:"Réussis 3 livraisons 📦",ok:()=>del>=3,prog:()=>[Math.min(del,3),3],xp:250,unlock:2},
    {t:"L'appel de la plage",d:"Va voir Luna à Plage-Soleil 🏖️",visit:5,xp:200},
    {t:"Rex l'Éclair",d:"Un rival apparaît... montre-lui qui est le patron !",cine:'rex',xp:300,unlock:3},
    {t:"La forêt mystique",d:"Trouve Élo à Sylve-Nord 🌲",visit:3,xp:250},
-   {t:"Trésor du désert",d:"Réussis 10 livraisons 📦",ok:()=>del>=10,xp:400,unlock:4},
+   {t:"Trésor du désert",d:"Réussis 10 livraisons 📦",ok:()=>del>=10,prog:()=>[Math.min(del,10),10],xp:400,unlock:4},
    {t:"L'oasis secrète",d:"Va voir Karim à Oasis-Dunes 🏜️",visit:2,xp:300},
-   {t:"L'ascension",d:"Ramasse 8 étoiles ⭐",ok:()=>nstar>=8,xp:400,unlock:5},
+   {t:"L'ascension",d:"Ramasse 8 étoiles ⭐",ok:()=>nstar>=8,prog:()=>[Math.min(nstar,8),8],xp:400,unlock:5},
    {t:"Le sommet",d:"Gravis le Pic-Granit et trouve Yetti 🏔️",visit:4,xp:300},
-   {t:"Le duel final",d:"Bats Rex : réussis 1 livraison VIP 💎",cine:"duel",ok:()=>story.vip>=1,xp:500}
+   {t:"Le duel final",d:"Bats Rex : réussis 1 livraison VIP 💎",cine:"duel",ok:()=>story.vip>=1,prog:()=>[Math.min(story.vip||0,1),1],xp:500}
   ];
   let lastLockT=0;
   function storyPct(){const q=story.ch/QUESTS.length*76,ct=story.cities.length/CITIES.length*14,sg=goals.filter(Boolean).length/GOALS.length*10;return Math.min(100,Math.round(q+ct+sg))}
-  function storyHud(){if(story.fin)return'🏆 Histoire terminée : LÉGENDE DE LA ROUTE ! • 100%';const q=QUESTS[Math.min(story.ch,QUESTS.length-1)];return'📖 Ch.'+(story.ch+1)+'/'+QUESTS.length+' : '+q.d+' • '+storyPct()+'%'}
+  function storyHud(){if(story.fin)return'🏆 Histoire terminée : LÉGENDE DE LA ROUTE ! • 100%';const q=QUESTS[Math.min(story.ch,QUESTS.length-1)];let pp='';try{if(q.prog){const a=q.prog();pp=' ('+a[0]+'/'+a[1]+')'}}catch(e){}return'📖 Ch.'+(story.ch+1)+'/'+QUESTS.length+' : '+q.d+pp+' • '+storyPct()+'%'}
   function storyFin(){
     story.fin=1;save();
     cine('fin',()=>{
@@ -2348,6 +2361,26 @@ function aventure(){
     }
   }
   if(!story.intro){story.intro=1;save();setTimeout(()=>cine('intro'),400)}
+
+  const GPR=[()=>[Math.min(del,5),5],()=>[Math.min(del,15),15],()=>[Math.min(nstar,15),15],()=>[Math.min(nstar,40),40],()=>[Math.min(expPct,50),50],()=>[doneRadars.size,W.radars.length]];
+  function updQhud(){
+    const p=document.getElementById('qhud');if(!p)return;
+    const qt=document.getElementById('qTitle'),qd=document.getElementById('qDesc'),qb=document.getElementById('qBar'),qp=document.getElementById('qProg'),qs=document.getElementById('qSec'),qc=document.getElementById('qPct');
+    if(!qt||!qd||!qb||!qp||!qs||!qc)return;
+    if(story.fin){qt.textContent="🏆 Histoire terminée !";qd.textContent="Tu es une LÉGENDE DE LA ROUTE !";qb.style.width='100%';qc.textContent='100 %';qp.textContent='';qs.textContent=GOALS.map((g,i)=>(goals[i]?"✅ ":"⬜ ")+g.t).join("\n");return}
+    const q=QUESTS[story.ch];if(!q)return;
+    qt.textContent="📖 Chapitre "+(story.ch+1)+" / "+QUESTS.length;
+    qd.textContent=q.t+" — "+q.d;
+    const pc=storyPct();qc.textContent=pc+' %';qb.style.width=pc+'%';
+    let pr='';
+    try{if(q.prog){const a=q.prog();pr="Progression : "+a[0]+" / "+a[1]}}catch(e){}
+    if(!pr&&q.visit!=null){const lm=W.landmarks[q.visit];pr="🎯 Direction : "+Math.round(Math.hypot(c.x-lm.x,c.y-lm.y))+" m"}
+    qp.textContent=pr;
+    let sec='';
+    GOALS.forEach((g,i)=>{const a=GPR[i]?GPR[i]():null;sec+=(goals[i]?"✅ ":"⬜ ")+g.t+(a?" ("+a[0]+"/"+a[1]+")":"")+"\n"});
+    qs.textContent=sec;
+  }
+  updQhud();
 
 
   function newMission(){
@@ -2639,7 +2672,7 @@ function aventure(){
         if(!mis.ph){mis.ph=1;mis.t=mis.lim*60;snd('pick');toast((mis.vip?'💎 Livraison VIP':'📦 Colis')+' récupéré ! Livre-le à temps')}
         else{del++;if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
       }
-      if(tick%30===0){GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🎯 Objectif secondaire : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});storyCheck();storyVisit()}
+      if(tick%30===0){GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🎯 Objectif secondaire : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});storyCheck();storyVisit();updQhud()}
       if(tick%30===0){stMax('del',del);stMax('stars',nstar);stMax('expl',expPct)}
       if(tick%180===0)save();
 
@@ -3368,6 +3401,7 @@ function start(id){
   document.getElementById('menu').style.display='none';
   document.getElementById('game').style.display='block';
   document.getElementById('zoomBtn').style.display=id==='aventure'?'inline-block':'none';
+  document.getElementById('qhud').style.display=id==='aventure'?'block':'none';
   document.getElementById('c').classList.toggle('big',id==='aventure');
   document.getElementById('game').classList.toggle('big',id==='aventure');
   floatTxt=[];parts=[];skids=[];cv.onclick=null;
@@ -3384,7 +3418,7 @@ function stop(){
     const A=SV.adv||{},dur=Date.now()-sessT0;
     if(dur>60000)addHist('aventure',{dur:Math.round(dur/1000),del:Math.max(0,(A.del||0)-sessDel0),sta:Math.max(0,(A.stars||0)-sessSta0)});
   }
-  curMode=null;cur=null;
+  curMode=null;cur=null;try{document.getElementById('qhud').style.display='none'}catch(e){}
   document.getElementById('game').style.display='none';
   document.getElementById('menu').style.display='block';
 }
