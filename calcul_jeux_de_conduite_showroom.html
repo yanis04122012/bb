@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.28</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.29</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.28</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.29</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -377,6 +377,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#fb923c"><h3>v2.29 — ⌨️ Fini les lettres bloquées quand on écrit !</h3><ul>
+      <li>⌨️ <b>Corrigé</b> : le jeu bloquait des touches (espace, flèches, majuscules…) quand tu écrivais ton pseudo, ton mail ou une recherche</li>
+      <li>✍️ Maintenant tu peux tout écrire normalement dans tous les champs : espace, lettres majuscules, flèches pour déplacer le curseur</li>
+      <li>🎮 Les touches de conduite (flèches + ZQSD/WASD) marchent toujours pendant le jeu</li>
+    </ul></div>
             <div class="majcard" style="border-color:#a78bfa"><h3>v2.28 — 📧 Compte avec ton adresse mail</h3><ul>
       <li>📧 <b>Nouveau champ « Adresse mail »</b> dans les paramètres du compte</li>
       <li>✨ Crée ton compte avec ton <b>pseudo + ta adresse mail + ton code PIN</b></li>
@@ -751,7 +756,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.28 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.29 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1022,6 +1027,7 @@ function togglePause(){
   if(paused){try{ctx.setTransform(RS,0,0,RS,0,0)}catch(e){}ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,360,560);ctx.fillStyle='#fff';ctx.font='bold 38px system-ui';ctx.textAlign='center';ctx.fillText('Pause',180,285)}
 }
 addEventListener('keydown',e=>{
+  if(isTyping(e))return;
   if((e.key==='h'||e.key==='H')&&gameOpen()){e.preventDefault();if(!paused&&!e.repeat){snd('horn');inc('horn')}}
   if((e.key==='r'||e.key==='R')&&gameOpen()&&cur&&cur.restart&&!paused&&!e.repeat){e.preventDefault();cur.restart();toast('🔄 Partie relancée !')}
   if((e.key==='v'||e.key==='V')&&gameOpen()&&curMode==='aventure'&&!e.repeat){SV.camUp=SV.camUp?0:1;save();toast(SV.camUp?'🎥 Caméra voiture : la voiture reste droite !':'🎥 Caméra libre : le monde est fixe')}
@@ -1041,8 +1047,12 @@ function mapKey(k){
   if(k==='d'||k==='D')return'ArrowRight';
   return k;
 }
+function isTyping(e){
+  const tg=e.target;
+  return !!(tg&&(tg.tagName==='TEXTAREA'||tg.tagName==='INPUT'||tg.isContentEditable));
+}
 addEventListener('keydown',e=>{
-  if(e.target&&e.target.tagName==='TEXTAREA')return;
+  if(isTyping(e))return;
   const mk=mapKey(e.key);
   if(mk.startsWith('Arrow')||mk===' '||mk==='Shift')e.preventDefault();
   K[mk]=1;
