@@ -237,10 +237,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <div class="hpills">
       <span class="hpill">💰 <span id="hCred">0</span></span>
       <span class="hpill">⭐ Niv. <span id="hLvl">1</span></span>
+      <span class="hpill" id="hNet" style="display:none">🌐</span>
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.11</b> 🎓tuto • 🛒boutique • 🏆fin • 🎥caméra</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.12</b> 🔧sauvegarde réparée • 🎓tuto • 🛒boutique • 🏆fin • 🎥caméra</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -530,6 +531,13 @@ try{
     SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
     SV.tuto=r.tuto?1:0;
     SV.anim=r.anim===0?0:1;
+    SV.credits=(typeof r.credits==='number'&&r.credits>=0)?Math.round(r.credits):2500;
+    SV.owned=Array.isArray(r.owned)?r.owned.map(String).slice(0,200):[];
+    SV.sold=Array.isArray(r.sold)?r.sold.map(String).slice(0,200):[];
+    SV.tune=(r.tune&&typeof r.tune==='object')?r.tune:{};
+    SV.rims=(r.rims&&typeof r.rims==='object')?r.rims:{};
+    SV.spoil=(r.spoil&&typeof r.spoil==='object')?r.spoil:{};
+    SV.migSR=!!r.migSR;
     SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
     SV.daily=String(r.daily||'');
     SV.music=r.music?1:0;
@@ -537,6 +545,7 @@ try{
     SV.camUp=r.camUp?1:0;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
+    SV.best.circuit=+(r.best&&r.best.circuit)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
     SV.best.r3d=+(r.best&&r.best.r3d)||0;
     if(SV.best.lap&&!SV.best.laps.oval)SV.best.laps.oval=SV.best.lap;
@@ -2250,6 +2259,7 @@ function renderHeader(){
   set('hTitle',SV.title||'Nouveau pilote');
   set('hCred',(SV.credits||0).toLocaleString('fr-FR'));
   set('hLvl',Math.floor((SV.xp||0)/150)+1);
+  try{const hn=document.getElementById('hNet');if(hn){const on=acctOn();hn.style.display=on?'':'none';if(on)hn.title='Connecté à '+apiBase()}}catch(e){}
 }
 function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
 
