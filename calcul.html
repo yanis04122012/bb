@@ -12,18 +12,11 @@ button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18
 .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#38bdf8,#f59e0b);transition:width .2s}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.25);border-top-color:#38bdf8;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
-#ver{margin-top:14px;font-size:.8rem;opacity:.75}
-#ver b{color:#38bdf8}
 </style>
 </head>
 <body>
-<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><div id="ver"><small>Lanceur v5</small></div></div>
+<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small></div>
 <script>
-/* Lanceur v4 — vérifie une mise à jour à CHAQUE lancement :
-   1. lit version.txt (4 octets, jamais en cache) ;
-   2. même version → lancement instantané ;
-   3. nouvelle version → téléchargement avec barre, puis lancement ;
-   4. réseau absent → lance la version en cache (jamais bloqué). */
 const VERSION_URL='https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/version.txt';
 const URLS=[
  'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html',
@@ -31,15 +24,11 @@ const URLS=[
 ];
 const CK='calcul_game_cache';
 const ok=h=>h&&h.length>50000&&h.indexOf('mode3d')>=0;
-function verOf(html){
-  const m=/Jeux de conduite arcade[^<]*<b[^>]*>v(\d+\.\d+)/.exec(html||'');
-  return m?m[1]:'0';
-}
 function launch(html){
-  /* Lanceur v5 — remplacement réel de <head> et <body>. Le repli
-     document.write ne s'exécute QUE si le remplacement lui-même échoue :
-     une erreur dans le script du jeu ne doit jamais ré-afficher l'écran
-     de chargement. */
+  /* Remplacement réel de <head> et <body> : le texte de chargement du
+     lanceur disparaît toujours (document.write peut ajouter au lieu de
+     remplacer sur certains navigateurs). Le repli ne s'exécute que si le
+     remplacement lui-même échoue. */
   let replaced=false,scripts=[];
   try{
     const hi=html.indexOf('<head'),he=html.indexOf('</head>');
@@ -66,10 +55,6 @@ function launch(html){
       document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
     }
   }
-  try{
-    const old=document.getElementById('l');
-    if(old&&old.parentNode)old.parentNode.removeChild(old);
-  }catch(e){}
   try{document.title='calcul.com'}catch(e){}
 }
 function cacheGet(){
@@ -79,7 +64,10 @@ function cacheGet(){
 function cacheSet(html){
   try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),html:html}))}catch(e){}
 }
-function setVer(t){try{document.getElementById('ver').innerHTML=t}catch(e){}}
+function cachedVersion(html){
+  const m=/Jeux de conduite arcade[^<]*<b[^>]*>v(\d+\.\d+)/.exec(html||'');
+  return m?m[1]:'0';
+}
 function setProg(got,total){
   try{
     const pb=document.getElementById('pb'),pt=document.getElementById('pt');
@@ -107,25 +95,21 @@ async function latestVersion(){
   if(!r.ok)throw new Error('HTTP '+r.status);
   return (await r.text()).trim();
 }
-setVer('Lanceur <b>v5</b>');
 const cached=cacheGet();
 if(cached){
-  const cv=verOf(cached);
-  setVer('Version installée : <b>v'+cv+'</b> — vérification de la mise à jour…');
   (async function(){
-    let lv=null;
-    try{lv=await latestVersion()}catch(e){}
-    if(lv===null||lv===cv){launch(cached);return}
-    setVer('🔄 Mise à jour : v'+cv+' → <b>v'+lv+'</b>');
-    for(const u of URLS){
-      try{
-        const html=await dl(u);
-        if(!ok(html))throw new Error('version incomplète');
-        if(verOf(html)!==lv)throw new Error('serveur pas à jour');
-        cacheSet(html);launch(html);return;
-      }catch(e){}
-    }
-    launch(cached);
+    try{
+      const lv=await latestVersion();
+      if(lv===cachedVersion(cached)){launch(cached);return}
+      for(const u of URLS){
+        try{
+          const html=await dl(u);
+          if(!ok(html))throw new Error('version incomplète');
+          cacheSet(html);launch(html);return;
+        }catch(e){}
+      }
+      launch(cached);
+    }catch(e){launch(cached)}
   })();
 }else{
   (async function(){
