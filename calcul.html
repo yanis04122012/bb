@@ -15,7 +15,7 @@ button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18
 </style>
 </head>
 <body>
-<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><small id="lv">Lanceur v6</small></div>
+<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><small id="lv">Lanceur v7</small></div>
 <script>
 const VURLS=[
  'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/version.txt',
@@ -87,7 +87,9 @@ function withTimeout(p,ms){
     p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)});
   });
 }
+function bust(u){try{return u+(u.indexOf('?')>=0?'&':'?')+'t='+Date.now()}catch(e){return u}}
 function fetchTO(u,ms){
+  u=bust(u);
   const c=('AbortController' in window)?new AbortController():null;
   const t=setTimeout(()=>{try{if(c)c.abort()}catch(e){}},ms);
   return fetch(u,{cache:'no-store',signal:c?c.signal:undefined}).finally(()=>clearTimeout(t));
@@ -122,9 +124,6 @@ async function latestVersion(){
     if(!/^\d+\.\d+$/.test(t))throw new Error('format inattendu');
     return t;
   };
-  if(typeof Promise.any==='function'){
-    return await Promise.any(VURLS.map(attempt));
-  }
   let lastErr=null;
   for(const u of VURLS){
     try{return await attempt(u)}catch(e){lastErr=e}
@@ -142,7 +141,9 @@ async function bgUpdate(cached){
       try{
         const html=await withTimeout(dl(u),DL_TIMEOUT);
         if(!ok(html))throw new Error('version incomplète');
-        if(cmpVer(cachedVersion(html),cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        const hv=cachedVersion(html);
+        if(cmpVer(hv,cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        if(lv&&cmpVer(hv,lv)<0)throw new Error('CDN pas à jour');
         cacheSet(html);
         return;
       }catch(e){}
@@ -166,7 +167,9 @@ if(cached){
       try{
         const html=await withTimeout(dl(u),DL_TIMEOUT);
         if(!ok(html))throw new Error('version incomplète');
-        if(cmpVer(cachedVersion(html),cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        const hv=cachedVersion(html);
+        if(cmpVer(hv,cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        if(lv&&cmpVer(hv,lv)<0)throw new Error('CDN pas à jour');
         cacheSet(html);launch(html);return;
       }catch(e){}
     }
