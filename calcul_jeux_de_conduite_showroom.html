@@ -63,6 +63,8 @@ body.noanim .locktag.ok{animation:none}
 #t-maj code{background:rgba(128,128,128,.15);border-radius:4px;padding:1px 5px}
 .lbsearch{display:flex;gap:6px;margin:4px 0 8px}
 .lbsearch input{flex:1;min-width:0}
+.srvhelp{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:8px 12px;font-size:.78rem;margin:6px 12px 10px;line-height:1.5}
+.srvhelp code{background:rgba(128,128,128,.18);border-radius:4px;padding:1px 5px;font-size:.72rem}
 .srleft{position:relative}
 #srlock{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(229,72,77,.96);color:#fff;padding:9px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:86%;z-index:2}
 #srlock small{display:block;font-weight:600;font-size:.76rem;opacity:.95;margin-top:2px}
@@ -233,7 +235,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.8</b> 🔍joueurs • ⌨️R • 🪙pièces • 🧪3D</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.9</b> ☁️en ligne • 🔍joueurs • 🪙pièces • 🧪3D</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -302,6 +304,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Musique du menu</b><small>Petite mélodie d'ambiance pendant les menus</small></span><button class="btn sec" id="setMusic">🎵</button></div>
   <div class="setrow"><span><b>Tutoriel</b><small>Revoir le guide du nouveau joueur</small></span><button class="btn sec" id="setTuto">▶ Revoir</button></div>
   <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
+  <p class="srvhelp">☁️ <b>Se connecter en 3 étapes :</b><br>
+  <b>1.</b> L'URL du serveur est déjà remplie (<code id="srvHelpUrl">https://bb-tfha.onrender.com</code>)<br>
+  <b>2.</b> Choisis un <b>code PIN</b> (4 à 8 chiffres) et note-le : il protège ton compte<br>
+  <b>3.</b> Clique <b>✨ Créer le compte</b> — ta sauvegarde partira en ligne, et tu pourras chercher les autres joueurs dans Classement 🔍<br>
+  <small>Sur un autre appareil ? Même pseudo + même PIN + <b>🔑 Se connecter</b> = ta progression revient !</small></p>
   <div class="setrow"><span><b>État</b><small id="acctState">Non connecté</small></span><span id="acctBadge" style="font-size:1.2rem">☁️</span></div>
   <div class="setrow"><span><b>Serveur</b><small>URL de ton serveur (voir README-SERVEUR.md)</small></span><input id="srvUrl" style="max-width:170px;font-size:.75rem" placeholder="http://localhost:3000"></div>
   <div class="setrow"><span><b>Code PIN</b><small>4 à 8 chiffres, protège ton compte</small></span><input id="acctPin" style="max-width:120px;font-size:.75rem" maxlength="8" placeholder="1234"></div>
@@ -323,6 +330,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.9 — ☁️ Connexion facilitée</h3><ul>
+      <li>🔗 Serveur officiel pré-rempli : <code>https://bb-tfha.onrender.com</code> — plus rien à copier !</li>
+      <li>📖 Guide « Se connecter en 3 étapes » affiché dans Paramètres → Compte en ligne</li>
+      <li>👤 Rappel : sur un autre appareil, même pseudo + même PIN = ta progression revient</li>
+    </ul></div>
     <div class="majcard"><h3>v1.8 — 🔍 Recherche de joueurs</h3><ul>
       <li>🔍 <b>Chercher un joueur</b> dans l'onglet Classement : tape son pseudo (Entrée ou bouton)</li>
       <li>👤 Fiche du joueur : avatar, titre, niveau, XP, succès, véhicules, parties</li>
@@ -512,6 +524,7 @@ let NOSAVE=false;
 function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
 
 /* ---- Compte en ligne (serveur calcul.com) ---- */
+const SRV_DEFAUT='https://bb-tfha.onrender.com';
 function apiBase(){return String((SV.acct||{}).srv||'').trim().replace(/\/+$/,'')}
 function api(path,opt){
   if(typeof fetch!=='function')return Promise.reject(new Error('Ce navigateur ne gère pas la connexion en ligne'));
@@ -544,7 +557,8 @@ function setAcctState(t){const el=document.getElementById('acctState');if(el)el.
 function acctSettings(){
   const u=document.getElementById('srvUrl'),p=document.getElementById('acctPin');
   if(!u)return;
-  u.value=SV.acct.srv||'';
+  if(!SV.acct.srv){SV.acct.srv=SRV_DEFAUT;try{save()}catch(e){}}
+  u.value=SV.acct.srv||SRV_DEFAUT;
   u.onchange=()=>{SV.acct.srv=u.value.trim();save();setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté')};
   p.onchange=()=>{};
   document.getElementById('acctCreate').onclick=()=>{
