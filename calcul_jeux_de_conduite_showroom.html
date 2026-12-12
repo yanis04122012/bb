@@ -39,6 +39,18 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 #info{font-weight:600;margin:8px auto;display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.9rem}
 .filters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 10px}
 .fbtn{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-weight:600}
+.gqrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.gqwrap{flex:1;min-width:190px;position:relative;display:flex}
+#gqTxt{flex:1;min-width:0;padding:10px 40px 10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.92rem;outline:none;transition:border-color .15s,box-shadow .15s}
+#gqTxt::placeholder{color:var(--fg);opacity:.45}
+#gqTxt:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(229,72,77,.14)}
+#gqClr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:rgba(128,128,128,.28);color:var(--fg);cursor:pointer;font-size:.78rem;display:none;align-items:center;justify-content:center;line-height:1;padding:0}
+#gqClr:hover{background:var(--ac);color:#fff}
+.gqsel{padding:10px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:.85rem;cursor:pointer;outline:none;transition:border-color .15s}
+.gqsel:focus{border-color:var(--ac)}
+.gqico{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:.95rem;opacity:.55}
+#gqTxt{padding-left:38px}
+#gqInfo{background:var(--card);border:1px solid var(--line);border-radius:99px;display:none;font-size:.78rem;opacity:.9;margin:2px 0 4px;padding:4px 12px;width:max-content;max-width:100%}
 .fbtn.act{background:var(--ac);color:#fff;border-color:var(--ac)}
 #pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 10px;max-width:980px;margin:0 auto}
 .vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 6px;width:98px;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .12s;position:relative}
@@ -241,7 +253,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.17</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.18</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +275,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.17</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.18</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -300,12 +312,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="fbtn" data-f="spec">🚑 Spéciaux & Utilitaires</button>
     <button class="fbtn" data-f="fav">⭐ Favoris</button>
   </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
-    <div style="flex:1;min-width:160px;position:relative;display:flex"><input id="gqTxt" placeholder="🔍 Chercher une voiture (nom, catégorie)…" style="flex:1;min-width:0;padding-right:36px"><button id="gqClr" aria-label="Effacer la recherche" style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.05rem;opacity:.7;padding:2px 4px">✕</button></div>
-    <select id="gqP" style="max-width:150px"><option value="0">💰 Tous les prix</option><option value="1">≤ 2 000 💰</option><option value="2">2 000 – 10 000 💰</option><option value="3">10 000 – 30 000 💰</option><option value="4">30 000+ 💰</option></select>
-    <select id="gqW" style="max-width:160px"><option value="0">⚡ Toutes puissances</option><option value="1">≤ 150 ch</option><option value="2">150 – 300 ch</option><option value="3">300 – 400 ch</option><option value="4">400+ ch</option></select>
+  <div class="gqrow">
+    <div class="gqwrap"><span class="gqico">🔍</span><input id="gqTxt" placeholder="Chercher une voiture (nom, catégorie)…" autocomplete="off"><button id="gqClr" aria-label="Effacer la recherche">✕</button></div>
+    <select id="gqP" class="gqsel"><option value="0">💰 Tous les prix</option><option value="1">≤ 2 000 💰</option><option value="2">2 000 – 10 000 💰</option><option value="3">10 000 – 30 000 💰</option><option value="4">30 000+ 💰</option></select>
+    <select id="gqW" class="gqsel"><option value="0">⚡ Toutes puissances</option><option value="1">≤ 150 ch</option><option value="2">150 – 300 ch</option><option value="3">300 – 400 ch</option><option value="4">400+ ch</option></select>
   </div>
-  <div id="gqInfo" style="display:none;font-size:.8rem;opacity:.8;margin:4px 0 2px"></div>
+  <div id="gqInfo"></div>
   <div id="pick"></div>
   <div id="stats" class="stat-box"></div>
   </div>
@@ -369,6 +381,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#f59e0b"><h3>v2.18 — 🎨 Nouveau design de la recherche</h3><ul>
+      <li>🎨 Barre de recherche redessinée : forme arrondie, fond assorti au thème, lueur rouge quand tu cliques dedans</li>
+      <li>🔍 Icône loupe intégrée dans la barre et bouton ✕ rond pour effacer</li>
+      <li>💰⚡ Les menus Prix et Puissance sont assortis à la barre</li>
+      <li>🔎 Le compteur de résultats est maintenant dans une petite pastille</li>
+    </ul></div>
             <div class="majcard" style="border-color:#0ea5e9"><h3>v2.17 — 🔐 Connexion plus sûre</h3><ul>
       <li>🔐 Ton code PIN est maintenant protégé avec un chiffrement bien plus fort (sel unique + scrypt) côté serveur</li>
       <li>🚫 Blocage automatique après trop de tentatives de connexion (anti piratage)</li>
@@ -630,7 +648,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.17 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.18 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1107,7 +1125,7 @@ let gqTxtV='',gqPv=0,gqWv=0,gqTmr=null;
 const gqNorm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 (function(){
   const a=document.getElementById('gqTxt'),b2=document.getElementById('gqP'),c3=document.getElementById('gqW'),cl=document.getElementById('gqClr');
-  if(a)a.oninput=()=>{const v=a.value.trim();if(cl)cl.style.display=v?'':'none';clearTimeout(gqTmr);gqTmr=setTimeout(()=>{gqTxtV=gqNorm(v);upd()},140)};
+  if(a)a.oninput=()=>{const v=a.value.trim();if(cl)cl.style.display=v?'flex':'none';clearTimeout(gqTmr);gqTmr=setTimeout(()=>{gqTxtV=gqNorm(v);upd()},140)};
   if(cl)cl.onclick=()=>{if(a)a.value='';gqTxtV='';if(cl)cl.style.display='none';clearTimeout(gqTmr);upd();snd('pick')};
   if(b2)b2.onchange=()=>{gqPv=+b2.value;upd();snd('pick')};
   if(c3)c3.onchange=()=>{gqWv=+c3.value;upd();snd('pick')};
@@ -1144,7 +1162,7 @@ function buildCards(){
   });
   const inf=document.getElementById('gqInfo');
   const hasFilt=!!(gqTxtV||gqPv||gqWv||(curFilter&&curFilter!=='all'));
-  if(inf){inf.style.display=hasFilt?'':'none';if(hasFilt)inf.textContent='🔎 '+gqShown+' voiture'+(gqShown>1?'s':'')+' trouvée'+(gqShown>1?'s':'')+(gqTxtV?' pour « '+gqTxtV+' »':'')}
+  if(inf){inf.style.display=hasFilt?'inline-block':'none';if(hasFilt)inf.textContent='🔎 '+gqShown+' voiture'+(gqShown>1?'s':'')+' trouvée'+(gqShown>1?'s':'')+(gqTxtV?' pour « '+gqTxtV+' »':'')}
   if(!gqShown){
     pk.innerHTML='<div style="text-align:center;opacity:.75;padding:26px 10px"><p style="font-size:2.2rem;margin:0">🔍</p><p>Aucune voiture ne correspond à ta recherche !</p><button class="btn sec" id="gqReset" style="margin-top:10px">♻️ Tout réafficher</button></div>';
     const rb=document.getElementById('gqReset');
