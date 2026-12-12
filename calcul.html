@@ -17,7 +17,7 @@ button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18
 </style>
 </head>
 <body>
-<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><div id="ver"></div></div>
+<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><div id="ver"><small>Lanceur v5</small></div></div>
 <script>
 /* Lanceur v4 — vérifie une mise à jour à CHAQUE lancement :
    1. lit version.txt (4 octets, jamais en cache) ;
@@ -36,32 +36,40 @@ function verOf(html){
   return m?m[1]:'0';
 }
 function launch(html){
-  /* Méthode fiable : on remplace réellement <head> et <body> (le CSS et le
-     texte du lanceur disparaissent à coup sûr, même si document.write
-     ajoute au lieu de remplacer sur certains navigateurs), puis on
-     ré-exécute les <script> du jeu (innerHTML ne les exécute pas). */
+  /* Lanceur v5 — remplacement réel de <head> et <body>. Le repli
+     document.write ne s'exécute QUE si le remplacement lui-même échoue :
+     une erreur dans le script du jeu ne doit jamais ré-afficher l'écran
+     de chargement. */
+  let replaced=false,scripts=[];
   try{
     const hi=html.indexOf('<head'),he=html.indexOf('</head>');
     const bi=html.indexOf('<body'),be=html.lastIndexOf('</body>');
     let head=hi>=0&&he>hi?html.slice(html.indexOf('>',hi)+1,he):'';
     let body=bi>=0&&be>bi?html.slice(html.indexOf('>',bi)+1,be):html;
-    const scripts=[];
     body=body.replace(/<script[^>]*>([\s\S]*?)<\/script>/g,function(m,code){
       scripts.push(code);return '';
     });
     document.head.innerHTML=head;
     document.body.innerHTML=body;
+    replaced=true;
+  }catch(e){}
+  if(replaced){
     scripts.forEach(code=>{
-      const s=document.createElement('script');
-      s.textContent=code;
-      document.body.appendChild(s);
+      try{
+        const s=document.createElement('script');
+        s.textContent=code;
+        document.body.appendChild(s);
+      }catch(e){}
     });
-  }catch(e){
+  }else{
     try{document.open();document.write(html);document.close();}catch(e2){
       document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
     }
   }
-  try{const old=document.getElementById('l');if(old&&old.parentNode)old.parentNode.removeChild(old)}catch(e){}
+  try{
+    const old=document.getElementById('l');
+    if(old&&old.parentNode)old.parentNode.removeChild(old);
+  }catch(e){}
   try{document.title='calcul.com'}catch(e){}
 }
 function cacheGet(){
@@ -99,6 +107,7 @@ async function latestVersion(){
   if(!r.ok)throw new Error('HTTP '+r.status);
   return (await r.text()).trim();
 }
+setVer('Lanceur <b>v5</b>');
 const cached=cacheGet();
 if(cached){
   const cv=verOf(cached);
