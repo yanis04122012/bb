@@ -248,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.23</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.24</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -259,7 +259,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <div id="menu">
   <div class="mhead">
     <div class="logo">🏁 <span>calcul.com</span></div>
-    <button class="profilchip" onclick="openProfilEdit()" title="Modifier mon profil">
+    <button class="profilchip" onclick="openAvatarCreator()" title="Modifier mon profil">
       <span class="av" id="hAv">🏎️</span>
       <span><span class="pn" id="hPseudo">Pilote</span><br><span class="pt" id="hTitle">Nouveau pilote</span></span>
     </button>
@@ -270,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.23</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.24</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -374,6 +374,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#06b6d4"><h3>v2.24 — 🎨 Créateur d'avatar + personnages dans le monde</h3><ul>
+      <li>🎨 <b>Créateur d'avatar</b> : clique sur ton profil en haut du menu pour ouvrir l'atelier !</li>
+      <li>🧑 Personnalise : pseudo, badge (22 emojis), couleur de peau, de casque et de combinaison, avec aperçu en direct</li>
+      <li>🧍 <b>Les 6 personnages de l'histoire apparaissent dans le monde</b> devant leur ville, avec leurs couleurs à chacun !</li>
+      <li>❗ Une bulle « ! » jaune te montre où aller pour ta quête actuelle</li>
+      <li>🏎️ <b>Rex</b> est visible au Pic-Granit (et près de l'objectif quand il te défie) avec son étiquette rouge</li>
+      <li>💬 Le dialogue des personnages a maintenant un gros médaillon avec leur emoji</li>
+    </ul></div>
             <div class="majcard" style="border-color:#ef4444"><h3>v2.23 — 🛠️ Correction du crash de l'histoire</h3><ul>
       <li>🛠️ Corrigé le bug « landmarks is not defined » qui faisait planter le mode Aventure avec l'écran rouge</li>
       <li>📖 L'histoire « L'Épopée de la Grande Route » fonctionne maintenant entièrement</li>
@@ -570,7 +578,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <!-- 📖 Dialogue de personnage -->
 <div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:flex-end;justify-content:center;padding:16px">
   <div style="background:var(--bg);border:2px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span id="dlgIco" style="font-size:2rem">🔧</span><b id="dlgWho" style="font-size:1rem"></b></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span id="dlgIco" style="font-size:2.1rem;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#e5484d33,#f59e0b33);display:flex;align-items:center;justify-content:center">🔧</span><b id="dlgWho" style="font-size:1rem"></b></div>
     <p id="dlgTxt" style="margin:6px 0 12px;font-size:.92rem;line-height:1.5;min-height:3.2em"></p>
     <button class="btn" id="dlgNext" style="width:100%">Continuer ▶</button>
   </div>
@@ -584,6 +592,34 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="btn" id="cineNext">Continuer ▶</button>
     <button class="btn" id="cineSkip" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">Passer ⏭</button>
     <small id="cineCount" style="opacity:.6">1/3</small>
+  </div>
+</div>
+<!-- 🎨 Createur d'avatar -->
+<div id="avcreator" style="display:none;position:fixed;inset:0;background:rgba(8,10,20,.8);z-index:70;align-items:center;justify-content:center;padding:14px">
+  <div style="background:var(--bg);border:2px solid var(--line);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px">
+    <h2 style="margin:0 0 4px;font-size:1.25rem">🎨 Crée ton avatar</h2>
+    <p style="margin:0 0 12px;opacity:.65;font-size:.82rem">Choisis ton nom, ton emoji, tes couleurs — puis sauvegarde !</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <canvas id="avcC" width="170" height="190" style="border-radius:16px;border:1px solid var(--line);flex:0 0 auto"></canvas>
+      <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:.8rem;opacity:.8">Pseudo
+          <input id="avcP" maxlength="16" style="width:100%;margin-top:4px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit">
+        </label>
+        <div>
+          <div style="font-size:.75rem;opacity:.65;margin-bottom:4px">Badge</div>
+          <div id="avcE" style="display:flex;flex-wrap:wrap;gap:5px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+      <div><div style="font-size:.75rem;opacity:.65;margin-bottom:4px">🧑 Peau</div><div id="avcSkin" style="display:flex;gap:5px;flex-wrap:wrap"></div></div>
+      <div><div style="font-size:.75rem;opacity:.65;margin-bottom:4px">⛑️ Casque</div><div id="avcHelm" style="display:flex;gap:5px;flex-wrap:wrap"></div></div>
+      <div><div style="font-size:.75rem;opacity:.65;margin-bottom:4px">🦺 Combinaison</div><div id="avcSuit" style="display:flex;gap:5px;flex-wrap:wrap"></div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn" style="flex:1" onclick="closeAvatarCreator(true)">✔ Enregistrer</button>
+      <button class="btn" style="background:var(--card)" onclick="closeAvatarCreator(false)">✖ Annuler</button>
+    </div>
   </div>
 </div>
 <!-- Modale choix du circuit -->
@@ -686,14 +722,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.23 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.24 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
 })();
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -702,7 +738,7 @@ try{
     SV.ach=(r.ach&&typeof r.ach==='object')?r.ach:{};
     SV.stat=(r.stat&&typeof r.stat==='object')?r.stat:{};
     SV.cols=(r.cols&&typeof r.cols==='object')?r.cols:{};
-    SV.profil=(r.profil&&typeof r.profil==='object')?{pseudo:String(r.profil.pseudo||'Pilote').slice(0,16),avatar:String(r.profil.avatar||'🏎️').slice(0,4)}:{pseudo:'Pilote',avatar:'🏎️'};
+    SV.profil=(r.profil&&typeof r.profil==='object')?{pseudo:String(r.profil.pseudo||'Pilote').slice(0,16),avatar:String(r.profil.avatar||'🏎️').slice(0,4),body:r.profil.body||'#e5484d',suit:r.profil.suit||'#1e293b',skin:r.profil.skin||'#f1c27d'}:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'};
     SV.title=String(r.title||'').slice(0,24);
     SV.hist=Array.isArray(r.hist)?r.hist.slice(0,20):[];
     SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
@@ -1995,6 +2031,82 @@ function cine(key,done){
   document.getElementById('cineSkip').onclick=end;
   paint();
 }
+
+/* ===== 🎨 Createur d'avatar + personnages ===== */
+const AVC_EMOJIS=['🏎️','🚗','🚙','🏍️','🛻','👾','🦊','🐙','🤖','👑','🎩','⚡','😎','🦸','🧑‍🚀','🦁','🐯','🐺','🐼','🦅','🐉','🦈'];
+const AVC_SKINS=['#f1c27d','#e8b98a','#d9a066','#c68642','#8d5524','#5c3a21'];
+const AVC_HELMS=['#e5484d','#f59e0b','#22c55e','#0ea5e9','#a855f7','#ec4899','#e2e8f0','#111827'];
+const AVC_SUITS=['#1e293b','#ef4444','#2563eb','#16a34a','#7c3aed','#b45309','#0f172a','#be185d'];
+let AVC_TMP=null;
+function drawGuy(ctx,x,y,h,pc,emo,emoBg){
+  const s=h/60;
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,2*s,15*s,5.5*s,0,0,7);ctx.fill();
+  ctx.strokeStyle='#1f2937';ctx.lineWidth=6.5*s;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-5.5*s,-15*s);ctx.lineTo(-7.5*s,0);ctx.moveTo(5.5*s,-15*s);ctx.lineTo(7.5*s,0);ctx.stroke();
+  ctx.fillStyle=pc.suit;ctx.beginPath();ctx.rect(-10.5*s,-33*s,21*s,20*s);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(-10.5*s,-33*s,21*s,4*s);
+  ctx.strokeStyle=pc.suit;ctx.lineWidth=5*s;
+  ctx.beginPath();ctx.moveTo(-9*s,-30*s);ctx.lineTo(-14*s,-16*s);ctx.moveTo(9*s,-30*s);ctx.lineTo(14*s,-16*s);ctx.stroke();
+  ctx.fillStyle=pc.skin;ctx.beginPath();ctx.arc(0,-41*s,8.5*s,0,7);ctx.fill();
+  ctx.fillStyle=pc.helm;ctx.beginPath();ctx.arc(0,-43*s,9*s,Math.PI,0);ctx.fill();
+  ctx.fillRect(-9*s,-43*s,18*s,3.2*s);
+  ctx.fillStyle='#0f172a';ctx.beginPath();ctx.rect(-6.5*s,-41.5*s,13*s,4*s);ctx.fill();
+  ctx.fillStyle='rgba(125,211,252,.75)';ctx.fillRect(-5*s,-40.8*s,10*s,2.2*s);
+  if(emo){
+    ctx.fillStyle=emoBg||'#ffffff';ctx.beginPath();ctx.arc(0,-60*s,10.5*s,0,7);ctx.fill();
+    ctx.font=Math.round(12*s)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(emo,0,-60*s);
+  }
+  ctx.restore();
+}
+function drawAvPrev(){
+  const cv=document.getElementById('avcC');if(!cv)return;
+  const cx=cv.getContext('2d');
+  cx.clearRect(0,0,cv.width,cv.height);
+  const g=cx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#1e293b');g.addColorStop(1,'#0f172a');
+  cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+  cx.fillStyle='rgba(229,72,77,.14)';cx.beginPath();cx.arc(cv.width/2,cv.height/2,72,0,7);cx.fill();
+  const p=AVC_TMP||SV.profil||{};
+  drawGuy(cx,cv.width/2,cv.height-26,120,{skin:p.skin||'#f1c27d',suit:p.suit||'#1e293b',helm:p.body||'#e5484d'},p.avatar||'🏎️','rgba(255,255,255,.12)');
+  cx.fillStyle='#fff';cx.font='bold 16px system-ui';cx.textAlign='center';
+  cx.fillText(p.pseudo||'Pilote',cv.width/2,cv.height-8);
+}
+function openAvatarCreator(){
+  AVC_TMP=JSON.parse(JSON.stringify(SV.profil||{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'}));
+  AVC_TMP.body=AVC_TMP.body||'#e5484d';AVC_TMP.suit=AVC_TMP.suit||'#1e293b';AVC_TMP.skin=AVC_TMP.skin||'#f1c27d';
+  const o=document.getElementById('avcreator');o.style.display='flex';
+  const pi=document.getElementById('avcP');pi.value=AVC_TMP.pseudo||'Pilote';
+  pi.oninput=()=>{AVC_TMP.pseudo=pi.value.slice(0,16)||'Pilote';drawAvPrev()};
+  const eg=document.getElementById('avcE');eg.innerHTML='';
+  AVC_EMOJIS.forEach(a=>{
+    const b=document.createElement('button');b.className='avopt'+(AVC_TMP.avatar===a?' act':'');b.textContent=a;
+    b.onclick=()=>{AVC_TMP.avatar=a;[...eg.children].forEach(c=>c.classList.remove('act'));b.classList.add('act');drawAvPrev();snd('pick')};
+    eg.appendChild(b);
+  });
+  const mk=(host,colors,key)=>{
+    host.innerHTML='';
+    colors.forEach(col=>{
+      const b=document.createElement('button');
+      b.style.cssText='width:28px;height:28px;border-radius:50%;border:3px solid '+(AVC_TMP[key]===col?'#fff':'transparent')+';background:'+col+';cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(255,255,255,.25)';
+      b.onclick=()=>{AVC_TMP[key]=col;mk(host,colors,key);drawAvPrev();snd('pick')};
+      host.appendChild(b);
+    });
+  };
+  mk(document.getElementById('avcSkin'),AVC_SKINS,'skin');
+  mk(document.getElementById('avcHelm'),AVC_HELMS,'body');
+  mk(document.getElementById('avcSuit'),AVC_SUITS,'suit');
+  drawAvPrev();snd('pick');
+}
+function closeAvatarCreator(doSave){
+  document.getElementById('avcreator').style.display='none';
+  if(doSave&&AVC_TMP){
+    SV.profil=Object.assign(SV.profil||{},AVC_TMP);
+    save();renderHeader();upd();renderSettings();
+    toast('🎨 Avatar enregistré, '+(SV.profil.pseudo||'Pilote')+' !');snd('unlock');
+  }
+  AVC_TMP=null;
+}
 function aventure(){
   const W=buildOrganicWorld(),PT=W.pts,stars=W.stars,A=SV.adv||{};
   const c={x:A.x||4800,y:A.y||4500,a:A.a!=null?A.a:0,v:0},cam={x:0,y:0};
@@ -2050,12 +2162,12 @@ function aventure(){
   SV.story=SV.story||{ch:0,cities:[],seen:[],vip:0,intro:0,rex:0,duel:0,fin:0};
   const story=SV.story,vipDel=0;
   const CITIES=[
-   {n:'Bourg-Val',reg:'Les Prairies',lm:0,need:0,who:'Marco le Mécanicien',ico:'🔧',lines:["Alors c'est TOI, le nouveau ? Moi c'est Marco, je répare tout ce qui roule ici.","Le monde est grand : la Côte, la Forêt, le Désert, les Montagnes...","Commence par livrer des colis : chaque livraison te rendra plus fort. Bonne route !"]},
-   {n:'Port-Azuré',reg:'La Côte',lm:1,need:2,who:'Capitaine Némo',ico:'⚓',lines:["Ahoy ! Bienvenue à Port-Azuré, le port des casse-cou.","J'ai navigué toutes les mers, mais jamais vu un livreur aussi rapide que la rumeur le dit...","Prouve-le : la Plage-Soleil t'attend plus au sud !"]},
-   {n:'Plage-Soleil',reg:'La Côte',lm:5,need:4,who:'Luna la Surfeuse',ico:'🏄',lines:["Yo ! T'as traversé toute la côte ? Respect.","Rex est passé ici avant toi. Il se prend pour le roi de la route...","Continue comme ça et tu le dépasseras, c'est sûr !"]},
-   {n:'Sylve-Nord',reg:'La Forêt',lm:3,need:6,who:'Élo la Garde-Forêt',ico:'🌲',lines:["Chut... tu es en terrain mystique, pilote.","Les arbres ici sont anciens. Reste sur la piste et ouvre les yeux.","Rex s'est perdu trois fois ici. Il crie encore très fort, tu l'entends ?"]},
-   {n:'Oasis-Dunes',reg:'Le Désert',lm:2,need:8,who:'Karim le Nomade',ico:'🐪',lines:["Salam ! Peu de pilotes trouvent mon oasis.","Le désert récompense la patience : vise les étoiles, elles brillent loin.","Quand tu seras prêt, le Pic-Granit se dresse au nord-ouest. Montre à Rex qui est le chef !"]},
-   {n:'Pic-Granit',reg:'Les Montagnes',lm:4,need:10,who:'Yetti le Guide',ico:'🏔️',lines:["...Bienvenue au sommet, jeune pilote.","Ici, Rex attend son rival. Tout le monde parle de toi en bas.","Montre-lui le sommet de ton talent !"]}
+   {n:'Bourg-Val',reg:'Les Prairies',lm:0,need:0,who:'Marco le Mécanicien',ico:'🔧',pc:{helm:'#f59e0b',suit:'#92400e',skin:'#f1c27d'},lines:["Alors c'est TOI, le nouveau ? Moi c'est Marco, je répare tout ce qui roule ici.","Le monde est grand : la Côte, la Forêt, le Désert, les Montagnes...","Commence par livrer des colis : chaque livraison te rendra plus fort. Bonne route !"]},
+   {n:'Port-Azuré',reg:'La Côte',lm:1,need:2,who:'Capitaine Némo',ico:'⚓',pc:{helm:'#0ea5e9',suit:'#1e3a5f',skin:'#e8b98a'},lines:["Ahoy ! Bienvenue à Port-Azuré, le port des casse-cou.","J'ai navigué toutes les mers, mais jamais vu un livreur aussi rapide que la rumeur le dit...","Prouve-le : la Plage-Soleil t'attend plus au sud !"]},
+   {n:'Plage-Soleil',reg:'La Côte',lm:5,need:4,who:'Luna la Surfeuse',ico:'🏄',pc:{helm:'#ec4899',suit:'#831843',skin:'#f1c27d'},lines:["Yo ! T'as traversé toute la côte ? Respect.","Rex est passé ici avant toi. Il se prend pour le roi de la route...","Continue comme ça et tu le dépasseras, c'est sûr !"]},
+   {n:'Sylve-Nord',reg:'La Forêt',lm:3,need:6,who:'Élo la Garde-Forêt',ico:'🌲',pc:{helm:'#22c55e',suit:'#14532d',skin:'#d9a066'},lines:["Chut... tu es en terrain mystique, pilote.","Les arbres ici sont anciens. Reste sur la piste et ouvre les yeux.","Rex s'est perdu trois fois ici. Il crie encore très fort, tu l'entends ?"]},
+   {n:'Oasis-Dunes',reg:'Le Désert',lm:2,need:8,who:'Karim le Nomade',ico:'🐪',pc:{helm:'#f97316',suit:'#7c2d12',skin:'#c68642'},lines:["Salam ! Peu de pilotes trouvent mon oasis.","Le désert récompense la patience : vise les étoiles, elles brillent loin.","Quand tu seras prêt, le Pic-Granit se dresse au nord-ouest. Montre à Rex qui est le chef !"]},
+   {n:'Pic-Granit',reg:'Les Montagnes',lm:4,need:10,who:'Yetti le Guide',ico:'🏔️',pc:{helm:'#e2e8f0',suit:'#334155',skin:'#f1c27d'},lines:["...Bienvenue au sommet, jeune pilote.","Ici, Rex attend son rival. Tout le monde parle de toi en bas.","Montre-lui le sommet de ton talent !"]}
   ];
   const QUESTS=[
    {t:"Le vieux garagiste",d:"Va voir Marco à Bourg-Val 🏘️",visit:0,xp:100},
@@ -2625,6 +2737,36 @@ function aventure(){
         ctx.fillStyle='rgba(15,23,42,.68)';rr(lm.x-54,lm.y-58,108,20,10);
         txt(lm.icon+' '+lm.name,lm.x,lm.y-44,11,'#f8fafc','center');
       });
+      // 🧍 Personnages de l'histoire devant les villes
+      CITIES.forEach((ct,i)=>{
+        const lm=W.landmarks[ct.lm];
+        if(lm.x<minX||lm.x>maxX||lm.y<minY||lm.y>maxY)return;
+        if(!(story.ch>=ct.need||story.cities.includes(ct.lm)))return;
+        drawGuy(ctx,lm.x,lm.y+26,46,ct.pc,ct.ico);
+        const isTarget=QUESTS[story.ch]&&QUESTS[story.ch].visit===ct.lm&&!story.cities.includes(ct.lm);
+        if(isTarget){
+          const by=lm.y-88+Math.sin(tick/12)*3;
+          ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(lm.x,by,13,0,7);ctx.fill();
+          ctx.fillStyle='#78350f';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText('!',lm.x,by+1);ctx.textBaseline='alphabetic';
+        }
+      });
+      // 🏎️ Rex, le rival (au Pic-Granit, ou pres de l'objectif quand il défie)
+      if(!story.fin){
+        const rexPc={helm:'#ef4444',suit:'#111827',skin:'#e8b98a'};
+        let rx=null,ry=0;
+        const q2=QUESTS[story.ch];
+        if(q2&&(q2.cine==='rex'||story.ch===11)&&q2.visit!=null){
+          const tq=W.landmarks[q2.visit];rx=tq.x+70;ry=tq.y+20;
+        }
+        if(rx==null){const pg=W.landmarks[4];rx=pg.x+64;ry=pg.y+22}
+        if(rx>minX&&rx<maxX&&ry>minY&&ry<maxY){
+          drawGuy(ctx,rx,ry+Math.sin(tick/14)*1.5,50,rexPc,null);
+          ctx.fillStyle='rgba(127,29,29,.85)';rr(rx-30,ry-80,60,18,9);
+          txt('Rex 😎',rx,ry-67,10,'#fecaca','center');
+        }
+      }
+
 
       // Flaques de pluie (monde)
       puddles.forEach(p=>{
