@@ -581,6 +581,23 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <div id="toast"></div>
 
 <script>
+/* ==== Garde-fou : l'écran de chargement ne peut jamais rester bloqué ==== */
+(function(){
+  let bootErr=null;
+  window.addEventListener('error',function(e){
+    if(bootErr)return;bootErr=(e&&e.message)||'Erreur inconnue';
+    try{
+      const b=document.getElementById('boot');if(!b)return;
+      b.style.background='linear-gradient(160deg,#450a0a,#7f1d1d)';b.style.opacity='1';b.style.display='flex';
+      const bt=document.getElementById('bootTip');
+      if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
+    }catch(e2){}
+  },true);
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},350)}}catch(e){}}
+  setTimeout(hideBoot,700);
+  document.addEventListener('keydown',hideBoot,{once:true});
+  document.addEventListener('click',hideBoot,{once:true});
+})();
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
 let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
