@@ -372,6 +372,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       <li>🔄 Les mises à jour se téléchargent <b>en arrière-plan</b> pendant que tu joues — la nouvelle version arrive au prochain lancement</li>
       <li>📶 Première ouverture sur un nouvel appareil : un seul téléchargement, puis c'est instantané</li>
       <li>🎨 Écran de chargement interne raccourci (600 ms)</li>
+      <li>⚡ Menu qui s'affiche tout de suite : les 157 vignettes de voitures se dessinent en arrière-plan au lieu de tout bloquer</li>
     </ul></div>
     <div class="majcard" style="border-color:#06b6d4"><h3>v2.10 — 🔍 Recherche, fiche technique & finitions</h3><ul>
       <li>🔍 <b>Recherche de voitures</b> dans le garage (par nom ou catégorie)</li>
@@ -1040,6 +1041,7 @@ let gqTxtV='',gqPv=0,gqWv=0;
 })();
 function upd(){
   pk.innerHTML='';
+  const cvJobs=[];
   document.getElementById('vcount').textContent=nUn()+'/'+PICKS.length;
   document.getElementById('cred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
   PICKS.forEach((p,i)=>{
@@ -1066,9 +1068,18 @@ function upd(){
     pk.appendChild(b);
     const fb=b.querySelector('.favb');
     if(fb)fb.onclick=e=>{e.stopPropagation();const s=p.st;SV.fav=SV.fav||[];const k=SV.fav.indexOf(s);if(k>=0)SV.fav.splice(k,1);else SV.fav.push(s);save();upd();snd('pick')};
-    const c2=b.firstChild.getContext('2d'),d=STY[p.st],sc=Math.min(48/d.w,64/d.h),main=ctx;
-    ctx=c2;c2.save();c2.translate(30,36);c2.scale(sc,sc);car(0,0,d.w,d.h,getCarCol(p),{st:p.st});c2.restore();ctx=main;
+    cvJobs.push([b,p]);
   });
+  (function drawCards(){
+    const t0=performance.now();
+    while(cvJobs.length&&performance.now()-t0<8){
+      const jb=cvJobs.shift(),c2=jb[0].firstChild&&jb[0].firstChild.getContext?jb[0].firstChild.getContext('2d'):null;
+      if(!c2)continue;
+      const p=jb[1],d=STY[p.st],sc=Math.min(48/d.w,64/d.h),main=ctx;
+      ctx=c2;c2.save();c2.translate(30,36);c2.scale(sc,sc);car(0,0,d.w,d.h,getCarCol(p),{st:p.st});c2.restore();ctx=main;
+    }
+    if(cvJobs.length)requestAnimationFrame(drawCards);
+  })();
   const nx=PICKS.find(p=>!p.ach&&!p.reqStat&&p.at>SV.xp),pvList=PICKS.filter(p=>!p.ach&&!p.reqStat&&p.at<=SV.xp);
   const pv=pvList.length?pvList[pvList.length-1].at:0;
   const bestLapAny=Object.values(SV.best.laps).filter(v=>v>0).sort((a,b)=>a-b)[0]||SV.best.lap;
