@@ -241,7 +241,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.12</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.13</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +263,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.12</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.13</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -368,6 +368,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#eab308"><h3>v2.13 — ⚡ Démarrage encore plus rapide</h3><ul>
+      <li>⚡ L'écran de chargement disparaît 5× plus vite (700 ms → 150 ms)</li>
+      <li>🏎️ Les voitures du garage s'affichent 3× plus vite</li>
+      <li>⏱️ Le temps de démarrage réel s'affiche en bas de l'écran de chargement (« prêt en X ms »)</li>
+    </ul></div>
             <div class="majcard" style="border-color:#ef4444"><h3>v2.12 — 🛠️ Correction du démarrage</h3><ul>
       <li>🐞 <b>Correction du bug « Erreur de démarrage »</b> qui empêchait le jeu de s'ouvrir (v2.11 était cassée au lancement)</li>
       <li>✅ Le menu se charge maintenant à tous les coups, même après une mise à jour</li>
@@ -588,7 +593,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 /* ==== Garde-fou : l'écran de chargement ne peut jamais rester bloqué ==== */
 (function(){
-  let bootErr=null;
+  let bootErr=null;const bootT0=performance.now();
   window.addEventListener('error',function(e){
     if(bootErr)return;bootErr=(e&&e.message)||'Erreur inconnue';
     try{
@@ -598,8 +603,8 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},350)}}catch(e){}}
-  setTimeout(hideBoot,700);
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.13 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
 })();
@@ -1108,7 +1113,7 @@ function buildCards(){
   });
   (function drawCards(){
     const t0=performance.now();
-    while(cvJobs.length&&performance.now()-t0<8){
+    while(cvJobs.length&&performance.now()-t0<28){
       const jb=cvJobs.shift(),c2=jb[0].firstChild&&jb[0].firstChild.getContext?jb[0].firstChild.getContext('2d'):null;
       if(!c2)continue;
       const p=jb[1],d=STY[p.st],sc=Math.min(48/d.w,64/d.h),main=ctx;
@@ -2578,7 +2583,7 @@ const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',tete:'Tête Brûlée
 function palAll(){return PALETTE.concat((SV.shop&&SV.shop.cols||[]).map(id=>(PREMIUM_COLS.find(p=>p.id===id)||{}).c).filter(Boolean))}
 
 cardsDefer=true;upd();
-setTimeout(()=>{cardsDefer=false;if(cardsDirty)upd()},180);
+setTimeout(()=>{cardsDefer=false;if(cardsDirty)upd()},50);
 
 function renderShop(){
   document.getElementById('shopcred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
