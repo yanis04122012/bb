@@ -241,7 +241,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.15</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.16</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +263,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.15</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.16</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -369,6 +369,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#22c55e"><h3>v2.16 — 🧽 Fini le « Chargement… » qui reste !</h3><ul>
+      <li>🧽 Le jeu efface maintenant tout seul le vieux texte « Chargement de calcul.com… » laissé par les anciens lanceurs</li>
+      <li>📐 L'affichage n'est plus décalé à droite et en bas</li>
+    </ul></div>
             <div class="majcard" style="border-color:#94a3b8"><h3>v2.15 — 🧹 Écran nettoyé</h3><ul>
       <li>🛣️ Bandes rouges latérales retirées en mode 3D (plus rien ne défile sur les côtés de la route)</li>
       <li>🌿 Buissons latéraux retirés en Autoroute (plus rien ne défile sur les bords de l'écran)</li>
@@ -606,7 +610,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 /* ==== Garde-fou : l'écran de chargement ne peut jamais rester bloqué ==== */
 (function(){
   let bootErr=null;const bootT0=performance.now();
-  window.addEventListener('error',function(e){
+  try{
+    const ll=document.getElementById('l');if(ll&&ll.parentNode)ll.parentNode.removeChild(ll);
+    document.body.style.display='block';
+    document.querySelectorAll('style').forEach(t=>{if((t.textContent||'').indexOf('@keyframes sp')>=0&&t.parentNode)t.parentNode.removeChild(t)});
+  }catch(e0){}  window.addEventListener('error',function(e){
     if(bootErr)return;bootErr=(e&&e.message)||'Erreur inconnue';
     try{
       const b=document.getElementById('boot');if(!b)return;
@@ -615,7 +623,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.15 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.16 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});

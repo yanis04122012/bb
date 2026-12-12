@@ -63,6 +63,7 @@ function launch(html){
     }
   }
   try{document.title='calcul.com'}catch(e){}
+  try{const ol=document.getElementById('l');if(ol&&ol.parentNode)ol.parentNode.removeChild(ol)}catch(e3){}
 }
 function cacheGet(){
   try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&ok(c.html))return c.html}catch(e){}
