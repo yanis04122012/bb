@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.26</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.27</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.26</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.27</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -376,6 +376,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#38bdf8"><h3>v2.27 — 🔑 Reconnexion automatique (fini les déconnexions !)</h3><ul>
+      <li>🔑 <b>Reconnexion automatique</b> : si le serveur se réinitialise, le jeu te reconnecte tout seul !</li>
+      <li>☁️ Si ton compte a été effacé par le serveur, il est <b>recréé automatiquement</b> et ta sauvegarde locale est renvoyée</li>
+      <li>✨ Tu ne perds plus ni ta connexion ni ta progression en ligne à chaque mise à jour</li>
+      <li>🔒 Ton code PIN n'est jamais affiché et la déconnexion manuelle reste possible</li>
+    </ul></div>
             <div class="majcard" style="border-color:#22c55e"><h3>v2.26 — 🖥️ Écran géant en Aventure</h3><ul>
       <li>🖥️ <b>Le jeu prend maintenant TOUT l'écran</b> en mode Aventure : l'image remplit toute la hauteur !</li>
       <li>🚗 Plus grand = tu vois beaucoup plus loin sur les routes</li>
@@ -737,7 +743,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.26 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.27 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -745,6 +751,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
 let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+if(SV.acct&&SV.acct.srv&&!SV.acct.token&&SV.acct.rk){setTimeout(()=>{try{tryAutoRelogin()}catch(e){}},2500)}
 let RS=Math.max(2,Math.min(4,Math.round((window.devicePixelRatio||1)*2)));
 if((SV.gq|0)===0)RS=1;else if((SV.gq|0)===2)RS=4;
 cv.width=360*RS;cv.height=560*RS;
@@ -781,7 +788,7 @@ try{
     SV.fpsOn=r.fpsOn?1:0;
     SV.vol=(typeof r.vol==='number')?Math.max(0,Math.min(100,Math.round(r.vol))):90;
     SV.migSR=!!r.migSR;
-    SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
+    SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||''),rk:(r.acct.rk&&typeof r.acct.rk==='object')?{p:String(r.acct.rk.p||''),k:String(r.acct.rk.k||'')}:null}:SV.acct;
     SV.daily=String(r.daily||'');
     SV.music=r.music?1:0;
     SV.lastPlay=+r.lastPlay||0;
@@ -843,13 +850,36 @@ function pushSave(force){
   api('/api/save',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{save:SV}})
     .then(()=>setAcctState('☁️ Sauvegardé en ligne à '+new Date().toLocaleTimeString()))
     .catch(e=>{
-      if(/Jeton expiré/.test(e.message)){SV.acct.token='';try{save()}catch(e2){}setAcctState('⚠️ Reconnecte-toi avec ton code PIN');toast('🔑 Reconnexion nécessaire (le serveur a été réinitialisé)');try{renderHeader()}catch(e3){}}
+      if(/Jeton expiré/.test(e.message)){SV.acct.token='';try{save()}catch(e2){}setAcctState('🔄 Reconnexion automatique…');tryAutoRelogin();try{renderHeader()}catch(e3){}}
       else setAcctState('⚠️ Sync impossible : '+e.message);
     });
 }
 function pushScore(mode,value,meta){
   if(!acctOn()||typeof fetch!=='function'||typeof value!=='number'||!isFinite(value))return;
   api('/api/score',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{mode,value,meta:meta||null}}).catch(()=>{});
+}
+let relogging=false;
+function tryAutoRelogin(){
+  if(relogging||typeof fetch!=='function')return Promise.resolve(false);
+  const rk=SV.acct&&SV.acct.rk;
+  if(!rk||!rk.k||!apiBase())return Promise.resolve(false);
+  relogging=true;
+  let pin='';try{pin=atob(rk.k)}catch(e){relogging=false;return Promise.resolve(false)}
+  const fin=r=>{relogging=false;return r};
+  return api('/api/login',{method:'POST',body:{pseudo:rk.p,pin}})
+    .then(j=>{SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Reconnecté automatiquement');toast('🔑 Reconnecté automatiquement !');pushSave(true);return fin(true)})
+    .catch(e=>{
+      const probe=()=>api('/api/profile?pseudo='+encodeURIComponent(rk.p)).then(()=>true).catch(()=>false);
+      return probe().then(exists=>{
+        if(!exists){
+          return api('/api/register',{method:'POST',body:{pseudo:rk.p,pin}})
+            .then(j=>{SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Compte recréé automatiquement');toast('🔑 Serveur réinitialisé : compte recréé, sauvegarde renvoyée !');pushSave(true);return fin(true)})
+            .catch(()=>{setAcctState('⚠️ Reconnexion auto impossible — connecte-toi dans Paramètres');return fin(false)});
+        }
+        if(/Pseudo ou code PIN/i.test(e.message)){SV.acct.rk=null;save();setAcctState('⚠️ Connecte-toi dans Paramètres (code PIN)');return fin(false)}
+        setAcctState('⚠️ Serveur injoignable — nouvelle tentative plus tard');return fin(false);
+      });
+    });
 }
 function setAcctState(t){const el=document.getElementById('acctState');if(el)el.textContent=t}
 function acctSettings(){
@@ -865,7 +895,7 @@ function acctSettings(){
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     if(!/^[0-9]{4,8}$/.test(pin)){setAcctState('⚠️ PIN invalide (4 à 8 chiffres)');return}
     api('/api/register',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
-      .then(j=>{SV.acct.token=j.token;p.value='';save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
+      .then(j=>{SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin)};p.value='';save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
       .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
   };
   document.getElementById('acctLogin').onclick=()=>{
@@ -874,7 +904,7 @@ function acctSettings(){
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     api('/api/login',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
       .then(j=>{
-        SV.acct.token=j.token;p.value='';save();snd('unlock');
+        SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin)};p.value='';save();snd('unlock');
         if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
           localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
         }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
@@ -889,7 +919,7 @@ function acctSettings(){
   };
   document.getElementById('acctOut').onclick=()=>{
     if(acctOn())api('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token}}).catch(()=>{});
-    SV.acct.token='';save();setAcctState('Non connecté (jeton invalidé côté serveur)');snd('pick');toast('👋 Déconnecté');
+    SV.acct.token='';SV.acct.rk=null;save();setAcctState('Non connecté (jeton invalidé côté serveur)');snd('pick');toast('👋 Déconnecté');
     const p=document.getElementById('acctPin');if(p)p.value='';
   };
   setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté');
