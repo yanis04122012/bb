@@ -39,6 +39,8 @@ function launch(html){
   try{document.open();document.write(html);document.close();}catch(e){
     document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
   }
+  try{const old=document.getElementById('l');if(old&&old.parentNode)old.parentNode.removeChild(old)}catch(e){}
+  try{document.title='calcul.com'}catch(e){}
 }
 function cacheGet(){
   try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&ok(c.html))return c.html}catch(e){}
