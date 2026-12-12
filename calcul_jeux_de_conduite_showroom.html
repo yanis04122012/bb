@@ -241,7 +241,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.14</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.15</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +263,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.14</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.15</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -369,6 +369,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#94a3b8"><h3>v2.15 — 🧹 Écran nettoyé</h3><ul>
+      <li>🛣️ Bandes rouges latérales retirées en mode 3D (plus rien ne défile sur les côtés de la route)</li>
+      <li>🌿 Buissons latéraux retirés en Autoroute (plus rien ne défile sur les bords de l'écran)</li>
+    </ul></div>
             <div class="majcard" style="border-color:#06b6d4"><h3>v2.14 — 🔍 Recherche améliorée</h3><ul>
       <li>🔤 La recherche ignore maintenant les accents (« citroen » trouve « Citroën »)</li>
       <li>⌨️ Plus fluide : le garage ne se recharge plus à chaque lettre tapée</li>
@@ -611,7 +615,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.14 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.15 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -3115,7 +3119,6 @@ function mode3d(){
       if(B.y>=A.y||B.y>=maxy)continue;
       const alt=s2.ci%6<3,BG=BIOS[bio(s2.ci)].g;
       ctx.fillStyle=alt?BG[0]:BG[1];ctx.fillRect(-12,B.y,384,A.y-B.y+1);
-      quad(A.x-A.w*1.14,A.y,B.x-B.w*1.14,B.y,B.x+B.w*1.14,B.y,A.x+A.w*1.14,A.y,alt?'#c4574f':'#b04a44');
       quad(A.x-A.w,A.y,B.x-B.w,B.y,B.x+B.w,B.y,A.x+A.w,A.y,alt?'#61646c':'#5a5d65');
       if(s2.ci%3===0&&B.w>3)quad(A.x-A.w*.16,A.y,B.x-B.w*.16,B.y,B.x+B.w*.16,B.y,A.x+A.w*.16,A.y,'#e5e7eb');
       const fog=Math.min(.85,Math.pow(n/DRAW,2.2)*.95);
@@ -3212,7 +3215,6 @@ function mode3d(){
 /* ===== MODE 1 : AUTOROUTE ===== */
 function autoroute(){
   let px=180,score=0,over=false,t=0,off=0,en=[],pups=[],s=3.5,lives=1,inv=0,crashT=0,spin=0,cd=180,wo=0,xpRun=0,cruise=3.5,lvl=1,startBest=best.auto,newRec=false,nitro=100,shield=0,combo=0;
-  const sc=[];for(let i=0;i<16;i++)sc.push({x:i%2?346:14,b:i*38+Math.random()*20,r:6+Math.random()*5,c:Math.random()<.5?'#2e7d32':'#3a8f3e'});
   function reset(){
     px=180;score=0;over=false;t=0;en=[];pups=[];s=3.5;cruise=3.5;lvl=1;lives=mine.lives;inv=0;crashT=0;spin=0;cd=180;xpRun=0;startBest=best.auto;newRec=false;parts=[];floatTxt=[];skids=[];shk=0;flash=0;nitro=100;shield=0;combo=0;engStart();
   }
@@ -3299,7 +3301,6 @@ function autoroute(){
     ctx.fillStyle='#ddd';for(let y=-60+off;y<560;y+=60){ctx.fillRect(128,y,4,30);ctx.fillRect(228,y,4,30)}
     ctx.fillStyle='#f8fafc';ctx.fillRect(28,-10,3,580);ctx.fillRect(329,-10,3,580);
     ctx.fillStyle='#e5484d';for(let y=-40+off;y<560;y+=40){ctx.fillRect(32,y,2,20);ctx.fillRect(326,y+20,2,20)}
-    sc.forEach(o=>{const y=((o.b+wo)%620)-30;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(o.x+2,y+3,o.r,0,7);ctx.fill();ctx.fillStyle=o.c;ctx.beginPath();ctx.arc(o.x,y,o.r,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(o.x-2,y-2,o.r/2,0,7);ctx.fill()});
 
     pups.forEach(p=>{
       ctx.fillStyle=p.kind==='nitro'?'#0284c7':p.kind==='shield'?'#7e22ce':'#ca8a04';
