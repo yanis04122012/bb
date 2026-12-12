@@ -121,7 +121,13 @@ body.noanim .locktag.ok{animation:none}
 .srleft{flex:0 0 320px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #srcv{width:320px;height:320px;max-width:100%;border-radius:20px;border:1px solid var(--line);cursor:grab;touch-action:none;background:radial-gradient(circle at 50% 42%,var(--card),var(--bg) 78%)}
 #srcv:active{cursor:grabbing}
-.srhint{font-size:.72rem;opacity:.65}
+.srhint{font-size:.72rem;opacity:.65;text-align:center}
+.srctrls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.srbtn{font:inherit;min-width:34px;height:30px;padding:0 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-size:.85rem;line-height:1;transition:border-color .15s,transform .1s}
+.srbtn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.srbtn:active{transform:translateY(1px)}
+.srhead{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.srhead h2{font-size:1.25rem}
 .srright{flex:1;min-width:250px;display:flex;flex-direction:column;gap:8px}
 .srdesc{font-size:.85rem;opacity:.85}
 .srprice{font-size:1.02rem;font-weight:800;color:var(--ac)}
@@ -242,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.19</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.20</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -264,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.19</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.20</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -368,6 +374,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#a855f7"><h3>v2.20 — 🏛️ Showroom refait à neuf</h3><ul>
+      <li>🏛️ Scène pro : podium avec anneau lumineux, ombre portée et reflet de la voiture sur le sol</li>
+      <li>🔍 Zoom à la molette de la souris et boutons ＋ / −</li>
+      <li>⏸ Boutons de contrôle : rotation auto on/off, tourner à gauche/droite, recentrage 🎯</li>
+      <li>⌨️ Clavier : ← → pour tourner, + et − pour zoomer, Échap pour fermer</li>
+      <li>📊 Barres de stats colorées : rouge → orange → vert selon la valeur</li>
+    </ul></div>
             <div class="majcard" style="border-color:#64748b"><h3>v2.19 — 🗑️ Tuto retiré</h3><ul>
       <li>🗑️ La popup de bienvenue et les 10 missions du tuto sont retirées (plus de « Mission 1/10 » dans le menu)</li>
     </ul></div>
@@ -557,7 +570,15 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       <div class="srleft">
         <canvas id="srcv" width="640" height="640"></canvas>
         <div id="srlock" style="display:none"></div>
-        <div class="srhint">🖱️ Glisse pour tourner • double-clic = rotation auto on/off</div>
+        <div class="srctrls">
+          <button class="srbtn" id="srPlay" title="Rotation auto">⏸</button>
+          <button class="srbtn" id="srL" title="Tourner à gauche">⟲</button>
+          <button class="srbtn" id="srR" title="Tourner à droite">⟳</button>
+          <button class="srbtn" id="srReset" title="Recentrer">🎯</button>
+          <button class="srbtn" id="srZin" title="Zoom avant">＋</button>
+          <button class="srbtn" id="srZout" title="Zoom arrière">−</button>
+        </div>
+        <div class="srhint">🖱️ Glisse pour tourner • molette = zoom • double-clic = rotation auto</div>
       </div>
       <div class="srright">
         <div class="srdesc" id="srdesc"></div>
@@ -628,7 +649,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.19 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.20 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1192,11 +1213,13 @@ const RIM_COST=[0,250,300,250,400];
 const SPOIL_LABEL=['Aucun','Becquet','Aileron GT','Double aileron'];
 const SPOIL_COST=[0,350,700,1000];
 const TUNE_DEFS={eng:{lbl:'🔧 Moteur — vitesse & accélération',cost:[500,900,1400]},brk:{lbl:'🛑 Freins — freinage',cost:[400,750,1150]},tyr:{lbl:'🛞 Pneus — maniabilité & adhérence',cost:[350,650,1000]}};
-let srCar=null,srIdx=0,srAng=.9,srTab='col',srRaf=0,srDrag=null;
+let srCar=null,srIdx=0,srAng=.9,srTab='col',srRaf=0,srDrag=null,srZoom=1;
+function srSetAuto(v){srAutoOn=v;const b=document.getElementById('srPlay');if(b)b.textContent=v?'⏸':'▶'}
 
 function statBarsHtml(p){
   const s=stats6(p);
-  const row=(lbl,frac,val)=>'<div class="statrow"><span>'+lbl+'</span><div class="statbar"><i style="width:'+Math.round(Math.max(0,Math.min(1,frac))*100)+'%"></i></div><span style="text-align:right">'+val+'</span></div>';
+  const col=f=>f>.66?'#22c55e':f>.33?'#f59e0b':'#e5484d';
+  const row=(lbl,frac,val)=>'<div class="statrow"><span>'+lbl+'</span><div class="statbar"><i style="width:'+Math.round(Math.max(0,Math.min(1,frac))*100)+'%;background:'+col(Math.max(0,Math.min(1,frac)))+'"></i></div><span style="text-align:right">'+val+'</span></div>';
   return row('⚡ Vitesse max',s.vmax/320,s.vmax+' km/h')
     +row('🚀 Accélération',(10-s.a100)/9,s.a100.toFixed(1)+' s (0-100)')
     +row('🛑 Freinage',s.brake/5,s.brake+'/5')
@@ -1222,7 +1245,7 @@ function carSpecHtml(p){
 
 function openShowroom(p,i){
   inc('sroom');
-  srCar=p;srIdx=i;srTab='col';srAuto(true);
+  srCar=p;srIdx=i;srTab='col';srZoom=1;srSetAuto(true);
   document.getElementById('sroom').style.display='flex';
   renderShowroom();startSrLoop();
 }
@@ -1232,7 +1255,7 @@ function closeShowroom(){
   upd();
 }
 let srAutoOn=true;
-function srAuto(v){srAutoOn=v}
+function srAuto(v){srSetAuto(v)}
 
 function renderShowroom(){
   if(!srCar)return;
@@ -1366,10 +1389,17 @@ function startSrLoop(){
     if(document.getElementById('sroom').style.display!=='flex'){srRaf=0;return}
     if(srAutoOn&&!srDrag)srAng+=.011;
     g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,320,320);
+    const d=STY[srCar.st],sc0=Math.min(230/Math.max(d.w,d.h)*1.15,3.1),sc=sc0*srZoom;
+    const hh=d.h*sc/2;
     g.save();g.translate(160,176);g.scale(1,.45);g.beginPath();g.arc(0,0,116,0,7);
     g.fillStyle='rgba(120,140,170,.12)';g.fill();g.lineWidth=2;g.strokeStyle='rgba(120,140,170,.35)';g.stroke();g.restore();
-    const d=STY[srCar.st],sc=Math.min(230/Math.max(d.w,d.h)*1.15,3.1);
+    g.save();g.translate(160,176);g.scale(1,.45);g.beginPath();g.arc(0,0,116,0,7);
+    g.strokeStyle='rgba(229,72,77,.35)';g.lineWidth=4;g.stroke();g.restore();
     const main=ctx;ctx=g;
+    g.save();g.globalAlpha=.09;g.translate(160,160+hh*2+8);g.scale(1,-1);
+    car(0,0,d.w*sc,d.h*sc,getCarCol(srCar),{st:srCar.st,player:1});
+    g.restore();
+    g.save();g.globalAlpha=.3;g.fillStyle='#000';g.beginPath();g.ellipse(160,160+hh*.92,d.w*sc*.42,7,0,0,7);g.fill();g.restore();
     g.save();g.translate(160,160);g.rotate(srAng);
     car(0,0,d.w*sc,d.h*sc,getCarCol(srCar),{st:srCar.st,player:1});
     g.restore();ctx=main;
@@ -1378,12 +1408,30 @@ function startSrLoop(){
   srRaf=requestAnimationFrame(draw);
 }
 
+function srZoomSet(z){srZoom=Math.max(.55,Math.min(2,z))}
 (function bindShowroom(){
   const c=document.getElementById('srcv');
   c.addEventListener('pointerdown',e=>{e.preventDefault();srDrag={x:e.clientX};try{c.setPointerCapture(e.pointerId)}catch(err){}});
   c.addEventListener('pointermove',e=>{if(!srDrag)return;srAng+=(e.clientX-srDrag.x)*.012;srDrag.x=e.clientX});
   ['pointerup','pointercancel','lostpointercapture'].forEach(t=>c.addEventListener(t,()=>{srDrag=null}));
-  c.addEventListener('dblclick',()=>{srAutoOn=!srAutoOn});
+  c.addEventListener('dblclick',()=>{srSetAuto(!srAutoOn)});
+  c.addEventListener('wheel',e=>{e.preventDefault();srZoomSet(srZoom*(e.deltaY<0?1.1:.9))},{passive:false});
+  const B=id=>document.getElementById(id);
+  const pb=B('srPlay');if(pb)pb.onclick=()=>srSetAuto(!srAutoOn);
+  const bl=B('srL');if(bl)bl.onclick=()=>{srAng-=.4;srSetAuto(false)};
+  const br=B('srR');if(br)br.onclick=()=>{srAng+=.4;srSetAuto(false)};
+  const bz=B('srReset');if(bz)bz.onclick=()=>{srAng=.9;srZoomSet(1);srSetAuto(true)};
+  const zi=B('srZin');if(zi)zi.onclick=()=>srZoomSet(srZoom*1.15);
+  const zo=B('srZout');if(zo)zo.onclick=()=>srZoomSet(srZoom/1.15);
+  document.addEventListener('keydown',e=>{
+    const sr=document.getElementById('sroom');
+    if(!sr||sr.style.display!=='flex')return;
+    if(e.key==='ArrowLeft'){srAng-=.25;e.preventDefault()}
+    else if(e.key==='ArrowRight'){srAng+=.25;e.preventDefault()}
+    else if(e.key==='+'||e.key==='='){srZoomSet(srZoom*1.12);e.preventDefault()}
+    else if(e.key==='-'){srZoomSet(srZoom/1.12);e.preventDefault()}
+    else if(e.key==='Escape')closeShowroom();
+  });
 })();
 
 /* ===== COMPARATEUR ===== */
