@@ -17,6 +17,7 @@ button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18
 <body>
 <div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small></div>
 <script>
+const VERSION_URL='https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/version.txt';
 const URLS=[
  'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html',
  'https://cdn.jsdelivr.net/gh/yanis04122012/bb@vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html'
@@ -35,6 +36,10 @@ function cacheGet(){
 function cacheSet(html){
   try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),html:html}))}catch(e){}
 }
+function cachedVersion(html){
+  const m=/Jeux de conduite arcade[^<]*<b[^>]*>v(\d+\.\d+)/.exec(html||'');
+  return m?m[1]:'0';
+}
 function setProg(got,total){
   try{
     const pb=document.getElementById('pb'),pt=document.getElementById('pt');
@@ -50,26 +55,33 @@ async function dl(u){
     const total=+r.headers.get('content-length')||0;
     if(r.body&&r.body.getReader&&typeof TextDecoder!=='undefined'){
       const rd=r.body.getReader(),dec=new TextDecoder();let got=0,out='';
-      while(true){const st=await rd.read();if(done_true(st))break;got+=st.value.length;out+=dec.decode(st.value,{stream:true});setProg(got,total)}
+      while(true){const st=await rd.read();if(st.done)break;got+=st.value.length;out+=dec.decode(st.value,{stream:true});setProg(got,total)}
       out+=dec.decode();html=out;
     }
   }catch(e){html=null}
   if(html==null)html=await r.text();
   return html;
 }
-function done_true(st){return st.done}
+async function latestVersion(){
+  const r=await fetch(VERSION_URL,{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return (await r.text()).trim();
+}
 const cached=cacheGet();
 if(cached){
-  launch(cached);
   (async function(){
-    for(const u of URLS){
-      try{
-        const html=await dl(u);
-        if(!ok(html))throw new Error('version incomplète');
-        cacheSet(html);
-        return;
-      }catch(e){}
-    }
+    try{
+      const lv=await latestVersion();
+      if(lv===cachedVersion(cached)){launch(cached);return}
+      for(const u of URLS){
+        try{
+          const html=await dl(u);
+          if(!ok(html))throw new Error('version incomplète');
+          cacheSet(html);launch(html);return;
+        }catch(e){}
+      }
+      launch(cached);
+    }catch(e){launch(cached)}
   })();
 }else{
   (async function(){
@@ -77,9 +89,7 @@ if(cached){
       try{
         const html=await dl(u);
         if(!ok(html))throw new Error('version incomplète');
-        cacheSet(html);
-        launch(html);
-        return;
+        cacheSet(html);launch(html);return;
       }catch(e){}
     }
     document.getElementById('l').innerHTML='❌ Impossible de charger le jeu.<br>Vérifie ta connexion Internet puis réessaie.<br><button onclick="location.reload()">🔄 Réessayer</button>';
