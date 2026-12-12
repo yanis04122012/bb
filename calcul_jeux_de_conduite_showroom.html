@@ -241,7 +241,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.13</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.14</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +263,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.13</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.14</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -301,10 +301,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="fbtn" data-f="fav">⭐ Favoris</button>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
-    <input id="gqTxt" placeholder="🔍 Chercher une voiture…" style="flex:1;min-width:140px">
+    <div style="flex:1;min-width:160px;position:relative;display:flex"><input id="gqTxt" placeholder="🔍 Chercher une voiture (nom, catégorie)…" style="flex:1;min-width:0;padding-right:36px"><button id="gqClr" aria-label="Effacer la recherche" style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.05rem;opacity:.7;padding:2px 4px">✕</button></div>
     <select id="gqP" style="max-width:150px"><option value="0">💰 Tous les prix</option><option value="1">≤ 2 000 💰</option><option value="2">2 000 – 10 000 💰</option><option value="3">10 000 – 30 000 💰</option><option value="4">30 000+ 💰</option></select>
     <select id="gqW" style="max-width:160px"><option value="0">⚡ Toutes puissances</option><option value="1">≤ 150 ch</option><option value="2">150 – 300 ch</option><option value="3">300 – 400 ch</option><option value="4">400+ ch</option></select>
   </div>
+  <div id="gqInfo" style="display:none;font-size:.8rem;opacity:.8;margin:4px 0 2px"></div>
   <div id="pick"></div>
   <div id="stats" class="stat-box"></div>
   </div>
@@ -368,6 +369,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#06b6d4"><h3>v2.14 — 🔍 Recherche améliorée</h3><ul>
+      <li>🔤 La recherche ignore maintenant les accents (« citroen » trouve « Citroën »)</li>
+      <li>⌨️ Plus fluide : le garage ne se recharge plus à chaque lettre tapée</li>
+      <li>✕ Bouton pour effacer la recherche d'un seul clic</li>
+      <li>🔎 Compteur de résultats (« X voitures trouvées »)</li>
+      <li>🚫 Message clair + bouton « Tout réafficher » quand aucune voiture ne correspond</li>
+    </ul></div>
             <div class="majcard" style="border-color:#eab308"><h3>v2.13 — ⚡ Démarrage encore plus rapide</h3><ul>
       <li>⚡ L'écran de chargement disparaît 5× plus vite (700 ms → 150 ms)</li>
       <li>🏎️ Les voitures du garage s'affichent 3× plus vite</li>
@@ -603,7 +611,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.13 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.14 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1074,21 +1082,23 @@ function renderAch(){
   document.getElementById('ach').innerHTML=h;document.getElementById('achn').textContent=n+'/'+ACH.length;
 }
 
-let gqTxtV='',gqPv=0,gqWv=0;
+let gqTxtV='',gqPv=0,gqWv=0,gqTmr=null;
+const gqNorm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 (function(){
-  const a=document.getElementById('gqTxt'),b2=document.getElementById('gqP'),c3=document.getElementById('gqW');
-  if(a)a.oninput=()=>{gqTxtV=a.value.trim().toLowerCase();upd()};
+  const a=document.getElementById('gqTxt'),b2=document.getElementById('gqP'),c3=document.getElementById('gqW'),cl=document.getElementById('gqClr');
+  if(a)a.oninput=()=>{const v=a.value.trim();if(cl)cl.style.display=v?'':'none';clearTimeout(gqTmr);gqTmr=setTimeout(()=>{gqTxtV=gqNorm(v);upd()},140)};
+  if(cl)cl.onclick=()=>{if(a)a.value='';gqTxtV='';if(cl)cl.style.display='none';clearTimeout(gqTmr);upd();snd('pick')};
   if(b2)b2.onchange=()=>{gqPv=+b2.value;upd();snd('pick')};
   if(c3)c3.onchange=()=>{gqWv=+c3.value;upd();snd('pick')};
 })();
 let cardsDefer=false,cardsDirty=false;
 function buildCards(){
   pk.innerHTML='';
-  const cvJobs=[];
+  const cvJobs=[];let gqShown=0;
   PICKS.forEach((p,i)=>{
     if(curFilter==='fav'&&!(SV.fav||[]).includes(p.st))return;
     if(curFilter!=='all'&&curFilter!=='fav'&&carCat(p)!==curFilter)return;
-    if(gqTxtV&&!(p.n.toLowerCase().includes(gqTxtV)||CAT_NAME[carCat(p)].toLowerCase().includes(gqTxtV)))return;
+    if(gqTxtV&&!(gqNorm(p.n).includes(gqTxtV)||gqNorm(CAT_NAME[carCat(p)]).includes(gqTxtV)))return;
     if(gqPv){const pr=carPrice(p),lo=[0,0,2000,10000,30000][gqPv],hi=[0,2000,10000,30000,1e9][gqPv];if(pr<lo||pr>=hi)return}
     if(gqWv){const ch=carCh(p),lo=[0,0,150,300,400][gqWv],hi=[0,150,300,400,1e9][gqWv];if(ch<lo||ch>=hi)return}
     const own=isOwned(p),lock=!own;
@@ -1109,8 +1119,16 @@ function buildCards(){
     pk.appendChild(b);
     const fb=b.querySelector('.favb');
     if(fb)fb.onclick=e=>{e.stopPropagation();const s=p.st;SV.fav=SV.fav||[];const k=SV.fav.indexOf(s);if(k>=0)SV.fav.splice(k,1);else SV.fav.push(s);save();upd();snd('pick')};
-    cvJobs.push([b,p]);
+    cvJobs.push([b,p]);gqShown++;
   });
+  const inf=document.getElementById('gqInfo');
+  const hasFilt=!!(gqTxtV||gqPv||gqWv||(curFilter&&curFilter!=='all'));
+  if(inf){inf.style.display=hasFilt?'':'none';if(hasFilt)inf.textContent='🔎 '+gqShown+' voiture'+(gqShown>1?'s':'')+' trouvée'+(gqShown>1?'s':'')+(gqTxtV?' pour « '+gqTxtV+' »':'')}
+  if(!gqShown){
+    pk.innerHTML='<div style="text-align:center;opacity:.75;padding:26px 10px"><p style="font-size:2.2rem;margin:0">🔍</p><p>Aucune voiture ne correspond à ta recherche !</p><button class="btn sec" id="gqReset" style="margin-top:10px">♻️ Tout réafficher</button></div>';
+    const rb=document.getElementById('gqReset');
+    if(rb)rb.onclick=()=>{gqTxtV='';gqPv=0;gqWv=0;curFilter='all';const a2=document.getElementById('gqTxt');if(a2)a2.value='';const b3=document.getElementById('gqP');if(b3)b3.value='0';const c4=document.getElementById('gqW');if(c4)c4.value='0';const cl2=document.getElementById('gqClr');if(cl2)cl2.style.display='none';document.querySelectorAll('#filters .fbtn').forEach(b=>b.classList.remove('act'));const ab=document.querySelector('#filters .fbtn');if(ab)ab.classList.add('act');upd();snd('pick')};
+  }
   (function drawCards(){
     const t0=performance.now();
     while(cvJobs.length&&performance.now()-t0<28){
