@@ -248,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.24</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.25</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -270,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.24</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.25</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -345,7 +345,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Animations</b><small>Transitions du menu (désactive si le jeu rame)</small></span><button class="btn sec" id="setAnim">✨</button></div>
   <div class="setrow"><span><b>Musique du menu</b><small>Petite mélodie d'ambiance pendant les menus</small></span><button class="btn sec" id="setMusic">🎵</button></div>
   <div class="setrow"><span><b>Volume</b><small>Intensité des sons du jeu</small></span><input type="range" id="setVol" min="0" max="100" style="max-width:130px"></div>
-  <div class="setrow"><span><b>Qualité graphique</b><small>Effets et particules (Éco si le jeu rame)</small></span><button class="btn sec" id="setGq">✨</button></div>
+  <div class="setrow"><span><b>Qualité graphique</b><small>Rendu jusqu'en 4K ultra net (Éco si le jeu rame)</small></span><button class="btn sec" id="setGq">✨</button></div>
   <div class="setrow"><span><b>Compteur FPS</b><small>Afficher les images/seconde pendant le jeu</small></span><button class="btn sec" id="setFps">📐</button></div>
   <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
   <p class="srvhelp">☁️ <b>Se connecter en 3 étapes :</b><br>
@@ -374,6 +374,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#facc15"><h3>v2.25 — 💎 Qualité 4K : le jeu en ultra net !</h3><ul>
+      <li>💎 <b>Rendu haute résolution</b> : le jeu se dessine maintenant jusqu'à 4× plus fin — plus aucun pixel flou !</li>
+      <li>✨ Nouvelle qualité <b>« 💎 4K Ultra »</b> dans les paramètres (à la place de « Haute »)</li>
+      <li>✅ La qualité « Normale » est déjà en haute définition, « Éco » reste dispo si le jeu rame</li>
+      <li>🎨 L'aperçu du créateur d'avatar est aussi passé en haute définition (2× plus net)</li>
+      <li>🖼️ L'écran de pause est maintenant net lui aussi</li>
+    </ul></div>
             <div class="majcard" style="border-color:#06b6d4"><h3>v2.24 — 🎨 Créateur d'avatar + personnages dans le monde</h3><ul>
       <li>🎨 <b>Créateur d'avatar</b> : clique sur ton profil en haut du menu pour ouvrir l'atelier !</li>
       <li>🧑 Personnalise : pseudo, badge (22 emojis), couleur de peau, de casque et de combinaison, avec aperçu en direct</li>
@@ -600,7 +607,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <h2 style="margin:0 0 4px;font-size:1.25rem">🎨 Crée ton avatar</h2>
     <p style="margin:0 0 12px;opacity:.65;font-size:.82rem">Choisis ton nom, ton emoji, tes couleurs — puis sauvegarde !</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
-      <canvas id="avcC" width="170" height="190" style="border-radius:16px;border:1px solid var(--line);flex:0 0 auto"></canvas>
+      <canvas id="avcC" width="340" height="380" style="width:170px;height:190px;border-radius:16px;border:1px solid var(--line);flex:0 0 auto"></canvas>
       <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px">
         <label style="font-size:.8rem;opacity:.8">Pseudo
           <input id="avcP" maxlength="16" style="width:100%;margin-top:4px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit">
@@ -722,7 +729,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.24 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.25 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -730,6 +737,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
 let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+let RS=Math.max(2,Math.min(4,Math.round((window.devicePixelRatio||1)*2)));
+if((SV.gq|0)===0)RS=1;else if((SV.gq|0)===2)RS=4;
+cv.width=360*RS;cv.height=560*RS;
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -959,7 +969,7 @@ function togglePause(){
   if(!cur||!gameOpen())return;paused=!paused;
   document.getElementById('pz').textContent=paused?'▶ Reprendre':'⏸ Pause';
   if(paused)engStop();else engStart();
-  if(paused){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,360,560);ctx.fillStyle='#fff';ctx.font='bold 38px system-ui';ctx.textAlign='center';ctx.fillText('Pause',180,285)}
+  if(paused){try{ctx.setTransform(RS,0,0,RS,0,0)}catch(e){}ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,360,560);ctx.fillStyle='#fff';ctx.font='bold 38px system-ui';ctx.textAlign='center';ctx.fillText('Pause',180,285)}
 }
 addEventListener('keydown',e=>{
   if((e.key==='h'||e.key==='H')&&gameOpen()){e.preventDefault();if(!paused&&!e.repeat){snd('horn');inc('horn')}}
@@ -2063,14 +2073,16 @@ function drawGuy(ctx,x,y,h,pc,emo,emoBg){
 function drawAvPrev(){
   const cv=document.getElementById('avcC');if(!cv)return;
   const cx=cv.getContext('2d');
-  cx.clearRect(0,0,cv.width,cv.height);
-  const g=cx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#1e293b');g.addColorStop(1,'#0f172a');
-  cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
-  cx.fillStyle='rgba(229,72,77,.14)';cx.beginPath();cx.arc(cv.width/2,cv.height/2,72,0,7);cx.fill();
+  try{cx.setTransform(2,0,0,2,0,0)}catch(e){}
+  const LW=170,LH=190;
+  cx.clearRect(0,0,LW,LH);
+  const g=cx.createLinearGradient(0,0,0,LH);g.addColorStop(0,'#1e293b');g.addColorStop(1,'#0f172a');
+  cx.fillStyle=g;cx.fillRect(0,0,LW,LH);
+  cx.fillStyle='rgba(229,72,77,.14)';cx.beginPath();cx.arc(LW/2,LH/2,72,0,7);cx.fill();
   const p=AVC_TMP||SV.profil||{};
-  drawGuy(cx,cv.width/2,cv.height-26,120,{skin:p.skin||'#f1c27d',suit:p.suit||'#1e293b',helm:p.body||'#e5484d'},p.avatar||'🏎️','rgba(255,255,255,.12)');
+  drawGuy(cx,LW/2,LH-26,120,{skin:p.skin||'#f1c27d',suit:p.suit||'#1e293b',helm:p.body||'#e5484d'},p.avatar||'🏎️','rgba(255,255,255,.12)');
   cx.fillStyle='#fff';cx.font='bold 16px system-ui';cx.textAlign='center';
-  cx.fillText(p.pseudo||'Pilote',cv.width/2,cv.height-8);
+  cx.fillText(p.pseudo||'Pilote',LW/2,LH-8);
 }
 function openAvatarCreator(){
   AVC_TMP=JSON.parse(JSON.stringify(SV.profil||{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'}));
@@ -3146,7 +3158,7 @@ function renderSettings(){
   document.getElementById('setAnim').textContent=SV.anim?'✨ Activées':'⏸ Désactivées';
   document.getElementById('setMusic').textContent=SV.music?'🎵 Activée':'🔇 Coupée';
   const sv2=document.getElementById('setVol');if(sv2)sv2.value=SV.vol==null?90:SV.vol;
-  document.getElementById('setGq').textContent=SV.gq===0?'🪫 Éco':SV.gq===2?'💎 Haute':'✨ Normale';
+  document.getElementById('setGq').textContent=SV.gq===0?'🪫 Éco':SV.gq===2?'💎 4K Ultra':'✨ Normale';
   document.getElementById('setFps').textContent=SV.fpsOn?'📐 Affiché':'🚫 Caché';
   const lp=document.getElementById('lastPlay');
   if(lp)lp.textContent='Dernière partie : '+(SV.lastPlay?new Date(SV.lastPlay).toLocaleDateString()+' à '+new Date(SV.lastPlay).toLocaleTimeString():'jamais joué — lance ton premier jeu !');
@@ -3176,7 +3188,9 @@ document.getElementById('setVol').addEventListener('input',e=>{
 document.getElementById('setVol').addEventListener('change',()=>{save();snd('beep')});
 document.getElementById('setGq').onclick=()=>{
   SV.gq=(SV.gq||0)>=2?0:(SV.gq||0)+1;save();renderSettings();snd('pick');
-  toast(SV.gq===0?'🪫 Qualité Éco — plus fluide':SV.gq===2?'💎 Qualité Haute — plein d\'effets !':'✨ Qualité Normale');
+  RS=SV.gq===0?1:SV.gq===2?4:Math.max(2,Math.min(4,Math.round((window.devicePixelRatio||1)*2)));
+  cv.width=360*RS;cv.height=560*RS;
+  toast(SV.gq===0?'🪫 Qualité Éco — plus fluide':SV.gq===2?'💎 Qualité 4K Ultra — ultra net !':'✨ Qualité Normale — haute définition');
 };
 document.getElementById('setFps').onclick=()=>{SV.fpsOn=SV.fpsOn?0:1;save();renderSettings();snd('pick')};
 function applyAnim(){document.body.classList.toggle('noanim',!SV.anim)}
@@ -3250,7 +3264,7 @@ function start(id){
   cur=id==='auto'?autoroute():id==='circuit'?circuit():id==='3d'?mode3d():aventure();
   cancelAnimationFrame(raf);paused=false;document.getElementById('pz').textContent='⏸ Pause';
   let lt=performance.now(),acc=0,fc=0;
-  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){cur.step();acc-=16.67;n++}if(++fc%30===0){checkAch();try{checkFin()}catch(e){}try{const hd=document.getElementById('hudInfo');if(hd){const now2=new Date(),fps=d>0?Math.min(240,Math.round(1000/d)):0;hd.textContent='🕐 '+('0'+now2.getHours()).slice(-2)+':'+('0'+now2.getMinutes()).slice(-2)+(SV.fpsOn?' • '+fps+' FPS':'')}}catch(e){}}})(performance.now());
+  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){try{ctx.setTransform(RS,0,0,RS,0,0)}catch(e){}cur.step();acc-=16.67;n++}if(++fc%30===0){checkAch();try{checkFin()}catch(e){}try{const hd=document.getElementById('hudInfo');if(hd){const now2=new Date(),fps=d>0?Math.min(240,Math.round(1000/d)):0;hd.textContent='🕐 '+('0'+now2.getHours()).slice(-2)+':'+('0'+now2.getMinutes()).slice(-2)+(SV.fpsOn?' • '+fps+' FPS':'')}}catch(e){}}})(performance.now());
 }
 function stop(){
   cancelAnimationFrame(raf);engStop();checkAch();save();upd();
