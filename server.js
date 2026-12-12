@@ -16,12 +16,26 @@ const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const MODES = ['auto', 'circuit', 'lap', 'aventure'];
 
-function hashPin(pin) {
+const TOKEN_DAYS = 30;
+function legacyHashPin(pin) {
   return crypto.createHash('sha256').update('calcul.com:' + pin).digest('hex');
 }
-
+function newSalt() {
+  return crypto.randomBytes(16).toString('hex');
+}
+function hashPin(pin, salt) {
+  return crypto.scryptSync(String(pin), salt, 32, { N: 16384, r: 8, p: 1 }).toString('hex');
+}
 function newToken() {
   return crypto.randomBytes(24).toString('hex');
+}
+function newSession() {
+  return { token: newToken(), texp: Date.now() + TOKEN_DAYS * 86400000 };
+}
+function tokenEq(a, b) {
+  const ha = Buffer.from(String(a || ''));
+  const hb = Buffer.from(String(b || ''));
+  return ha.length === hb.length && crypto.timingSafeEqual(ha, hb);
 }
 
 let db = { users: {}, scores: {} };
@@ -47,7 +61,11 @@ function saveDb() {
 function findUserByToken(token) {
   if (!token) return null;
   for (const name of Object.keys(db.users)) {
-    if (db.users[name].token === token) return db.users[name];
+    const u = db.users[name];
+    if (u.token && tokenEq(u.token, token)) {
+      if (u.texp && u.texp < Date.now()) return null;
+      return u;
+    }
   }
   return null;
 }
@@ -55,6 +73,22 @@ function findUserByToken(token) {
 function bearerToken(req) {
   const h = req.headers['authorization'] || '';
   return h.startsWith('Bearer ') ? h.slice(7) : null;
+}
+
+const ipHits = {};
+function ipOf(req) { return (req.socket && req.socket.remoteAddress) || '?'; }
+function rateLimit(key, max, windowMs) {
+  const now = Date.now();
+  ipHits[key] = (ipHits[key] || []).filter(t => now - t < windowMs);
+  if (ipHits[key].length >= max) return false;
+  ipHits[key].push(now);
+  if (Math.random() < 0.02) {
+    for (const k of Object.keys(ipHits)) {
+      ipHits[k] = ipHits[k].filter(t => now - t < 3600000);
+      if (!ipHits[k].length) delete ipHits[k];
+    }
+  }
+  return true;
 }
 
 function validPseudo(p) { return typeof p === 'string' && /^[A-Za-z0-9_-]{3,16}$/.test(p); }
@@ -139,26 +173,36 @@ const server = http.createServer(async (req, res) => {
 
     // ---------- Inscription ----------
     if (route === '/api/register' && req.method === 'POST') {
+      if (!rateLimit('R' + ipOf(req), 5, 3600000)) return send(res, 429, { error: 'Trop de comptes créés depuis cette adresse — réessaie plus tard' });
       const b = await readBody(req);
       if (!validPseudo(b.pseudo)) return send(res, 400, { error: 'Pseudo invalide (3 à 16 caractères : lettres, chiffres, - ou _)' });
       if (!validPin(b.pin)) return send(res, 400, { error: 'Code PIN invalide (4 à 8 chiffres)' });
       const name = b.pseudo;
       if (db.users[name]) return send(res, 409, { error: 'Ce pseudo est déjà pris' });
-      const token = newToken();
-      db.users[name] = { pseudo: name, pin: hashPin(b.pin), token, save: null, updated: Date.now() };
+      const salt = newSalt();
+      const sess = newSession();
+      db.users[name] = { pseudo: name, salt, hash: hashPin(b.pin, salt), token: sess.token, texp: sess.texp, save: null, updated: Date.now() };
       addScore('aventure', name, 0, null);
       saveDb();
-      return send(res, 200, { ok: true, token });
+      return send(res, 200, { ok: true, token: sess.token });
     }
 
     // ---------- Connexion ----------
     if (route === '/api/login' && req.method === 'POST') {
+      if (!rateLimit('L' + ipOf(req), 10, 5 * 60000)) return send(res, 429, { error: 'Trop de tentatives — attends quelques minutes' });
       const b = await readBody(req);
       const u = db.users[b.pseudo];
-      if (!u || u.pin !== hashPin(b.pin)) return send(res, 401, { error: 'Pseudo ou code PIN incorrect' });
-      u.token = newToken();
+      let ok = false, legacy = false;
+      if (u && validPin(b.pin)) {
+        if (u.salt) ok = tokenEq(u.hash, hashPin(b.pin, u.salt));
+        else if (u.pin) { ok = tokenEq(u.pin, legacyHashPin(b.pin)); legacy = ok; }
+      }
+      if (!ok) return send(res, 401, { error: 'Pseudo ou code PIN incorrect' });
+      if (legacy) { const salt = newSalt(); u.salt = salt; u.hash = hashPin(b.pin, salt); delete u.pin; }
+      const sess = newSession();
+      u.token = sess.token; u.texp = sess.texp;
       saveDb();
-      return send(res, 200, { ok: true, token: u.token, save: u.save });
+      return send(res, 200, { ok: true, token: sess.token, save: u.save });
     }
 
     // ---------- Sauvegarde ----------
@@ -169,12 +213,13 @@ const server = http.createServer(async (req, res) => {
       if (typeof b.save !== 'object' || b.save === null) return send(res, 400, { error: 'Sauvegarde invalide' });
       u.save = b.save;
       u.updated = Date.now();
+      u.texp = Date.now() + TOKEN_DAYS * 86400000;
       saveDb();
       return send(res, 200, { ok: true });
     }
 
     if (route === '/api/save' && req.method === 'GET') {
-      const u = findUserByToken(bearerToken(req) || url.searchParams.get('token'));
+      const u = findUserByToken(bearerToken(req));
       if (!u) return send(res, 401, { error: 'Non connecté' });
       return send(res, 200, { ok: true, save: u.save, updated: u.updated });
     }
@@ -185,6 +230,7 @@ const server = http.createServer(async (req, res) => {
       if (!u) return send(res, 401, { error: 'Non connecté' });
       const b = await readBody(req);
       if (!addScore(b.mode, u.pseudo, b.value, b.meta)) return send(res, 400, { error: 'Score invalide' });
+      u.texp = Date.now() + TOKEN_DAYS * 86400000;
       saveDb();
       return send(res, 200, { ok: true });
     }
@@ -194,6 +240,13 @@ const server = http.createServer(async (req, res) => {
       if (!MODES.includes(mode)) return send(res, 400, { error: 'Mode inconnu : ' + mode });
       const top = Math.min(100, Math.max(1, parseInt(url.searchParams.get('top'), 10) || 10));
       return send(res, 200, { ok: true, mode, list: db.scores[mode].slice(0, top) });
+    }
+
+    // ---------- Déconnexion ----------
+    if (route === '/api/logout' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (u) { u.token = ''; u.texp = 0; saveDb(); }
+      return send(res, 200, { ok: true });
     }
 
     // ---------- Profil public d'un joueur ----------

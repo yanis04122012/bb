@@ -241,7 +241,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.16</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.17</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -263,7 +263,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.16</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.17</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -369,6 +369,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#0ea5e9"><h3>v2.17 — 🔐 Connexion plus sûre</h3><ul>
+      <li>🔐 Ton code PIN est maintenant protégé avec un chiffrement bien plus fort (sel unique + scrypt) côté serveur</li>
+      <li>🚫 Blocage automatique après trop de tentatives de connexion (anti piratage)</li>
+      <li>⏳ Les connexions expirent après 30 jours (renouvelées automatiquement quand tu joues)</li>
+      <li>🚪 « Quitter » déconnecte vraiment : le jeton est invalidé sur le serveur aussi</li>
+      <li>🙈 Le code PIN s'efface automatiquement après connexion, il ne reste pas affiché</li>
+    </ul></div>
             <div class="majcard" style="border-color:#22c55e"><h3>v2.16 — 🧽 Fini le « Chargement… » qui reste !</h3><ul>
       <li>🧽 Le jeu efface maintenant tout seul le vieux texte « Chargement de calcul.com… » laissé par les anciens lanceurs</li>
       <li>📐 L'affichage n'est plus décalé à droite et en bas</li>
@@ -623,7 +630,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.16 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.17 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -748,7 +755,7 @@ function acctSettings(){
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     if(!/^[0-9]{4,8}$/.test(pin)){setAcctState('⚠️ PIN invalide (4 à 8 chiffres)');return}
     api('/api/register',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
-      .then(j=>{SV.acct.token=j.token;save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
+      .then(j=>{SV.acct.token=j.token;p.value='';save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
       .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
   };
   document.getElementById('acctLogin').onclick=()=>{
@@ -757,7 +764,7 @@ function acctSettings(){
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     api('/api/login',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
       .then(j=>{
-        SV.acct.token=j.token;save();snd('unlock');
+        SV.acct.token=j.token;p.value='';save();snd('unlock');
         if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
           localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
         }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
@@ -771,7 +778,9 @@ function acctSettings(){
     pushSave(true);
   };
   document.getElementById('acctOut').onclick=()=>{
-    SV.acct.token='';save();setAcctState('Non connecté');snd('pick');
+    if(acctOn())api('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token}}).catch(()=>{});
+    SV.acct.token='';save();setAcctState('Non connecté (jeton invalidé côté serveur)');snd('pick');toast('👋 Déconnecté');
+    const p=document.getElementById('acctPin');if(p)p.value='';
   };
   setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté');
 }
