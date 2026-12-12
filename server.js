@@ -1,5 +1,5 @@
 /*
- * Serveur calcul.com — comptes, sauvegarde en ligne, classements mondiaux.
+ * Serveur calcul.com v2.18 — comptes (pseudo ou mail), sauvegarde en ligne, classements mondiaux.
  * Zéro dépendance : Node.js seul suffit.  Lancer :  node server.js
  * Port configurable :  PORT=3000 node server.js
  * Données stockées dans ./data/db.json (créé automatiquement).
@@ -91,6 +91,15 @@ function rateLimit(key, max, windowMs) {
   return true;
 }
 
+function validEmail(e) { return typeof e === 'string' && e.length <= 80 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+function findUserByEmail(email) {
+  if (!email) return null;
+  const em = String(email).toLowerCase();
+  for (const name of Object.keys(db.users)) {
+    if (db.users[name].email === em) return db.users[name];
+  }
+  return null;
+}
 function validPseudo(p) { return typeof p === 'string' && /^[A-Za-z0-9_-]{3,16}$/.test(p); }
 function validPin(p) { return typeof p === 'string' && /^[0-9]{4,8}$/.test(p); }
 
@@ -177,11 +186,17 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       if (!validPseudo(b.pseudo)) return send(res, 400, { error: 'Pseudo invalide (3 à 16 caractères : lettres, chiffres, - ou _)' });
       if (!validPin(b.pin)) return send(res, 400, { error: 'Code PIN invalide (4 à 8 chiffres)' });
+      let email = null;
+      if (b.email != null && b.email !== '') {
+        if (!validEmail(b.email)) return send(res, 400, { error: 'Adresse mail invalide' });
+        email = b.email.toLowerCase();
+        if (findUserByEmail(email)) return send(res, 409, { error: 'Cette adresse mail est déjà utilisée' });
+      }
       const name = b.pseudo;
       if (db.users[name]) return send(res, 409, { error: 'Ce pseudo est déjà pris' });
       const salt = newSalt();
       const sess = newSession();
-      db.users[name] = { pseudo: name, salt, hash: hashPin(b.pin, salt), token: sess.token, texp: sess.texp, save: null, updated: Date.now() };
+      db.users[name] = { pseudo: name, email, salt, hash: hashPin(b.pin, salt), token: sess.token, texp: sess.texp, save: null, updated: Date.now() };
       addScore('aventure', name, 0, null);
       saveDb();
       return send(res, 200, { ok: true, token: sess.token });
@@ -191,7 +206,8 @@ const server = http.createServer(async (req, res) => {
     if (route === '/api/login' && req.method === 'POST') {
       if (!rateLimit('L' + ipOf(req), 10, 5 * 60000)) return send(res, 429, { error: 'Trop de tentatives — attends quelques minutes' });
       const b = await readBody(req);
-      const u = db.users[b.pseudo];
+      const ident = String(b.pseudo || '');
+      const u = ident.indexOf('@') >= 0 ? findUserByEmail(ident) : db.users[ident];
       let ok = false, legacy = false;
       if (u && validPin(b.pin)) {
         if (u.salt) ok = tokenEq(u.hash, hashPin(b.pin, u.salt));

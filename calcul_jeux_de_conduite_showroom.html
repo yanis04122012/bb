@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.27</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.28</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.27</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.28</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -358,6 +358,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>État</b><small id="acctState">Non connecté</small></span><span id="acctBadge" style="font-size:1.2rem">☁️</span></div>
   <div class="setrow"><span><b>Serveur</b><small>URL de ton serveur (voir README-SERVEUR.md)</small></span><input id="srvUrl" style="max-width:170px;font-size:.75rem" placeholder="http://localhost:3000"></div>
   <div class="setrow"><span><b>Code PIN</b><small>4 à 8 chiffres, protège ton compte</small></span><input id="acctPin" style="max-width:120px;font-size:.75rem" maxlength="8" placeholder="1234"></div>
+  <div class="setrow"><span><b>📧 Adresse mail</b><small>Pour créer ton compte et te connecter avec ton mail</small></span><input id="acctMail" style="max-width:170px;font-size:.75rem" maxlength="80" placeholder="yanis@exemple.fr"></div>
   <p>
     <button class="btn sec" id="acctCreate" style="font-size:.8rem">✨ Créer le compte</button>
     <button class="btn sec" id="acctLogin" style="font-size:.8rem">🔑 Se connecter</button>
@@ -376,6 +377,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#a78bfa"><h3>v2.28 — 📧 Compte avec ton adresse mail</h3><ul>
+      <li>📧 <b>Nouveau champ « Adresse mail »</b> dans les paramètres du compte</li>
+      <li>✨ Crée ton compte avec ton <b>pseudo + ta adresse mail + ton code PIN</b></li>
+      <li>🔑 Connecte-toi soit avec ton <b>pseudo</b>, soit directement avec ton <b>adresse mail</b> !</li>
+      <li>🔄 La reconnexion automatique marche aussi avec le mail</li>
+      <li>🔒 Ton mail n'est jamais montré aux autres joueurs (profil public sans mail)</li>
+    </ul></div>
             <div class="majcard" style="border-color:#38bdf8"><h3>v2.27 — 🔑 Reconnexion automatique (fini les déconnexions !)</h3><ul>
       <li>🔑 <b>Reconnexion automatique</b> : si le serveur se réinitialise, le jeu te reconnecte tout seul !</li>
       <li>☁️ Si ton compte a été effacé par le serveur, il est <b>recréé automatiquement</b> et ta sauvegarde locale est renvoyée</li>
@@ -743,7 +751,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.27 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.28 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -788,7 +796,7 @@ try{
     SV.fpsOn=r.fpsOn?1:0;
     SV.vol=(typeof r.vol==='number')?Math.max(0,Math.min(100,Math.round(r.vol))):90;
     SV.migSR=!!r.migSR;
-    SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||''),rk:(r.acct.rk&&typeof r.acct.rk==='object')?{p:String(r.acct.rk.p||''),k:String(r.acct.rk.k||'')}:null}:SV.acct;
+    SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||''),rk:(r.acct.rk&&typeof r.acct.rk==='object')?{p:String(r.acct.rk.p||''),k:String(r.acct.rk.k||''),em:String(r.acct.rk.em||'')}:null}:SV.acct;
     SV.daily=String(r.daily||'');
     SV.music=r.music?1:0;
     SV.lastPlay=+r.lastPlay||0;
@@ -866,13 +874,13 @@ function tryAutoRelogin(){
   relogging=true;
   let pin='';try{pin=atob(rk.k)}catch(e){relogging=false;return Promise.resolve(false)}
   const fin=r=>{relogging=false;return r};
-  return api('/api/login',{method:'POST',body:{pseudo:rk.p,pin}})
+  return api('/api/login',{method:'POST',body:{pseudo:(rk.em||rk.p),pin}})
     .then(j=>{SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Reconnecté automatiquement');toast('🔑 Reconnecté automatiquement !');pushSave(true);return fin(true)})
     .catch(e=>{
       const probe=()=>api('/api/profile?pseudo='+encodeURIComponent(rk.p)).then(()=>true).catch(()=>false);
       return probe().then(exists=>{
         if(!exists){
-          return api('/api/register',{method:'POST',body:{pseudo:rk.p,pin}})
+          return api('/api/register',{method:'POST',body:{pseudo:rk.p,pin,email:rk.em||null}})
             .then(j=>{SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Compte recréé automatiquement');toast('🔑 Serveur réinitialisé : compte recréé, sauvegarde renvoyée !');pushSave(true);return fin(true)})
             .catch(()=>{setAcctState('⚠️ Reconnexion auto impossible — connecte-toi dans Paramètres');return fin(false)});
         }
@@ -883,7 +891,7 @@ function tryAutoRelogin(){
 }
 function setAcctState(t){const el=document.getElementById('acctState');if(el)el.textContent=t}
 function acctSettings(){
-  const u=document.getElementById('srvUrl'),p=document.getElementById('acctPin');
+  const u=document.getElementById('srvUrl'),p=document.getElementById('acctPin'),m=document.getElementById('acctMail');
   if(!u)return;
   if(!SV.acct.srv){SV.acct.srv=SRV_DEFAUT;try{save()}catch(e){}}
   u.value=SV.acct.srv||SRV_DEFAUT;
@@ -894,17 +902,21 @@ function acctSettings(){
     if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     if(!/^[0-9]{4,8}$/.test(pin)){setAcctState('⚠️ PIN invalide (4 à 8 chiffres)');return}
-    api('/api/register',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
-      .then(j=>{SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin)};p.value='';save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
+    const em=(m&&m.value||'').trim();
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){setAcctState('⚠️ Adresse mail invalide');return}
+    api('/api/register',{method:'POST',body:{pseudo:SV.profil.pseudo,pin,email:em||null}})
+      .then(j=>{SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin),em};p.value='';if(m)m.value='';save();snd('unlock');toast('✨ Compte créé ! Sauvegarde envoyée');pushSave(true);renderSettings()})
       .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
   };
   document.getElementById('acctLogin').onclick=()=>{
     const pin=p.value.trim();
     if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
-    api('/api/login',{method:'POST',body:{pseudo:SV.profil.pseudo,pin}})
+    const ident=((m&&m.value||'').trim())||SV.profil.pseudo;
+    const em2=ident.indexOf('@')>=0?ident:((m&&m.value||'').trim());
+    api('/api/login',{method:'POST',body:{pseudo:ident,pin}})
       .then(j=>{
-        SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin)};p.value='';save();snd('unlock');
+        SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin),em:em2};p.value='';if(m)m.value='';save();snd('unlock');
         if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
           localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
         }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
