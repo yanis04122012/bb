@@ -248,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.22</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.23</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -270,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.22</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.23</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -374,6 +374,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#ef4444"><h3>v2.23 — 🛠️ Correction du crash de l'histoire</h3><ul>
+      <li>🛠️ Corrigé le bug « landmarks is not defined » qui faisait planter le mode Aventure avec l'écran rouge</li>
+      <li>📖 L'histoire « L'Épopée de la Grande Route » fonctionne maintenant entièrement</li>
+    </ul></div>
             <div class="majcard" style="border-color:#a855f7"><h3>v2.22 — 📖 Mode Histoire : « L'Épopée de la Grande Route »</h3><ul>
       <li>📖 <b>Une vraie histoire</b> avec un début, un milieu et une fin : 12 chapitres de missions !</li>
       <li>🏙️ <b>6 villes à débloquer</b> progressivement à travers les 5 régions du monde (Prairies, Côte, Forêt, Désert, Montagnes)</li>
@@ -682,7 +686,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.22 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.23 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2100,7 +2104,7 @@ function aventure(){
   }
   function storyVisit(){
     for(let i=0;i<CITIES.length;i++){
-      const ct=CITIES[i],lm=landmarks[ct.lm];
+      const ct=CITIES[i],lm=W.landmarks[ct.lm];
       const d=Math.hypot(c.x-lm.x,c.y-lm.y);
       if(d>240||story.cities.includes(ct.lm))continue;
       if(story.ch<ct.need){
