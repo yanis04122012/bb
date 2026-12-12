@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>calcul.com — chargement…</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#15161a;color:#eee;font-family:system-ui,sans-serif;text-align:center}
+button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="l">🔄 Chargement de calcul.com…</div>
+<script>
+const URLS=[
+ 'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html',
+ 'https://cdn.jsdelivr.net/gh/yanis04122012/bb@vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html'
+];
+(async function(){
+  for(const u of URLS){
+    try{
+      const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const html=await r.text();
+      if(html.indexOf('mode3d')<0)throw new Error('version incomplète');
+      document.open();document.write(html);document.close();
+      return;
+    }catch(e){}
+  }
+  document.getElementById('l').innerHTML='❌ Impossible de charger le jeu.<br>Vérifie ta connexion Internet puis réessaie.<br><button onclick="location.reload()">🔄 Réessayer</button>';
+})();
+</script>
+</body>
+</html>
