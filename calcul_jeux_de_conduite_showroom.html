@@ -248,7 +248,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.20</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.21</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -270,7 +270,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.20</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.21</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -374,6 +374,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#ef4444"><h3>v2.21 — 🛠️ Correction du crash du showroom</h3><ul>
+      <li>🛠️ <b>Correction du bug « own is not defined »</b> : cliquer sur les onglets de personnalisation (Extras, Jantes…) faisait planter le jeu avec l'écran rouge</li>
+    </ul></div>
             <div class="majcard" style="border-color:#a855f7"><h3>v2.20 — 🏛️ Showroom refait à neuf</h3><ul>
       <li>🏛️ Scène pro : podium avec anneau lumineux, ombre portée et reflet de la voiture sur le sol</li>
       <li>🔍 Zoom à la molette de la souris et boutons ＋ / −</li>
@@ -649,7 +652,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.20 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.21 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1312,7 +1315,7 @@ function renderShowroom(){
 }
 
 function renderSrPanel(){
-  const st=srCar.st,pn=document.getElementById('srpanel');
+  const st=srCar.st,pn=document.getElementById('srpanel'),own=isOwned(srCar);
   if(srTab==='col'){
     const cur=getCarCol(srCar),fin=(SV.fin&&SV.fin[st])||0;
     pn.innerHTML='<span style="font-size:.75rem;opacity:.7;width:100%">Peinture (gratuite) :</span>'+
