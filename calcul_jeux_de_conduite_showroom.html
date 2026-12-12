@@ -55,6 +55,12 @@ button.btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--lin
 .locktag.ko{background:rgba(229,72,77,.92)}
 @keyframes lockpulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
 body.noanim .locktag.ok{animation:none}
+.majcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 12px}
+.majcard h3{margin:0 0 6px;font-size:.95rem}
+.majcard ul{margin:0;padding-left:18px;font-size:.85rem}
+.majcard li{margin:3px 0}
+.majcard:first-of-type{border-color:var(--ac);box-shadow:0 0 12px rgba(229,72,77,.18)}
+#t-maj code{background:rgba(128,128,128,.15);border-radius:4px;padding:1px 5px}
 .srleft{position:relative}
 #srlock{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(229,72,77,.96);color:#fff;padding:9px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:86%;z-index:2}
 #srlock small{display:block;font-weight:600;font-size:.76rem;opacity:.95;margin-top:2px}
@@ -225,7 +231,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.3</b> 🧪3D • 🎁quotidien • 🔒cadenas</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.4</b> 🆕MàJ • 🧪3D • 🎁quotidien • 🔒cadenas</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -236,6 +242,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="fbtn tb" data-t="hist">🏁 Historique</button>
     <button class="fbtn tb" data-t="lb">🏆 Classement</button>
     <button class="fbtn tb" data-t="save">⚙️ Paramètres</button>
+    <button class="fbtn tb" data-t="maj">🆕 MàJ</button>
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
   <p style="text-align:center;margin:0 0 10px"><button class="btn" id="dailyBtn">🎁 Bonus quotidien</button></p>
@@ -309,6 +316,41 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </p>
   </div><div class="tab" id="t-ach" style="display:none"><h2>Succès <span id="achn"></span></h2>
   <div id="ach"></div></div>
+  <div class="tab" id="t-maj" style="display:none">
+    <h2>🆕 Mises à jour</h2>
+    <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.4 — 🆕 Onglet MàJ</h3><ul>
+      <li>🆕 Nouvel onglet « MàJ » : tu vois ici tout ce qui arrive dans le jeu</li>
+      <li>🏷️ Badge de version visible dans le menu</li>
+    </ul></div>
+    <div class="majcard"><h3>v1.3 — 🧪 Mode 3D & bonus</h3><ul>
+      <li>🧪 Nouveau mode <b>Test 3D</b> : route en relief, virages, collines, trafic</li>
+      <li>🚀 Nitro (Shift) avec flammes et jauge</li>
+      <li>🎁 Bonus quotidien : 100 à 300 💰 une fois par jour</li>
+      <li>⛶ Bouton plein écran</li>
+      <li>🎲 Bouton « Voiture aléatoire » au garage</li>
+      <li>🔒 Cadenas + badge de prix sur les voitures verrouillées</li>
+      <li>🔄 Lanceur <code>calcul.html</code> : mises à jour automatiques</li>
+    </ul></div>
+    <div class="majcard"><h3>v1.2 — ☁️ En ligne & météo</h3><ul>
+      <li>☁️ Compte en ligne : sauvegarde sur serveur, pseudo + code PIN</li>
+      <li>🌐 Classement mondial dans l'onglet Classement</li>
+      <li>🌧️ Pluie dynamique en Aventure : flaques, adhérence réduite</li>
+      <li>🌙 Cycle jour/nuit avec phares</li>
+    </ul></div>
+    <div class="majcard"><h3>v1.1 — 🎛️ Grand menu</h3><ul>
+      <li>🎛️ Menu refait : profil, boutique, carte du monde, stats, historique, classement, paramètres</li>
+      <li>🎓 Tutoriel pour les nouveaux joueurs</li>
+      <li>📱 Interface adaptée aux téléphones et tablettes</li>
+    </ul></div>
+    <div class="majcard"><h3>v1.0 — 🚗 Showroom</h3><ul>
+      <li>🏠 Showroom : vue 360°, fiche détaillée, prix en crédits</li>
+      <li>🛒 Achat et revente de véhicules</li>
+      <li>🎨 Peintures, 🛞 jantes, 🪽 ailerons, 🔧 améliorations (moteur, freins, pneus)</li>
+      <li>⚖️ Comparateur de deux véhicules</li>
+      <li>🗂️ Catégories : citadines, sportives, supercars, SUV, motos…</li>
+    </ul></div>
+  </div>
   <footer>Ta progression est sauvegardée sur cet appareil et, si tu es connecté, envoyée sur ton serveur pour la retrouver partout.</footer>
 </div>
 
