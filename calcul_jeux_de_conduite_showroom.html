@@ -61,6 +61,8 @@ body.noanim .locktag.ok{animation:none}
 .majcard li{margin:3px 0}
 .majcard:first-of-type{border-color:var(--ac);box-shadow:0 0 12px rgba(229,72,77,.18)}
 #t-maj code{background:rgba(128,128,128,.15);border-radius:4px;padding:1px 5px}
+.lbsearch{display:flex;gap:6px;margin:4px 0 8px}
+.lbsearch input{flex:1;min-width:0}
 .srleft{position:relative}
 #srlock{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(229,72,77,.96);color:#fff;padding:9px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:86%;z-index:2}
 #srlock small{display:block;font-weight:600;font-size:.76rem;opacity:.95;margin-top:2px}
@@ -231,7 +233,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.7</b> ⌨️R=rejouer • 🪙pièces • 🎵musique • 🧪3D</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.8</b> 🔍joueurs • ⌨️R • 🪙pièces • 🧪3D</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -321,6 +323,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.8 — 🔍 Recherche de joueurs</h3><ul>
+      <li>🔍 <b>Chercher un joueur</b> dans l'onglet Classement : tape son pseudo (Entrée ou bouton)</li>
+      <li>👤 Fiche du joueur : avatar, titre, niveau, XP, succès, véhicules, parties</li>
+      <li>📈 Ses records : Autoroute, Test 3D, meilleurs tours, pièces, distance</li>
+      <li>👁️ Vu le… : date de sa dernière connexion</li>
+      <li>☁️ Nouvelle route du serveur : <code>/api/profile</code></li>
+    </ul></div>
     <div class="majcard"><h3>v1.7 — ⌨️ Confort de jeu</h3><ul>
       <li>⌨️ Touche <b>R</b> en jeu : recommence la partie instantanément (même après un crash !)</li>
       <li>🎉 Message « Niveau X atteint ! » quand tu gagnes un niveau</li>
@@ -2348,6 +2357,30 @@ function renderHist(){
 /* ---- Classement ---- */
 function renderLb(){
   const l=document.getElementById('lblist');l.innerHTML='';
+  l.insertAdjacentHTML('afterbegin','<div class="lbsearch"><input id="lbq" maxlength="16" placeholder="🔍 Chercher un joueur…"><button class="fbtn" id="lbgo">Chercher</button></div><div id="lbProfile"></div>');
+  const q=document.getElementById('lbq');
+  const go=()=>{
+    const box=document.getElementById('lbProfile');if(!box)return;
+    const name=(q.value||'').trim();
+    if(!name){box.innerHTML='';return}
+    if(!acctOn()){box.innerHTML='<p style="opacity:.6">☁️ Connecte-toi dans Paramètres pour chercher des joueurs !</p>';return}
+    box.innerHTML='<p style="opacity:.6">🔎 Recherche…</p>';
+    api('/api/profile?pseudo='+encodeURIComponent(name)).then(j=>{
+      const p=j.p||{},lvl=Math.floor((p.xp||0)/150)+1;
+      const laps=Object.keys(p.laps||{}).map(k=>k+': '+(+p.laps[k]).toFixed(2)+' s').join(' • ');
+      const d=new Date(p.updated||0);
+      box.innerHTML='<div class="lbrow" style="background:rgba(128,128,128,.1);border-radius:10px;padding:8px 6px">'+
+        '<span style="font-size:1.5rem">'+(p.avatar||'🏎️')+'</span>'+
+        '<span class="nm"><b>'+(p.pseudo||name)+'</b>'+(p.title?' <small>« '+p.title+' »</small>':'')+'<br><small>Niveau '+lvl+' • '+(p.xp||0)+' XP • '+
+        (p.ach||0)+' succès • '+(p.vehicles||0)+' véhicules • '+(p.runs||0)+' parties<br>'+
+        '📈 Autoroute : '+(p.best&&p.best.auto||0)+' pts • 🧪 3D : '+(p.best&&p.best.r3d||0)+' pts • 🪙 '+(p.coins||0)+' • 📏 '+
+        ((p.dist||0)>=1000?((p.dist/1000).toFixed(1)+' km'):(p.dist||0)+' m')+
+        (laps?'<br>⏱️ '+laps:'')+(p.updated?'<br>👁️ vu le '+d.toLocaleDateString()+' à '+d.toLocaleTimeString():'')+'</small></span></div>';
+      snd('pick');
+    }).catch(e=>{box.innerHTML='<p style="opacity:.6">❌ '+(e.message==='Joueur inconnu'?'Aucun joueur avec ce pseudo !':e.message)+'</p>';snd('fail')});
+  };
+  document.getElementById('lbgo').onclick=go;
+  q.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
   const p=SV.profil||{pseudo:'Pilote',avatar:'🏎️'};
   const head=t=>{const h=document.createElement('h2');h.style.cssText='font-size:.95rem;opacity:.75;margin:14px 0 4px;text-align:left';h.textContent=t;l.appendChild(h)};
   head('🚗 Autoroute — top 10 de tes parties');

@@ -33,6 +33,7 @@ toutes les 8 secondes) et chaque record alimente le classement mondial.
 | GET | `/api/save` | `Authorization: Bearer <token>` → `{save}` |
 | POST | `/api/score` | `Bearer <token>`, corps `{mode, value, meta}` (modes : auto, circuit, lap, aventure) |
 | GET | `/api/leaderboard?mode=auto&top=10` | Top joueurs d'un mode |
+| GET | `/api/profile?pseudo=yanis` | Profil public d'un joueur (avatar, niveau, succès, records) |
 
 ## Mettre en ligne (gratuit)
 

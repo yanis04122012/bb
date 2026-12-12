@@ -64,6 +64,32 @@ function publicUser(u) {
   return { pseudo: u.pseudo, updated: u.updated };
 }
 
+function publicProfile(u) {
+  const s = u.save || {};
+  const best = (s.best && typeof s.best === 'object') ? s.best : {};
+  const tops = {};
+  MODES.forEach(m => {
+    const l = (db.scores[m] || []).filter(e => e.pseudo === u.pseudo).sort((a, b) => b.value - a.value)[0];
+    if (l && l.value > 0) tops[m] = l.value;
+  });
+  return {
+    pseudo: u.pseudo,
+    updated: u.updated,
+    avatar: (s.profil && s.profil.avatar) || '🏎️',
+    title: s.title || '',
+    xp: s.xp || 0,
+    level: Math.floor((s.xp || 0) / 150) + 1,
+    ach: s.ach ? Object.keys(s.ach).length : 0,
+    vehicles: Array.isArray(s.owned) ? s.owned.length : 0,
+    best: { auto: best.auto || 0, r3d: best.r3d || 0 },
+    laps: (best.laps && typeof best.laps === 'object') ? best.laps : {},
+    tops,
+    runs: (s.stat && s.stat.runs) || 0,
+    dist: Math.round((s.stat && s.stat.dist) || 0),
+    coins: (s.stat && s.stat.coins) || 0,
+  };
+}
+
 function addScore(mode, pseudo, value, meta) {
   if (!MODES.includes(mode) || typeof value !== 'number' || !isFinite(value)) return null;
   const list = db.scores[mode];
@@ -168,6 +194,15 @@ const server = http.createServer(async (req, res) => {
       if (!MODES.includes(mode)) return send(res, 400, { error: 'Mode inconnu : ' + mode });
       const top = Math.min(100, Math.max(1, parseInt(url.searchParams.get('top'), 10) || 10));
       return send(res, 200, { ok: true, mode, list: db.scores[mode].slice(0, top) });
+    }
+
+    // ---------- Profil public d'un joueur ----------
+    if (route === '/api/profile' && req.method === 'GET') {
+      const name = url.searchParams.get('pseudo') || '';
+      if (!validPseudo(name)) return send(res, 400, { error: 'Pseudo invalide' });
+      const u = db.users[name];
+      if (!u) return send(res, 404, { error: 'Joueur inconnu' });
+      return send(res, 200, { ok: true, p: publicProfile(u) });
     }
 
     send(res, 404, { error: 'Route inconnue' });
