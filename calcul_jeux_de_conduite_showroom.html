@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.31</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.32</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.31</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.32</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -377,6 +377,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#38bdf8"><h3>v2.32 — 🛣️ CARREFOURS PROPRES : fini les routes qui se barrent !</h3><ul>
+  <li>🛣️ <b>Intersections réparées</b> : les routes se croisent maintenant proprement — plus de bordures grises et de pointillés qui traversent la chaussée !</li>
+  <li>🏙️ <b>Carrefours automatiques</b> : chaque croisement du monde reçoit une plaque d'asphalte lisse, comme un vrai carrefour.</li>
+  <li>🎨 Routes dessinées en 3 couches (bordures → chaussée → marquage) pour un rendu net partout.</li>
+</ul></div>
             <div class="majcard" style="border-color:#fbbf24"><h3>v2.31 — 📋 PANNEAU D'OBJECTIFS : les tâches enfin bien visibles !</h3><ul>
   <li>📋 <b>Nouveau panneau de quêtes</b> en haut à droite pendant l'Aventure : chapitre en cours, description, barre de progression et % d'histoire.</li>
   <li>🎯 <b>Progression en direct</b> : « Livraisons : 3 / 10 », « Étoiles : 5 / 8 » et la distance en mètres vers la ville à visiter !</li>
@@ -777,7 +782,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.31 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.32 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1949,6 +1954,26 @@ function buildOrganicWorld(){
     {pts:desertTrail,closed:false,w:68,type:'dirt'}
   ];
 
+  // Carrefours détectés automatiquement : chaque croisement reçoit une plaque propre
+  function segInt(a,b,c2,d2){
+    const r1x=b.x-a.x,r1y=b.y-a.y,r2x=d2.x-c2.x,r2y=d2.y-c2.y,den=r1x*r2y-r1y*r2x;
+    if(Math.abs(den)<1e-9)return null;
+    const t=((c2.x-a.x)*r2y-(c2.y-a.y)*r2x)/den,u=((c2.x-a.x)*r1y-(c2.y-a.y)*r1x)/den;
+    return(t<0||t>1||u<0||u>1)?null:{x:a.x+t*r1x,y:a.y+t*r1y};
+  }
+  const junctions=[];
+  for(let i=0;i<roads.length;i++)for(let j=i+1;j<roads.length;j++){
+    const A=roads[i].pts,B=roads[j].pts;
+    for(let a=0;a<A.length-(roads[i].closed?0:1);a++){
+      const a2=A[(a+1)%A.length];
+      for(let b=0;b<B.length-(roads[j].closed?0:1);b++){
+        const p=segInt(A[a],a2,B[b],B[(b+1)%B.length]);
+        if(p&&!junctions.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<70))
+          junctions.push({x:p.x,y:p.y,r:Math.min(roads[i].w,roads[j].w)/2,col:(roads[i].type==='asphalt'||roads[j].type==='asphalt')?'#4a4d55':'#a16207'});
+      }
+    }
+  }
+
   // 3. Villages, bâtiments aux formes variées (ronds, octogonaux, L, manoirs), rochers, arbres
   const landmarks=[
     {name:'Bourg-Val',x:4800,y:4500,icon:'🏘️'},
@@ -2120,7 +2145,7 @@ function buildOrganicWorld(){
 
   return ORG_WORLD={
     lakes,riverPts,roads,landmarks,trees,rocks,buildings,pts,stars,stations,radars,pads,
-    distToRoad,inLake,distToRiver,getBiome,MMBase
+    distToRoad,inLake,distToRiver,getBiome,MMBase,junctions
   };
 }
 
@@ -2753,20 +2778,13 @@ function aventure(){
       ctx.setLineDash([]);ctx.lineDashOffset=0;
 
       // 3. Routes organiques sinueuses & ponts par-dessus l'eau !
-      W.roads.forEach(r=>{
-        ctx.beginPath();
-        r.pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
-        if(r.closed)ctx.closePath();
-        // Bordure extérieure (trottoir / bas-côté)
-        ctx.strokeStyle=r.type==='dirt'?'#78350f':'#94a3b8';
-        ctx.lineWidth=r.w+12;ctx.stroke();
-        // Chaussée
-        ctx.strokeStyle=r.type==='dirt'?'#a16207':'#4a4d55';
-        ctx.lineWidth=r.w;ctx.stroke();
-        // Marquage central pointillé
-        if(r.type==='asphalt'){
-          ctx.strokeStyle='#f8fafc';ctx.lineWidth=3;ctx.setLineDash([24,28]);ctx.stroke();ctx.setLineDash([]);
-        }
+      const roadPath=r=>{ctx.beginPath();r.pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));if(r.closed)ctx.closePath()};
+      W.roads.forEach(r=>{roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#78350f':'#94a3b8';ctx.lineWidth=r.w+12;ctx.stroke()});
+      W.roads.forEach(r=>{roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#a16207':'#4a4d55';ctx.lineWidth=r.w;ctx.stroke()});
+      W.roads.forEach(r=>{if(r.type!=='asphalt')return;roadPath(r);ctx.strokeStyle='#f8fafc';ctx.lineWidth=3;ctx.setLineDash([24,28]);ctx.stroke();ctx.setLineDash([])});
+      W.junctions.forEach(j=>{
+        if(j.x<minX-80||j.x>maxX+80||j.y<minY-80||j.y>maxY+80)return;
+        ctx.fillStyle=j.col;ctx.beginPath();ctx.arc(j.x,j.y,j.r,0,7);ctx.fill();
       });
 
       // Traces de dérapage
