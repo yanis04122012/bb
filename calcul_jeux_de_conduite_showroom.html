@@ -77,9 +77,6 @@ body.noanim .locktag.ok{animation:none}
 .lbsearch input{flex:1;min-width:0}
 .srvhelp{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:8px 12px;font-size:.78rem;margin:6px 12px 10px;line-height:1.5}
 .srvhelp code{background:rgba(128,128,128,.18);border-radius:4px;padding:1px 5px;font-size:.72rem}
-.tutocard{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.12));border:2px solid rgba(99,102,241,.5);border-radius:12px;padding:10px 14px;font-size:.85rem;text-align:left;line-height:1.5}
-.tutocard.done{border-color:#16a34a;background:linear-gradient(135deg,rgba(22,163,74,.15),rgba(34,197,94,.1))}
-.tutocard .bar{margin-top:6px}
 #finale{position:fixed;inset:0;background:rgba(8,10,20,.82);display:flex;align-items:center;justify-content:center;z-index:200}
 .finbox{background:linear-gradient(160deg,#1e293b,#0f172a);border:3px solid #fbbf24;border-radius:20px;padding:24px 26px;max-width:340px;text-align:center;color:#fff;box-shadow:0 0 40px rgba(251,191,36,.35)}
 .srleft{position:relative}
@@ -226,14 +223,6 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 .avopt{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.2rem;cursor:pointer;padding:0;transition:transform .12s,border-color .12s}
 .avopt.act{border-color:var(--ac);transform:scale(1.12)}
 
-/* Tutoriel */
-#tuto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30;align-items:center;justify-content:center;padding:16px}
-.tutbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%;text-align:center;animation:popin .25s ease both}
-.tutbox .ti{font-size:2.6rem;margin:6px 0}
-.tutbox .td{font-size:.95rem;opacity:.85;min-height:3.2em;line-height:1.45}
-.tutdots{display:flex;gap:6px;justify-content:center;margin:10px 0}
-.tutdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
-.tutdots i.act{background:var(--ac);transform:scale(1.25)}
 
 @media(max-width:640px){
   .mhead{padding:8px 10px;gap:8px}
@@ -253,7 +242,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.18</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.19</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -275,7 +264,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.18</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.19</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -290,7 +279,6 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
   <p style="text-align:center;margin:0 0 10px"><button class="btn" id="dailyBtn">🎁 Bonus quotidien</button></p>
-  <p id="tutoCard" style="margin:4px 12px 8px"></p>
   <div class="menu">
     <button class="card" onclick="start('auto')"><span>🚗</span><b>Autoroute</b>Esquive le trafic, frôle les voitures et attrape les bonus.<small>Mode endurance • combo & turbo</small></button>
     <button class="card" onclick="openTrackModal()"><span>🏎️</span><b>Circuit</b>4 tracés variés avec boost et adversaires redoutables.<small>Course 3 tours • records par circuit</small></button>
@@ -353,7 +341,6 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Volume</b><small>Intensité des sons du jeu</small></span><input type="range" id="setVol" min="0" max="100" style="max-width:130px"></div>
   <div class="setrow"><span><b>Qualité graphique</b><small>Effets et particules (Éco si le jeu rame)</small></span><button class="btn sec" id="setGq">✨</button></div>
   <div class="setrow"><span><b>Compteur FPS</b><small>Afficher les images/seconde pendant le jeu</small></span><button class="btn sec" id="setFps">📐</button></div>
-  <div class="setrow"><span><b>Tutoriel</b><small>Revoir le guide du nouveau joueur</small></span><button class="btn sec" id="setTuto">▶ Revoir</button></div>
   <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
   <p class="srvhelp">☁️ <b>Se connecter en 3 étapes :</b><br>
   <b>1.</b> L'URL du serveur est déjà remplie (<code id="srvHelpUrl">https://bb-tfha.onrender.com</code>)<br>
@@ -381,6 +368,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#64748b"><h3>v2.19 — 🗑️ Tuto retiré</h3><ul>
+      <li>🗑️ La popup de bienvenue et les 10 missions du tuto sont retirées (plus de « Mission 1/10 » dans le menu)</li>
+    </ul></div>
             <div class="majcard" style="border-color:#f59e0b"><h3>v2.18 — 🎨 Nouveau design de la recherche</h3><ul>
       <li>🎨 Barre de recherche redessinée : forme arrondie, fond assorti au thème, lueur rouge quand tu cliques dedans</li>
       <li>🔍 Icône loupe intégrée dans la barre et bouton ✕ rond pour effacer</li>
@@ -544,17 +534,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </div>
 </div>
 
-<!-- Tutoriel nouveau joueur -->
-<div id="tuto">
-  <div class="tutbox">
-    <h2 style="margin:0" id="tutTitle">Bienvenue !</h2>
-    <div class="ti" id="tutIco">👋</div>
-    <div class="td" id="tutDesc"></div>
-    <div class="tutdots" id="tutDots"></div>
-    <button class="btn" id="tutNext">Suivant →</button>
-    <button class="btn sec" id="tutSkip" style="font-size:.8rem">Passer</button>
-  </div>
-</div>
+
 
 <!-- Modale choix du circuit -->
 <div id="modal" onclick="if(event.target===this)closeTrackModal()">
@@ -648,14 +628,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.18 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.19 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
 })();
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -668,7 +648,6 @@ try{
     SV.title=String(r.title||'').slice(0,24);
     SV.hist=Array.isArray(r.hist)?r.hist.slice(0,20):[];
     SV.shop=(r.shop&&typeof r.shop==='object')?r.shop:{};
-    SV.tuto=r.tuto?1:0;
     SV.anim=r.anim===0?0:1;
     SV.credits=(typeof r.credits==='number'&&r.credits>=0)?Math.round(r.credits):2500;
     SV.owned=Array.isArray(r.owned)?r.owned.map(String).slice(0,200):[];
@@ -715,7 +694,7 @@ document.getElementById('themeBtn').onclick=()=>{
 applyTheme();
 
 let NOSAVE=false;
-function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{checkTuto()}catch(e){}try{checkFin()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
+function save(){if(NOSAVE)return;try{if(cur&&cur.snap)cur.snap()}catch(e){}try{checkFin()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}try{renderHeader()}catch(e){}try{pushSave()}catch(e){}}
 
 /* ---- Compte en ligne (serveur calcul.com) ---- */
 const SRV_DEFAUT='https://bb-tfha.onrender.com';
@@ -1451,7 +1430,7 @@ document.getElementById('sok').onclick=()=>{
 let armed=0;
 document.getElementById('rst').onclick=function(){
   if(!armed){armed=1;this.textContent='Sûr ? Clique encore pour tout effacer';setTimeout(()=>{armed=0;this.textContent='Effacer ma progression'},4000)}
-  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};SV.hist=[];SV.shop={};SV.title='';SV.tuto=0;SV.fav=[];SV.km={};SV.plate={};SV.tint={};SV.stripes={};SV.exh={};SV.side={};SV.fin={};SV.colC={};SV.playSec=0;syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{},r3d:0};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd();showTuto()}
+  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};SV.hist=[];SV.shop={};SV.title='';SV.fav=[];SV.km={};SV.plate={};SV.tint={};SV.stripes={};SV.exh={};SV.side={};SV.fin={};SV.colC={};SV.playSec=0;syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{},r3d:0};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd()}
 };
 
 /* ===== DESSIN DES VEHICULES (GRAPHISMES ENRICHIS) ===== */
@@ -2525,7 +2504,7 @@ function aventure(){
   };
 }
 
-/* ===== EN-TÊTE, PROFIL, HISTORIQUE, BOUTIQUE, CARTE, STATS, CLASSEMENT, PARAMÈTRES, TUTO ===== */
+/* ===== EN-TÊTE, PROFIL, HISTORIQUE, BOUTIQUE, CARTE, STATS, CLASSEMENT, PARAMÈTRES ===== */
 function renderHeader(){
   const p=SV.profil||{pseudo:'Pilote',avatar:'🏎️'};
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
@@ -2552,41 +2531,6 @@ document.getElementById('dailyBtn').onclick=()=>{
 };
 updDailyBtn();
 
-/* ---- Tuto à jouer : 10 missions ---- */
-const TUTO_QUESTS=[
-  {t:'Lance une partie',d:'Clique sur 🚗 Autoroute et joue ta première course !',xp:30,ok:()=>st('runs')>=1},
-  {t:'Marque 500 pts',d:'Atteins 500 points en Autoroute (frôle les voitures pour le combo !)',xp:50,ok:()=>st('score')>=500},
-  {t:'Ouvre un showroom',d:'Dans le Garage, clique sur une voiture pour la voir en grand',xp:30,ok:()=>st('sroom')>=1},
-  {t:'Achète un véhicule',d:'Achète une voiture avec tes crédits dans le showroom',xp:60,ok:()=>(SV.owned||[]).length>=2},
-  {t:'Peins ta voiture',d:'Choisis une couleur dans le showroom 🎨',xp:40,ok:()=>Object.keys(SV.cols||{}).length>=1},
-  {t:'Fais une livraison',d:'En Aventure 🌍, va chercher le colis et livre-le',xp:80,ok:()=>st('del')>=1},
-  {t:'Achète à la boutique',d:'Achète un article à la boutique 🛒 (caisse conseillée !)',xp:50,ok:()=>st('shopbuy')>=1},
-  {t:'Teste le Test 3D',d:'Joue au mode 🧪 et ramasse 5 pièces 🪙',xp:80,ok:()=>st('coins')>=5},
-  {t:'Cumule 2 000 crédits',d:'Économise jusqu\'à 2 000 💰',xp:100,ok:()=>(SV.credits||0)>=2000},
-  {t:'Débloque 5 véhicules',d:'Possède 5 véhicules dans ton garage',xp:150,ok:()=>(SV.owned||[]).length>=5}
-];
-function checkTuto(){
-  SV.tq=SV.tq||0;let moved=false;
-  while(SV.tq<TUTO_QUESTS.length&&TUTO_QUESTS[SV.tq].ok()){
-    const q=TUTO_QUESTS[SV.tq];SV.tq++;moved=true;
-    toast('🎓 Mission '+(SV.tq)+'/'+TUTO_QUESTS.length+' réussie : '+q.t+' (+'+q.xp+' XP)');snd('unlock');gain(q.xp);
-    if(SV.tq===TUTO_QUESTS.length){toast('🏆 TUTORIEL TERMINÉ ! Tu maîtrises calcul.com ! +500 XP bonus');gain(500);snd('win')}
-  }
-  if(moved)renderTutoWidget();
-}
-function renderTutoWidget(){
-  const el=document.getElementById('tutoCard');if(!el)return;
-  SV.tq=SV.tq||0;
-  const lvl=Math.floor((SV.xp||0)/150)+1;
-  const carPct=Math.round(100*Math.min(1,(achCount()/15+lvl/8+(SV.owned||[]).length/10)/3));
-  const career=SV.finished?'🏆 Carrière terminée — tu es une <b>LÉGENDE</b> !':'🏆 Carrière (fin du jeu) : '+carPct+'% — 15 succès • niveau 8 • 10 véhicules';
-  if(SV.tq>=TUTO_QUESTS.length){
-    el.innerHTML='<div class="tutocard done"><b>🎓 Tutoriel terminé, bravo !</b><br><small>'+career+'</small><div class="bar"><i style="width:'+carPct+'%"></i></div></div>';
-    return;
-  }
-  const q=TUTO_QUESTS[SV.tq];
-  el.innerHTML='<div class="tutocard"><b>🎓 Mission '+(SV.tq+1)+'/'+TUTO_QUESTS.length+' : '+q.t+'</b><br><small>'+q.d+' — récompense : +'+q.xp+' XP</small><div class="bar"><i style="width:'+Math.round(100*SV.tq/TUTO_QUESTS.length)+'%"></i></div><small style="opacity:.7">'+career+'</small></div>';
-}
 function checkFin(){
   if(SV.finished)return;
   const lvl=Math.floor((SV.xp||0)/150)+1;
@@ -2603,7 +2547,6 @@ function showFin(){
   if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+Math.floor((SV.xp||0)/150)+1+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
   o.style.display='flex';snd('win');renderHeader();
 }
-renderTutoWidget();
 
 function addHist(mode,info){
   SV.hist=SV.hist||[];
@@ -2886,7 +2829,6 @@ document.getElementById('setAnim').onclick=()=>{
 document.getElementById('setMusic').onclick=()=>{
   SV.music=SV.music?0:1;save();renderSettings();snd('pick');if(SV.music)toast('🎵 Musique du menu activée !');
 };
-document.getElementById('setTuto').onclick=()=>showTuto();
 document.getElementById('setVol').addEventListener('input',e=>{
   SV.vol=+e.target.value;try{if(MG)MG.gain.value=.9*(SV.vol/100)}catch(e2){}
 });
@@ -2915,28 +2857,6 @@ if(typeof setInterval==='function'){
   },330);
 }
 
-/* ---- Tutoriel ---- */
-const TUTO_STEPS=[
-  {t:'Bienvenue sur calcul.com !',i:'👋',d:'Je suis ton guide. Voici les 4 choses à savoir pour bien démarrer.'},
-  {t:'Choisis un mode de jeu',i:'🎮',d:'Autoroute pour l\'endurance, Circuit pour la course, Aventure pour explorer un monde ouvert géant.'},
-  {t:'Le garage & le showroom',i:'🚗',d:'Clique sur une voiture pour l\'ouvrir en grand, la tourner à 360°, la peindre, mettre des jantes, des ailerons et l\'améliorer.'},
-  {t:'Gagne des crédits',i:'💰',d:'Chaque partie rapporte des crédits (3 💰 par XP). Sers-t\'en pour acheter des véhicules, des peintures premium et ouvrir des caisses mystère à la boutique.'},
-  {t:'Suis ta progression',i:'📊',d:'Stats, historique des courses, records et carte du monde : tout est dans les onglets du menu. Bonne route !'}
-];
-let tutStep=0;
-function renderTuto(){
-  const s=TUTO_STEPS[tutStep];
-  document.getElementById('tutTitle').textContent=s.t;
-  document.getElementById('tutIco').textContent=s.i;
-  document.getElementById('tutDesc').textContent=s.d;
-  document.getElementById('tutDots').innerHTML=TUTO_STEPS.map((_,i)=>'<i class="'+(i===tutStep?'act':'')+'"></i>').join('');
-  document.getElementById('tutNext').textContent=tutStep>=TUTO_STEPS.length-1?'🏁 C\'est parti !':'Suivant →';
-}
-function showTuto(){tutStep=0;renderTuto();document.getElementById('tuto').style.display='flex'}
-function endTuto(){document.getElementById('tuto').style.display='none';SV.tuto=1;save()}
-document.getElementById('tutNext').onclick=()=>{if(tutStep>=TUTO_STEPS.length-1)endTuto();else{tutStep++;renderTuto();snd('pick')}};
-document.getElementById('tutSkip').onclick=endTuto;
-
 /* ---- Onglets : rendu à l'ouverture ---- */
 document.querySelectorAll('#tabs .tb').forEach(b=>{b.onclick=()=>{
   document.querySelectorAll('#tabs .tb').forEach(x=>x.classList.toggle('act',x===b));
@@ -2958,7 +2878,6 @@ applyAnim();
   const bt=document.getElementById('bootTip');if(bt)bt.textContent=tips[Math.floor(Math.random()*tips.length)];
   setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},300)},300);
 })();
-if(!SV.tuto)setTimeout(showTuto,600);
 
 /* ---- v2.11 fiabilité : vérification auto de la connexion au compte ---- */
 (function(){
