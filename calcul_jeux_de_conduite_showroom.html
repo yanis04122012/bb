@@ -373,6 +373,8 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       <li>📶 Première ouverture sur un nouvel appareil : un seul téléchargement, puis c'est instantané</li>
       <li>🎨 Écran de chargement interne raccourci (600 ms)</li>
       <li>⚡ Menu qui s'affiche tout de suite : les 157 vignettes de voitures se dessinent en arrière-plan au lieu de tout bloquer</li>
+      <li>🔗 <b>Connexion renforcée</b> : vérification automatique à l'ouverture, messages d'erreur clairs (serveur qui se réveille, code PIN, compte introuvable), touche Entrée pour se connecter</li>
+      <li>🛡️ <b>Anti-bugs</b> : si le serveur a été réinitialisé, le jeu te prévient et te guide pour te reconnecter — plus de blocage silencieux</li>
     </ul></div>
     <div class="majcard" style="border-color:#06b6d4"><h3>v2.10 — 🔍 Recherche, fiche technique & finitions</h3><ul>
       <li>🔍 <b>Recherche de voitures</b> dans le garage (par nom ou catégorie)</li>
@@ -652,10 +654,19 @@ function api(path,opt){
   opt.method=opt.method||'GET';
   opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{});
   if(opt.body&&typeof opt.body!=='string')opt.body=JSON.stringify(opt.body);
+  try{if(typeof AbortController!=='undefined'){const ac2=new AbortController();opt.signal=ac2.signal;setTimeout(()=>{try{ac2.abort()}catch(e){}},15000)}}catch(e){}
   return fetch(apiBase()+path,opt).then(r=>r.json().then(j=>{
-    if(!r.ok)throw new Error(j.error||('Erreur '+r.status));
+    if(!r.ok){
+      if(r.status===401&&opt.headers&&opt.headers.Authorization)throw new Error('Jeton expiré — reconnecte-toi');
+      if(r.status===404)throw new Error(j.error||('Compte introuvable — clique ✨ Créer le compte'));
+      throw new Error(j.error||('Erreur '+r.status));
+    }
     return j;
-  }));
+  })).catch(e=>{
+    if(e&&e.name==='AbortError')throw new Error('Serveur trop lent — il se réveille peut-être (Render gratuit : attends 1 minute et réessaie)');
+    if(e&&e.message==='Failed to fetch')throw new Error('Serveur injoignable — vérifie Internet ou réessaie dans 1 minute');
+    throw e;
+  });
 }
 function acctOn(){return !!(SV.acct&&SV.acct.srv&&SV.acct.token)}
 let lastPush=0,pushTimer=null;
@@ -667,7 +678,10 @@ function pushSave(force){
   lastPush=now;
   api('/api/save',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{save:SV}})
     .then(()=>setAcctState('☁️ Sauvegardé en ligne à '+new Date().toLocaleTimeString()))
-    .catch(e=>setAcctState('⚠️ Sync impossible : '+e.message));
+    .catch(e=>{
+      if(/Jeton expiré/.test(e.message)){SV.acct.token='';try{save()}catch(e2){}setAcctState('⚠️ Reconnecte-toi avec ton code PIN');toast('🔑 Reconnexion nécessaire (le serveur a été réinitialisé)');try{renderHeader()}catch(e3){}}
+      else setAcctState('⚠️ Sync impossible : '+e.message);
+    });
 }
 function pushScore(mode,value,meta){
   if(!acctOn()||typeof fetch!=='function'||typeof value!=='number'||!isFinite(value))return;
@@ -701,8 +715,9 @@ function acctSettings(){
           localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
         }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
       })
-      .catch(e=>{snd('fail');setAcctState('⚠️ '+e.message)});
+      .catch(e=>{snd('fail');setAcctState(/Jeton expiré|Compte introuvable/i.test(e.message)?'⚠️ '+e.message+' (pseudo : '+SV.profil.pseudo+')':'⚠️ '+e.message)});
   };
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('acctLogin').click()}});
   document.getElementById('acctSync').onclick=()=>{
     if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
     if(!acctOn()){setAcctState('⚠️ Connecte-toi d\'abord');return}
@@ -1347,7 +1362,7 @@ document.getElementById('sok').onclick=()=>{
 let armed=0;
 document.getElementById('rst').onclick=function(){
   if(!armed){armed=1;this.textContent='Sûr ? Clique encore pour tout effacer';setTimeout(()=>{armed=0;this.textContent='Effacer ma progression'},4000)}
-  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};SV.hist=[];SV.shop={};SV.title='';SV.tuto=0;syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{},r3d:0};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd();showTuto()}
+  else{SV.xp=0;SV.adv=null;SV.ach={};SV.stat={};SV.cols={};SV.credits=2500;SV.owned=[];SV.sold=[];SV.tune={};SV.rims={};SV.spoil={};SV.hist=[];SV.shop={};SV.title='';SV.tuto=0;SV.fav=[];SV.km={};SV.plate={};SV.tint={};SV.stripes={};SV.exh={};SV.side={};SV.fin={};SV.colC={};SV.playSec=0;syncOwned();SV.best={auto:0,circuit:0,lap:0,laps:{},r3d:0};best=SV.best;SV.sel=0;mine=effP(PICKS[0]);cur=null;save();armed=0;this.textContent='Effacer ma progression';upd();showTuto()}
 };
 
 /* ===== DESSIN DES VEHICULES (GRAPHISMES ENRICHIS) ===== */
@@ -2854,6 +2869,25 @@ applyAnim();
   setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},460)},600);
 })();
 if(!SV.tuto)setTimeout(showTuto,600);
+
+/* ---- v2.11 fiabilité : vérification auto de la connexion au compte ---- */
+(function(){
+  if(!acctOn())return;
+  setAcctState('⏳ Vérification de la connexion…');
+  api('/api/save',{headers:{Authorization:'Bearer '+SV.acct.token}})
+    .then(j=>{
+      const srv=j&&(typeof j==='object')&&(j.save||j);
+      if(srv&&srv.xp!=null&&srv.xp>(SV.xp||0)+50){
+        setAcctState('☁️ Connecté à '+apiBase()+' — sauvegarde en ligne plus avancée : 🔑 Se connecter pour la récupérer');
+        try{toast('☁️ Sauvegarde en ligne plus récente trouvée ! (XP '+Math.floor(srv.xp)+')')}catch(e){}
+      }else setAcctState('✅ Connecté à '+apiBase());
+    })
+    .catch(e=>{
+      if(/Jeton expiré/.test(e.message)){SV.acct.token='';try{save()}catch(e2){}setAcctState('⚠️ Reconnecte-toi avec ton code PIN');try{toast('🔑 Reconnexion nécessaire (serveur réinitialisé)')}catch(e3){}}
+      else setAcctState('☁️ Connecté à '+apiBase()+' (serveur pas encore répondu)');
+    });
+  try{renderHeader()}catch(e){}
+})();
 
 let curMode=null,sessT0=0,sessDel0=0,sessSta0=0;
 function start(id){
