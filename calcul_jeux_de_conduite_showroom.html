@@ -26,7 +26,7 @@ p{margin:4px 12px}
 .card small{display:block;opacity:.6;margin-top:8px}
 .card b{display:block;font-size:1.2rem;margin:6px 0}
 .card span{font-size:2.4rem}
-#game{display:none;padding:10px}
+#game{display:none;padding:10px;position:relative}
 canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:none}
 #c{width:min(94vw,calc(66vh*360/560),420px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
 @media (hover:hover) and (pointer:fine){.pad{display:none}}
@@ -154,6 +154,20 @@ body.noanim .locktag.ok{animation:none}
 @keyframes tabin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card,.vcard,.tcard{animation:popin .3s ease both}
 @keyframes popin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+/* ---- v2.00 : écran de chargement, HUD, favoris ---- */
+#boot{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,#0b1220,#1e293b);color:#fff;transition:opacity .45s}
+#boot .blogo{font-size:2.2rem;font-weight:800;letter-spacing:.5px;animation:bpulse 1.4s ease-in-out infinite}
+@keyframes bpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.85}}
+#boot .bbar{width:min(280px,70vw);height:8px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+#boot .bbar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#38bdf8,#f59e0b);animation:bload 1.1s ease-in-out infinite}
+@keyframes bload{0%{margin-left:-40%}100%{margin-left:100%}}
+#boot .btip{font-size:.85rem;opacity:.75;max-width:80vw;text-align:center}
+body.noanim #boot .blogo,body.noanim #boot .bbar i{animation:none}
+#hudInfo{position:absolute;top:6px;right:8px;z-index:5;font:700 11px system-ui;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.vcard{position:relative}
+.vcard .favb{position:absolute;top:5px;right:5px;font-size:.95rem;line-height:1;background:rgba(0,0,0,.45);border-radius:7px;padding:3px 5px;cursor:pointer}
+.vcard .favb:hover{background:rgba(0,0,0,.7);transform:scale(1.12)}
+button.btn.sec:hover{border-color:var(--ac)}
 #modal .mbox,#sroom .srbox,#cmp .srbox,.sdlgbox{animation:popin .22s ease both}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
 
@@ -221,6 +235,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 </style>
 </head>
 <body>
+<div id="boot">
+  <div class="blogo">🏁 calcul.com</div>
+  <div class="bbar"><i></i></div>
+  <div class="btip" id="bootTip">Chargement du garage…</div>
+</div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
   <button class="icon-btn" id="mute" aria-label="Son">🔊</button>
@@ -241,7 +260,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.12</b> 🔧sauvegarde réparée • 🎓tuto • 🛒boutique • 🏆fin • 🎥caméra</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.00</b> 🌧️météo • ⭐favoris • 🪄extras • 📐FPS • 🎓tuto • 🛒boutique • 🏆fin</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -276,6 +295,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     <button class="fbtn" data-f="suv">🚙 SUV & Tout-terrain</button>
     <button class="fbtn" data-f="moto">🏍️ Motos</button>
     <button class="fbtn" data-f="spec">🚑 Spéciaux & Utilitaires</button>
+    <button class="fbtn" data-f="fav">⭐ Favoris</button>
   </div>
   <div id="pick"></div>
   <div id="stats" class="stat-box"></div>
@@ -309,6 +329,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Son</b><small>Effets sonores et moteur</small></span><button class="btn sec" id="setSound">🔊</button></div>
   <div class="setrow"><span><b>Animations</b><small>Transitions du menu (désactive si le jeu rame)</small></span><button class="btn sec" id="setAnim">✨</button></div>
   <div class="setrow"><span><b>Musique du menu</b><small>Petite mélodie d'ambiance pendant les menus</small></span><button class="btn sec" id="setMusic">🎵</button></div>
+  <div class="setrow"><span><b>Volume</b><small>Intensité des sons du jeu</small></span><input type="range" id="setVol" min="0" max="100" style="max-width:130px"></div>
+  <div class="setrow"><span><b>Qualité graphique</b><small>Effets et particules (Éco si le jeu rame)</small></span><button class="btn sec" id="setGq">✨</button></div>
+  <div class="setrow"><span><b>Compteur FPS</b><small>Afficher les images/seconde pendant le jeu</small></span><button class="btn sec" id="setFps">📐</button></div>
   <div class="setrow"><span><b>Tutoriel</b><small>Revoir le guide du nouveau joueur</small></span><button class="btn sec" id="setTuto">▶ Revoir</button></div>
   <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
   <p class="srvhelp">☁️ <b>Se connecter en 3 étapes :</b><br>
@@ -337,6 +360,17 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard" style="border-color:#8b5cf6"><h3>v2.00 — 🌧️ Météo, favoris & personnalisation XXL</h3><ul>
+      <li>⏳ <b>Écran de chargement animé</b> avec astuces du jeu</li>
+      <li>🌧️ <b>Météo dynamique en MODE 3D</b> : pluie avec route mouillée, brouillard, et phares qui s'allument tout seuls la nuit et sous la pluie !</li>
+      <li>📐 <b>Compteur FPS</b> (activable) + <b>🕐 horloge</b> affichées en haut à droite pendant le jeu</li>
+      <li>⭐ <b>Véhicules favoris</b> : clique sur l'étoile d'une voiture possédée + nouveau filtre « Favoris » dans le garage</li>
+      <li>📏 <b>Kilométrage</b> : chaque voiture compte ses km quand tu roules (visible dans le showroom)</li>
+      <li>🪄 Nouvel onglet <b>Extras</b> du showroom : <b>plaque d'immatriculation</b> personnalisée, <b>vitres teintées</b> et <b>bandes de course</b> — tout se voit sur la voiture en jeu !</li>
+      <li>🔊 <b>Réglage du volume</b> + 🪫💎 <b>3 qualités graphiques</b> (Éco / Normale / Haute) pour les petits ordinateurs</li>
+      <li>🛡️ <b>Récupération automatique après erreur</b> : si un bug arrive, le jeu te prévient et sauvegarde ta progression</li>
+      <li>✨ Boutons avec effets au survol, transitions conservées</li>
+    </ul></div>
     <div class="majcard" style="border-color:#f59e0b"><h3>v1.12 — 🔧 Fini la sauvegarde qui disparaît !</h3><ul>
       <li>🐛 <b>Gros bug réparé</b> : à chaque actualisation de la page, tes crédits et tes voitures achetées étaient remis à zéro — c'est fini, tout reste maintenant !</li>
       <li>💰 Crédits, voitures, réglages moteur/freins/pneus, jantes et ailerons <b>conservés</b> à chaque actualisation</li>
@@ -501,6 +535,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 </div>
 
 <div id="game">
+  <div id="hudInfo"></div>
   <button class="btn sec" onclick="stop()">← Menu</button>
   <button class="btn" onclick="cur&&cur.restart()">↻ Recommencer</button>
   <button class="btn sec" id="pz" onclick="togglePause()">⏸ Pause</button>
@@ -522,7 +557,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,fav:[],km:{},plate:{},tint:{},stripes:{},gq:1,fpsOn:0,vol:90};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -543,6 +578,14 @@ try{
     SV.tune=(r.tune&&typeof r.tune==='object')?r.tune:{};
     SV.rims=(r.rims&&typeof r.rims==='object')?r.rims:{};
     SV.spoil=(r.spoil&&typeof r.spoil==='object')?r.spoil:{};
+    SV.fav=Array.isArray(r.fav)?r.fav.map(String).slice(0,200):[];
+    SV.km=(r.km&&typeof r.km==='object')?r.km:{};
+    SV.plate=(r.plate&&typeof r.plate==='object')?r.plate:{};
+    SV.tint=(r.tint&&typeof r.tint==='object')?r.tint:{};
+    SV.stripes=(r.stripes&&typeof r.stripes==='object')?r.stripes:{};
+    SV.gq=(r.gq===0||r.gq===1||r.gq===2)?r.gq:1;
+    SV.fpsOn=r.fpsOn?1:0;
+    SV.vol=(typeof r.vol==='number')?Math.max(0,Math.min(100,Math.round(r.vol))):90;
     SV.migSR=!!r.migSR;
     SV.acct=(r.acct&&typeof r.acct==='object')?{srv:String(r.acct.srv||'').slice(0,120),token:String(r.acct.token||'')}:SV.acct;
     SV.daily=String(r.daily||'');
@@ -657,7 +700,7 @@ function getCarCol(p){return SV.cols[p.st]||p.col}
 /* ===== AUDIO ===== */
 let AC=null,MG=null,NB=null;
 function actx(){
-  if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination);
+  if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9*((SV.vol==null?90:SV.vol)/100);const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination);
     const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NB=b}
   if(AC.state==='suspended')AC.resume();return AC}
 function tone(f,d,ty,v,sl,at){if(SV.mute)return;try{actx();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(at||0);o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+sl),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)}catch(e){}}
@@ -691,6 +734,7 @@ function engStart(){
     const sk=AC.createBufferSource();sk.buffer=NB;sk.loop=true;const sf=AC.createBiquadFilter(),sg=AC.createGain();sf.type='bandpass';sf.frequency.value=1700;sf.Q.value=6;sg.gain.value=0;sk.connect(sf);sf.connect(sg);sg.connect(MG);sk.start();
     ENG={a,b,sub,f,g,w,wg,sk,sg,gear:0}}catch(e){ENG=null}}
 function engSet(n,thr,steer){
+  try{if(n>0&&mine&&mine.st)SV.km[mine.st]=+((SV.km[mine.st]||0)+n*.0012).toFixed(4)}catch(e){}
   if(!ENG)return;
   try{const t=AC.currentTime,pt=mine.pt||1,G=5,gi=Math.min(G-1,Math.floor(n*G)),fr=n*G-gi;
     let rpm=.18+.82*Math.min(1,fr);if(!thr&&n<.1)rpm=.12;
@@ -847,10 +891,12 @@ syncOwned();
 
 let parts=[],shk=0,flash=0,floatTxt=[],skids=[];
 function spark(x,y,n,big,cols){
+  if(SV.gq===0&&Math.random()<.4)return;
+  n=Math.round(n*(SV.gq===0?.6:SV.gq===2?1.35:1));
   const pal=cols||['#ffb000','#ff6a00','#fff','#999'];
   for(let i=0;i<n;i++){const a=Math.random()*7,v=(big?3:2)+Math.random()*(big?6:4);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:25+Math.random()*20,c:pal[i%pal.length]})}
 }
-function addSkid(x,y,col){skids.push({x,y,l:90,c:col||'rgba(20,20,20,.28)'});if(skids.length>260)skids.shift()}
+function addSkid(x,y,col){skids.push({x,y,l:90,c:col||'rgba(20,20,20,.28)'});const cap=SV.gq===0?80:SV.gq===2?400:260;if(skids.length>cap)skids.shift()}
 function addFloat(x,y,txt,col){floatTxt.push({x,y,txt,col:col||'#fde047',l:45})}
 function drawSkids(){
   skids.forEach(s=>{s.l--;ctx.globalAlpha=Math.max(0,s.l/90)*.6;ctx.fillStyle=s.c;ctx.fillRect(s.x-1.5,s.y-1.5,3,3)});
@@ -869,6 +915,15 @@ const pk=document.getElementById('pick');
 let TQ=[],TB=false;
 function toast(m){if(TQ.length<4)TQ.push(m);if(!TB)nextToast()}
 function nextToast(){const t=document.getElementById('toast');if(!TQ.length){TB=false;t.style.display='none';return}TB=true;t.textContent=TQ.shift();t.style.display='block';setTimeout(nextToast,2800)}
+/* ---- v2.00 : récupération après erreur ---- */
+let errT=0;
+function recoverErr(m){
+  try{if(Date.now()-errT>4000){errT=Date.now();toast('⚠️ Petit bug récupéré — ta progression est sauvegardée');console.warn('calcul.com rattrape :',m)}
+  try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}
+  }catch(e){}
+}
+window.addEventListener('error',e=>recoverErr(e&&e.message));
+window.addEventListener('unhandledrejection',e=>recoverErr(e&&e.reason&&e.reason.message));
 function gain(n){
   const o=SV.xp;SV.xp+=n;SV.credits=(SV.credits||0)+Math.max(1,Math.round(n*3));
   PICKS.forEach(p=>{if(!p.ach&&!p.reqStat&&p.at>o&&p.at<=SV.xp){toast('🎉 Nouveau véhicule débloqué : '+p.n+' !');snd('unlock')}});
@@ -952,7 +1007,8 @@ function upd(){
   document.getElementById('vcount').textContent=nUn()+'/'+PICKS.length;
   document.getElementById('cred').textContent='💰 Crédits : '+(SV.credits||0).toLocaleString('fr-FR');
   PICKS.forEach((p,i)=>{
-    if(curFilter!=='all'&&carCat(p)!==curFilter)return;
+    if(curFilter==='fav'&&!(SV.fav||[]).includes(p.st))return;
+    if(curFilter!=='all'&&curFilter!=='fav'&&carCat(p)!==curFilter)return;
     const own=isOwned(p),lock=!own;
     const b=document.createElement('button');
     b.className='vcard'+(p.st===mine.st?' sel':'')+(lock?' locked':'');
@@ -966,8 +1022,11 @@ function upd(){
       const can=(SV.credits||0)>=carPrice(p);
       b.innerHTML+='<span class="lk">🔒</span><span class="locktag '+(can?'ok':'ko')+'">'+(can?'✓ TU PEUX L\'ACHETER !':'+'+carPrice(p).toLocaleString('fr-FR')+' 💰')+'</span>';
     }
+    if(own)b.innerHTML+='<span class="favb" data-fav="'+p.st+'" title="Mettre en favori">'+((SV.fav||[]).includes(p.st)?'⭐':'☆')+'</span>';
     b.onclick=()=>openShowroom(p,i);
     pk.appendChild(b);
+    const fb=b.querySelector('.favb');
+    if(fb)fb.onclick=e=>{e.stopPropagation();const s=p.st;SV.fav=SV.fav||[];const k=SV.fav.indexOf(s);if(k>=0)SV.fav.splice(k,1);else SV.fav.push(s);save();upd();snd('pick')};
     const c2=b.firstChild.getContext('2d'),d=STY[p.st],sc=Math.min(48/d.w,64/d.h),main=ctx;
     ctx=c2;c2.save();c2.translate(30,36);c2.scale(sc,sc);car(0,0,d.w,d.h,getCarCol(p),{st:p.st});c2.restore();ctx=main;
   });
@@ -1042,7 +1101,8 @@ function renderShowroom(){
   document.getElementById('srstate').textContent=own
     ?(SV.sel===srIdx?'C’est le véhicule avec lequel tu joues.':'Possédée — sélectionne-la pour jouer avec.')
     :('Débloquée normalement à '+(p.ach?p.ach+' succès':p.reqStat?p.reqTxt:p.at+' XP')+' — ou achète-la tout de suite ! Solde : '+(SV.credits||0).toLocaleString('fr-FR')+' 💰');
-  document.getElementById('srstats').innerHTML=statBarsHtml(p);
+  document.getElementById('srstats').innerHTML=statBarsHtml(p)
+    +'<div style="margin-top:6px;font-size:.78rem;opacity:.75">📏 Kilométrage : <b>'+Math.floor(SV.km&&SV.km[st]||0).toLocaleString('fr-FR')+' km</b> au compteur</div>';
 
   const acts=[];
   if(own){
@@ -1075,7 +1135,7 @@ function renderShowroom(){
   };
   document.getElementById('srcmp').onclick=()=>openCompare(srIdx);
 
-  const tabs=[['col','🎨 Couleur'],['rim','🛞 Jantes'],['spoil','🪽 Ailerons'],['tune','🔧 Améliorations']];
+  const tabs=[['col','🎨 Couleur'],['rim','🛞 Jantes'],['spoil','🪽 Ailerons'],['tune','🔧 Améliorations'],['perso','🪄 Extras']];
   document.getElementById('srtabs').innerHTML=tabs.map(t2=>'<button class="srtab'+(t2[0]===srTab?' act':'')+'" data-t="'+t2[0]+'">'+t2[1]+'</button>').join('');
   document.querySelectorAll('#srtabs .srtab').forEach(b=>{b.onclick=()=>{srTab=b.dataset.t;renderShowroom();snd('pick')}});
   renderSrPanel();
@@ -1090,6 +1150,19 @@ function renderSrPanel(){
     pn.querySelectorAll('.cswatch').forEach(b=>{
       b.onclick=()=>{SV.cols[st]=b.dataset.col;save();renderShowroom();snd('pick')};
     });
+  }else if(srTab==='perso'){
+    if(!own){pn.innerHTML='<span style="font-size:.8rem;opacity:.7;width:100%">🔒 Achète cette voiture pour la personnaliser !</span>';return}
+    const tin=(SV.tint&&SV.tint[st])?1:0,str2=(SV.stripes&&SV.stripes[st])?1:0,pl=String((SV.plate&&SV.plate[st])||'').replace(/"/g,'');
+    pn.innerHTML='<span style="font-size:.75rem;opacity:.7;width:100%">Plaque d\'immatriculation :</span>'+
+      '<input id="srPlate" maxlength="8" value="'+pl+'" placeholder="AA-123-AA" style="width:110px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx)">'+
+      '<button class="chip'+(tin?' act':'')+'" id="srTint">🪟 Vitres teintées</button>'+
+      '<button class="chip'+(str2?' act':'')+'" id="srStripes">🏁 Bandes de course</button>'+
+      '<span style="font-size:.7rem;opacity:.6;width:100%">Déco gratuite — visible sur ta voiture dans le garage et en jeu !</span>';
+    const inp=pn.querySelector('#srPlate');
+    inp.oninput=()=>{SV.plate=SV.plate||{};SV.plate[st]=inp.value.slice(0,8)};
+    inp.onchange=()=>{save();snd('pick')};
+    pn.querySelector('#srTint').onclick=()=>{SV.tint=SV.tint||{};SV.tint[st]=tin?0:1;save();renderShowroom();snd('pick')};
+    pn.querySelector('#srStripes').onclick=()=>{SV.stripes=SV.stripes||{};SV.stripes[st]=str2?0:1;save();renderShowroom();snd('pick')};
   }else if(srTab==='rim'||srTab==='spoil'){
     const isRim=srTab==='rim',labels=isRim?RIM_LABEL:SPOIL_LABEL,costs=isRim?RIM_COST:SPOIL_COST;
     const cur=(isRim?SV.rims:SV.spoil)[st]||0;
@@ -1283,6 +1356,14 @@ function car(x,y,w,h,col,o){
     if(sp===1){ctx.fillStyle='rgba(15,23,42,.9)';rr(L+3,y+h/2+1,w-6,4,2)}
     else if(sp===2){ctx.fillStyle='#0f172a';ctx.fillRect(L+4,y+h/2+1,3,5);ctx.fillRect(x+w/2-7,y+h/2+1,3,5);ctx.fillStyle='#111827';rr(L-1,y+h/2+4,w+2,5,2);ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(L,y+h/2+5,w+2,1.4)}
     else if(sp===3){ctx.fillStyle='#0f172a';ctx.fillRect(L+4,y+h/2+1,3,6);ctx.fillRect(x+w/2-7,y+h/2+1,3,6);ctx.fillStyle='#0b1120';rr(L-1,y+h/2+5,w+2,4,2);ctx.fillStyle='#1e293b';rr(L+1,y+h/2+9,w-2,4,2)}
+    const tin=SV.tint&&SV.tint[st];
+    if(tin){ctx.fillStyle='rgba(8,12,24,.55)';rr(L+3,T+h*.18,w-6,h*.22,3)}
+    if(SV.stripes&&SV.stripes[st]){
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(x-w*.11,T,w*.08,h);ctx.fillRect(x+w*.03,T,w*.08,h);
+      ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(x-w*.11,T,w*.08,2);ctx.fillRect(x+w*.03,T,w*.08,2);
+    }
+    const pl=SV.plate&&SV.plate[st];
+    if(pl){ctx.fillStyle='#f8fafc';rr(x-w*.15,y+h/2-4,w*.3,6,1.5);ctx.fillStyle='#0f172a';ctx.font='bold 5px system-ui';ctx.textAlign='center';ctx.fillText(String(pl).slice(0,8).toUpperCase(),x,y+h/2+.9)}
   }
   const lw=Math.min(7,w/3),on=Math.floor(performance.now()/250)%2===0;
   ctx.fillStyle=o.brake?'#ff2a2a':'#7a1515';ctx.fillRect(L,y+h/2-5,lw,5);ctx.fillRect(x+w/2-lw,y+h/2-5,lw,5);
@@ -2590,6 +2671,9 @@ function renderSettings(){
   document.getElementById('setSound').textContent=SV.mute?'🔇 Coupé':'🔊 Activé';
   document.getElementById('setAnim').textContent=SV.anim?'✨ Activées':'⏸ Désactivées';
   document.getElementById('setMusic').textContent=SV.music?'🎵 Activée':'🔇 Coupée';
+  const sv2=document.getElementById('setVol');if(sv2)sv2.value=SV.vol==null?90:SV.vol;
+  document.getElementById('setGq').textContent=SV.gq===0?'🪫 Éco':SV.gq===2?'💎 Haute':'✨ Normale';
+  document.getElementById('setFps').textContent=SV.fpsOn?'📐 Affiché':'🚫 Caché';
   const lp=document.getElementById('lastPlay');
   if(lp)lp.textContent='Dernière partie : '+(SV.lastPlay?new Date(SV.lastPlay).toLocaleDateString()+' à '+new Date(SV.lastPlay).toLocaleTimeString():'jamais joué — lance ton premier jeu !');
   acctSettings();
@@ -2613,6 +2697,15 @@ document.getElementById('setMusic').onclick=()=>{
   SV.music=SV.music?0:1;save();renderSettings();snd('pick');if(SV.music)toast('🎵 Musique du menu activée !');
 };
 document.getElementById('setTuto').onclick=()=>showTuto();
+document.getElementById('setVol').addEventListener('input',e=>{
+  SV.vol=+e.target.value;try{if(MG)MG.gain.value=.9*(SV.vol/100)}catch(e2){}
+});
+document.getElementById('setVol').addEventListener('change',()=>{save();snd('beep')});
+document.getElementById('setGq').onclick=()=>{
+  SV.gq=(SV.gq||0)>=2?0:(SV.gq||0)+1;save();renderSettings();snd('pick');
+  toast(SV.gq===0?'🪫 Qualité Éco — plus fluide':SV.gq===2?'💎 Qualité Haute — plein d\'effets !':'✨ Qualité Normale');
+};
+document.getElementById('setFps').onclick=()=>{SV.fpsOn=SV.fpsOn?0:1;save();renderSettings();snd('pick')};
 function applyAnim(){document.body.classList.toggle('noanim',!SV.anim)}
 
 /* ---- Musique du menu ---- */
@@ -2669,6 +2762,12 @@ document.querySelectorAll('#tabs .tb').forEach(b=>{b.onclick=()=>{
 }});
 renderHeader();
 applyAnim();
+(function(){
+  const b=document.getElementById('boot');if(!b)return;
+  const tips=['💡 Astuce : Shift = nitro !','🛞 Passe au showroom pour personnaliser ta voiture','⭐ Mets tes voitures préférées en favori','🌧️ Il pleut parfois en MODE 3D… allume tes phares !','☁️ Connecte ton compte pour retrouver ta progression partout','🪄 Plaque, vitres teintées, bandes : onglet Extras du showroom'];
+  const bt=document.getElementById('bootTip');if(bt)bt.textContent=tips[Math.floor(Math.random()*tips.length)];
+  setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},460)},900);
+})();
 if(!SV.tuto)setTimeout(showTuto,600);
 
 let curMode=null,sessT0=0,sessDel0=0,sessSta0=0;
@@ -2682,7 +2781,7 @@ function start(id){
   cur=id==='auto'?autoroute():id==='circuit'?circuit():id==='3d'?mode3d():aventure();
   cancelAnimationFrame(raf);paused=false;document.getElementById('pz').textContent='⏸ Pause';
   let lt=performance.now(),acc=0,fc=0;
-  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){cur.step();acc-=16.67;n++}if(++fc%30===0){checkAch();try{checkFin()}catch(e){}}})(performance.now());
+  (function loop(now){raf=requestAnimationFrame(loop);now=now||performance.now();const d=now-lt;lt=now;if(paused)return;acc+=Math.min(d,100);let n=0;while(acc>=16.67&&n<4){cur.step();acc-=16.67;n++}if(++fc%30===0){checkAch();try{checkFin()}catch(e){}try{const hd=document.getElementById('hudInfo');if(hd){const now2=new Date(),fps=d>0?Math.min(240,Math.round(1000/d)):0;hd.textContent='🕐 '+('0'+now2.getHours()).slice(-2)+':'+('0'+now2.getMinutes()).slice(-2)+(SV.fpsOn?' • '+fps+' FPS':'')}}catch(e){}}})(performance.now());
 }
 function stop(){
   cancelAnimationFrame(raf);engStop();checkAch();save();upd();
@@ -2781,6 +2880,7 @@ function mode3d(){
   return{restart:reset,step(){
     tick++;
     const maxSpd=5.2*mine.spd;
+    const wc=tick%14400,wRain=wc>=4800&&wc<9600,wFog=wc>=9600;
     const bi=Math.floor(pos/SEG)%NSEG,bp=(pos%SEG)/SEG;
     const curve=segs[bi].c;
     const boosting=(K.Shift&&nitro>0&&K.ArrowUp);
@@ -2873,12 +2973,25 @@ function mode3d(){
       ctx.stroke();
     }
     drawMe3d(getCarCol(mine),boosting);
+    if(wRain){
+      ctx.fillStyle='rgba(15,23,42,.12)';ctx.fillRect(-12,-12,384,584);
+      ctx.strokeStyle='rgba(190,220,255,.5)';ctx.lineWidth=1;ctx.beginPath();
+      const nr=SV.gq===0?26:SV.gq===2?70:48;
+      for(let i=0;i<nr;i++){const rx=(i*67+tick*23)%420-20,ry=(i*131+tick*(13+i%5))%620-10;ctx.moveTo(rx,ry);ctx.lineTo(rx-3,ry+14)}
+      ctx.stroke();
+      ctx.fillStyle='rgba(148,180,220,.15)';ctx.fillRect(0,468,360,84);
+    }
+    if(wFog){
+      const fg=ctx.createLinearGradient(0,120,0,430);
+      fg.addColorStop(0,'rgba(203,213,225,.68)');fg.addColorStop(1,'rgba(203,213,225,.1)');
+      ctx.fillStyle=fg;ctx.fillRect(-12,60,384,370);
+    }
     if(dark>.03){
       ctx.fillStyle='rgba(10,14,40,'+(dark*.52).toFixed(3)+')';ctx.fillRect(-12,-12,384,584);
-      if(dark>.25){
+      if(dark>.25||wRain||wFog){
         const hx2=180-px*7;
         const lg=ctx.createLinearGradient(0,470,0,150);
-        lg.addColorStop(0,'rgba(255,244,200,'+(.55*dark).toFixed(3)+')');lg.addColorStop(1,'rgba(255,244,200,0)');
+        lg.addColorStop(0,'rgba(255,244,200,'+(.55*Math.max(dark,wRain||wFog?.35:0)).toFixed(3)+')');lg.addColorStop(1,'rgba(255,244,200,0)');
         ctx.globalCompositeOperation='lighter';
         ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(hx2-30,470);ctx.lineTo(hx2-72,170);ctx.lineTo(hx2+72,170);ctx.lineTo(hx2+30,470);ctx.closePath();ctx.fill();
         ctx.globalCompositeOperation='source-over';
@@ -2893,7 +3006,7 @@ function mode3d(){
     ctx.fillStyle='#fbbf24';ctx.fillText('🏆 Record : '+Math.max(SV.best.r3d||0,startBest),16,44);
     ctx.fillStyle='rgba(0,0,0,.62)';rr(8,64,150,26,8);
     ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';
-    ctx.fillText(BIOS[bio(segs[bi].ci)].n+'  •  🪙 '+coinsGot,16,81);
+    ctx.fillText(BIOS[bio(segs[bi].ci)].n+'  •  🪙 '+coinsGot+(wRain?'  •  🌧️ Pluie':wFog?'  •  🌫️ Brouillard':''),16,81);
     ctx.fillStyle='rgba(0,0,0,.62)';rr(268,498,84,40,8);
     ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.textAlign='center';
     ctx.fillText(Math.round(spd/maxSpd*250)+'',310,520);
