@@ -235,7 +235,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.9</b> ☁️en ligne • 🔍joueurs • 🪙pièces • 🧪3D</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v1.10</b> 🎥caméra • ☁️en ligne • 🔍joueurs • 🧪3D</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -330,6 +330,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+    <div class="majcard"><h3>v1.10 — 🎥 Caméra voiture (Aventure)</h3><ul>
+      <li>🎥 Nouvelle caméra : le monde tourne autour de ta voiture, qui reste <b>toujours pointée vers le haut</b> (le sens de tes flèches !)</li>
+      <li>⌨️ Touche <b>V</b> en Aventure pour activer/désactiver (réglage mémorisé)</li>
+      <li>↩️ Rotation fluide et amortie, pas de à-coups</li>
+      <li>🎥 Indicateur dans le HUD quand la caméra voiture est active</li>
+    </ul></div>
     <div class="majcard"><h3>v1.9 — ☁️ Connexion facilitée</h3><ul>
       <li>🔗 Serveur officiel pré-rempli : <code>https://bb-tfha.onrender.com</code> — plus rien à copier !</li>
       <li>📖 Guide « Se connecter en 3 étapes » affiché dans Paramètres → Compte en ligne</li>
@@ -482,7 +488,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 <script>
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️'},title:'',hist:[],shop:{},tuto:0,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0};
 try{
   const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('calcul_jeux_v2')||localStorage.getItem('calcul_jeux_v1')||'null');
   if(r&&typeof r==='object'){
@@ -501,6 +507,7 @@ try{
     SV.daily=String(r.daily||'');
     SV.music=r.music?1:0;
     SV.lastPlay=+r.lastPlay||0;
+    SV.camUp=r.camUp?1:0;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.laps=(r.best&&typeof r.best.laps==='object')?r.best.laps:{};
@@ -677,6 +684,7 @@ function togglePause(){
 addEventListener('keydown',e=>{
   if((e.key==='h'||e.key==='H')&&gameOpen()){e.preventDefault();if(!paused&&!e.repeat){snd('horn');inc('horn')}}
   if((e.key==='r'||e.key==='R')&&gameOpen()&&cur&&cur.restart&&!paused&&!e.repeat){e.preventDefault();cur.restart();toast('🔄 Partie relancée !')}
+  if((e.key==='v'||e.key==='V')&&gameOpen()&&curMode==='aventure'&&!e.repeat){SV.camUp=SV.camUp?0:1;save();toast(SV.camUp?'🎥 Caméra voiture : la voiture reste droite !':'🎥 Caméra libre : le monde est fixe')}
   if((e.key==='p'||e.key==='P'||e.key==='Escape')&&gameOpen())togglePause();
   if((e.key==='z'||e.key==='Z')&&gameOpen()&&cur&&cur.toggleZoom&&!e.repeat){
     // Ne pas déclencher zoom si on avance avec Z en mode ZQSD, utiliser C pour zoom ou bouton
@@ -1571,6 +1579,7 @@ function aventure(){
   let mis=null,cool=0,tick=0,exCount=0,expPct=0,lastSector=-1,nitro=100;
   let fuel=A.fuel!=null?A.fuel:100,hp=A.hp!=null?A.hp:100,wanted=0,wantedTimer=0,boostPadT=0,radarCd=0;
   let rainT=0,rainNext=1800+Math.floor(Math.random()*3600),puddles=[];
+  let camA=c.a;
   let zoom=1; // 1 = vue normale, 0.72 = vue élargie panoramique
   const doneRadars=new Set(A.radars||[]);
   const expl=new Uint8Array(EXPL_N*EXPL_N);
@@ -1911,13 +1920,22 @@ function aventure(){
       const viewW=360/zoom,viewH=560/zoom;
       cam.x=Math.max(0,Math.min(WSIZE-viewW,c.x-viewW/2+Math.cos(c.a)*c.v*14));
       cam.y=Math.max(0,Math.min(WSIZE-viewH,c.y-viewH/2+Math.sin(c.a)*c.v*14));
-      const pad=120;
+      if(SV.camUp){
+        const da=((c.a-camA+Math.PI*3)%(Math.PI*2))-Math.PI;
+        camA+=da*.08;
+      }
+      const pad=SV.camUp?Math.max(240,(viewW+viewH)*.45):120;
       const minX=cam.x-pad,maxX=cam.x+viewW+pad,minY=cam.y-pad,maxY=cam.y+viewH+pad;
 
       ctx.save();
       if(shk>0){ctx.translate((Math.random()-.5)*shk*.8,(Math.random()-.5)*shk*.8);shk--}
       ctx.scale(zoom,zoom);
       ctx.translate(-cam.x,-cam.y);
+      if(SV.camUp){
+        ctx.translate(c.x,c.y);
+        ctx.rotate(-(camA+Math.PI/2));
+        ctx.translate(-c.x,-c.y);
+      }
 
       // 1. Fond prairie & grands biomes organiques aux bordures courbes
       ctx.fillStyle='#6aa84f';
@@ -2153,7 +2171,7 @@ function aventure(){
 
       // HUD Mission + Indice de recherche
       panel(8,8,238,54);
-      txt((mis.ph?'🏁 Livre le colis':(mis.vip?'💎 Livraison VIP':'📦 Va chercher le colis'))+(wanted>0?'  '+'🚨'.repeat(wanted):''),16,26,13);
+      txt((mis.ph?'🏁 Livre le colis':(mis.vip?'💎 Livraison VIP':'📦 Va chercher le colis'))+(wanted>0?'  '+'🚨'.repeat(wanted):'')+(SV.camUp?'  🎥':''),16,26,13);
       const dist=Math.round(Math.hypot(c.x-tg.x,c.y-tg.y)/10);
       txt(dist+' m'+(mis.ph?'  ⏱ '+Math.ceil(mis.t/60)+' s':'  📸 '+doneRadars.size+'/'+W.radars.length),16,44,12,mis.ph&&mis.t<600?'#fca5a5':'#e5e7eb');
 
