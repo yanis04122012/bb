@@ -29,6 +29,8 @@ p{margin:4px 12px}
 #game{display:none;padding:10px;position:relative}
 canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:none}
 #c{width:min(94vw,calc(66vh*360/560),420px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+#c.big{width:min(100vw,calc(100vh*360/560));max-width:100vw;box-shadow:0 0 0 rgba(0,0,0,0)}
+#game.big{padding:4px}
 @media (hover:hover) and (pointer:fine){.pad{display:none}}
 button.btn{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;margin:6px;cursor:pointer;font-weight:600;transition:opacity .15s,transform .1s}
 button.btn:hover{opacity:.92}
@@ -248,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.25</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.26</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -270,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.25</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.26</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -374,6 +376,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#22c55e"><h3>v2.26 — 🖥️ Écran géant en Aventure</h3><ul>
+      <li>🖥️ <b>Le jeu prend maintenant TOUT l'écran</b> en mode Aventure : l'image remplit toute la hauteur !</li>
+      <li>🚗 Plus grand = tu vois beaucoup plus loin sur les routes</li>
+      <li>↩️ Les autres modes (Autoroute, Circuit, 3D) gardent leur taille habituelle</li>
+      <li>⛶ Astuce : le bouton « Plein écran » marche toujours pour cacher même la barre du navigateur</li>
+    </ul></div>
             <div class="majcard" style="border-color:#facc15"><h3>v2.25 — 💎 Qualité 4K : le jeu en ultra net !</h3><ul>
       <li>💎 <b>Rendu haute résolution</b> : le jeu se dessine maintenant jusqu'à 4× plus fin — plus aucun pixel flou !</li>
       <li>✨ Nouvelle qualité <b>« 💎 4K Ultra »</b> dans les paramètres (à la place de « Haute »)</li>
@@ -729,7 +737,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.25 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.26 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -3260,6 +3268,8 @@ function start(id){
   document.getElementById('menu').style.display='none';
   document.getElementById('game').style.display='block';
   document.getElementById('zoomBtn').style.display=id==='aventure'?'inline-block':'none';
+  document.getElementById('c').classList.toggle('big',id==='aventure');
+  document.getElementById('game').classList.toggle('big',id==='aventure');
   floatTxt=[];parts=[];skids=[];cv.onclick=null;
   cur=id==='auto'?autoroute():id==='circuit'?circuit():id==='3d'?mode3d():aventure();
   cancelAnimationFrame(raf);paused=false;document.getElementById('pz').textContent='⏸ Pause';
@@ -3268,6 +3278,7 @@ function start(id){
 }
 function stop(){
   cancelAnimationFrame(raf);engStop();checkAch();save();upd();
+  try{document.getElementById('c').classList.remove('big');document.getElementById('game').classList.remove('big')}catch(e){}
   SV.playSec=(SV.playSec||0)+(Date.now()-(sessT0||Date.now()))/1000;
   if(curMode==='aventure'&&cur){
     const A=SV.adv||{},dur=Date.now()-sessT0;
