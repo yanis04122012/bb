@@ -36,8 +36,30 @@ function verOf(html){
   return m?m[1]:'0';
 }
 function launch(html){
-  try{document.open();document.write(html);document.close();}catch(e){
-    document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
+  /* Méthode fiable : on remplace réellement <head> et <body> (le CSS et le
+     texte du lanceur disparaissent à coup sûr, même si document.write
+     ajoute au lieu de remplacer sur certains navigateurs), puis on
+     ré-exécute les <script> du jeu (innerHTML ne les exécute pas). */
+  try{
+    const hi=html.indexOf('<head'),he=html.indexOf('</head>');
+    const bi=html.indexOf('<body'),be=html.lastIndexOf('</body>');
+    let head=hi>=0&&he>hi?html.slice(html.indexOf('>',hi)+1,he):'';
+    let body=bi>=0&&be>bi?html.slice(html.indexOf('>',bi)+1,be):html;
+    const scripts=[];
+    body=body.replace(/<script[^>]*>([\s\S]*?)<\/script>/g,function(m,code){
+      scripts.push(code);return '';
+    });
+    document.head.innerHTML=head;
+    document.body.innerHTML=body;
+    scripts.forEach(code=>{
+      const s=document.createElement('script');
+      s.textContent=code;
+      document.body.appendChild(s);
+    });
+  }catch(e){
+    try{document.open();document.write(html);document.close();}catch(e2){
+      document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
+    }
   }
   try{const old=document.getElementById('l');if(old&&old.parentNode)old.parentNode.removeChild(old)}catch(e){}
   try{document.title='calcul.com'}catch(e){}
