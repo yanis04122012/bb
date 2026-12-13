@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.33</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.34</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.33</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.34</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -377,6 +377,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#22c55e"><h3>v2.34 — 🔧 VUE 3D AMÉLIORÉE : les bugs du décor réparés !</h3><ul>
+  <li>🛣️ <b>Plus de fissures dans les virages</b> : les morceaux de route se recouvrent maintenant — la chaussée est lisse partout !</li>
+  <li>🏁 <b>Plus de tache grise géante</b> quand tu traverses un carrefour de près : taille corrigée.</li>
+  <li>🚗 <b>La voiture reste collée à la route</b> à toute vitesse (plus de décollage en accélérant).</li>
+  <li>🌧️ Les flaques de pluie apparaissent maintenant en 3D + sol plus détaillé (32×8 zones).</li>
+  <li>🌄 Le décor lointain (villes, balise de mission) se voit de plus loin, et la ligne d'horizon est propre.</li>
+  <li>🛡️ Si un élément du décor bogue, la vue 3D continue quand même (plus de coupure complète).</li>
+</ul></div>
             <div class="majcard" style="border-color:#38bdf8"><h3>v2.33 — 🎥 VUE 3D DERRIÈRE LA VOITURE : l'Aventure passe en 3D !</h3><ul>
   <li>🎥 <b>Nouvelle caméra 3D</b> derrière ta voiture en Aventure : routes, coteaux et villes vus en profondeur, comme un vrai jeu de caisse !</li>
   <li>🌍 <b>Le monde en relief</b> : arbres, bâtiments, rochers, stations, radars et personnages en 3D, avec ombres et détails.</li>
@@ -791,7 +799,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.33 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.34 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2427,7 +2435,7 @@ function aventure(){
   function hexc(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
   function draw3D(){
     const da3=((c.a-a3+Math.PI*3)%(Math.PI*2))-Math.PI;a3+=da3*.09;
-    const cd3=110+Math.abs(c.v)*10,ch3=92;
+    const cd3=112,ch3=92;
     const cx3=c.x-Math.cos(a3)*cd3,cy3=c.y-Math.sin(a3)*cd3;
     const ca3=Math.cos(a3),sa3=Math.sin(a3);
     const F3=310,HY3=196,CX3=180,MAXZ3=2600;
@@ -2438,6 +2446,7 @@ function aventure(){
       return{x:CX3+lt*sc,y:HY3+(ch3-(h||0))*sc,s:sc,z:fw};
     }
     A3DP=(sx2,sy2)=>{const p=prj(sx2/zoom+cam.x,sy2/zoom+cam.y,0);return p?[p.x,p.y]:null};
+    if(!mis)return;
     const dark3=(1-Math.cos(2*Math.PI*clk/(60*240)))/2,al3=Math.min(.46,Math.max(0,dark3-.35)*.8),aln=al3/.46;
     const NCT=[11,16,38],horC=mixc([207,232,255],NCT,aln*.95),topC=mixc([74,163,232],NCT,aln*.95);
     const g3=ctx.createLinearGradient(0,0,0,HY3);
@@ -2446,26 +2455,28 @@ function aventure(){
     if(aln>.25){ctx.fillStyle='rgba(255,255,255,'+((aln-.25)*1.2)+')';for(let i=0;i<40;i++)ctx.fillRect((i*97+(i*7)%13)%360,(i*53)%150,1.6,1.6)}
     if(dark3<.55){const sph=dark3/.55,ssx=CX3-120+sph*240,ssy=60+Math.abs(sph-.5)*90;ctx.fillStyle='rgba(255,236,160,'+(0.9-aln*.7)+')';ctx.beginPath();ctx.arc(ssx,Math.min(HY3-30,ssy),14,0,7);ctx.fill()}
     else{ctx.fillStyle='rgba(226,232,240,.9)';ctx.beginPath();ctx.arc(250,60,11,0,7);ctx.fill()}
-    const colX=[0,60,120,180,240,300,360];
-    for(let i=0;i<26;i++){
+    ctx.fillStyle=rgbs(horC);ctx.fillRect(0,HY3,360,560-HY3);
+    const colX=[0,45,90,135,180,225,270,315,360];
+    for(let i=0;i<32;i++){
       const y1=HY3+2+i*(560-HY3-2)/26,y2=HY3+2+(i+1)*(560-HY3-2)/26;
       const zm=F3*ch3/((y1+y2)/2-HY3);
       const fog=Math.max(0,Math.min(1,(zm-1200)/(MAXZ3-1200)))*.85;
-      for(let cc=0;cc<6;cc++){
+      for(let cc=0;cc<8;cc++){
         const scx=(colX[cc]+colX[cc+1])/2,off=(scx-CX3)*zm/F3;
         const wx=cx3+ca3*zm-sa3*off,wy=cy3+sa3*zm+ca3*off;
         const bm=W.getBiome(wx,wy);let col=B3[bm]||B3.meadow;
         if(bm!=='sea'&&bm!=='beach'&&(W.inLake(wx,wy)||W.distToRiver(wx,wy)<52))col=[37,99,235];
         if(aln>0)col=mixc(col,NCT,aln*.9);
         if(fog>0)col=mixc(col,horC,fog);
-        ctx.fillStyle=rgbs(col);ctx.fillRect(colX[cc],y1,60.5,y2-y1+.5);
+        ctx.fillStyle=rgbs(col);ctx.fillRect(colX[cc],y1,45.5,y2-y1+.5);
       }
     }
     const asB=mixc([148,163,184],NCT,aln*1.8),asS=mixc([74,77,85],NCT,aln*1.8),asD=mixc([248,250,252],NCT,aln*1.8);
     const dB=mixc([120,53,15],NCT,aln*1.8),dS=mixc([161,98,7],NCT,aln*1.8);
     function roadQuad(x1,y1,x2,y2,w,col){
-      const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ox=-dy/l*w/2,oy=dx/l*w/2;
-      const qa=prj(x1+ox,y1+oy,0),qb=prj(x1-ox,y1-oy,0),qc=prj(x2+ox,y2+oy,0),qd=prj(x2-ox,y2-oy,0);
+      const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ox=-dy/l*w/2,oy=dx/l*w/2,e=w*.3,ux=dx/l*e,uy=dy/l*e;
+      const X1=x1-ux,Y1=y1-uy,X2=x2+ux,Y2=y2+uy;
+      const qa=prj(X1+ox,Y1+oy,0),qb=prj(X1-ox,Y1-oy,0),qc=prj(X2+ox,Y2+oy,0),qd=prj(X2-ox,Y2-oy,0);
       if(!qa||!qb||!qc||!qd)return;
       ctx.fillStyle=rgbs(col);ctx.beginPath();ctx.moveTo(qa.x,qa.y);ctx.lineTo(qb.x,qb.y);ctx.lineTo(qd.x,qd.y);ctx.lineTo(qc.x,qc.y);ctx.closePath();ctx.fill();
     }
@@ -2476,13 +2487,14 @@ function aventure(){
         if(Math.max(Math.abs(p1.x-cx3),Math.abs(p2.x-cx3),Math.abs(p1.y-cy3),Math.abs(p2.y-cy3))>MAXZ3+400)continue;
         if(pass===0)roadQuad(p1.x,p1.y,p2.x,p2.y,r.w+12,r.type==='dirt'?dB:asB);
         else if(pass===1)roadQuad(p1.x,p1.y,p2.x,p2.y,r.w,r.type==='dirt'?dS:asS);
-        else if(r.type==='asphalt'&&i%3===0)roadQuad(p1.x,p1.y,p2.x,p2.y,6,asD);
+        else if(r.type==='asphalt'&&i%3===0){const mx1=p1.x+(p2.x-p1.x)*.35,my1=p1.y+(p2.y-p1.y)*.35,mx2=p1.x+(p2.x-p1.x)*.65,my2=p1.y+(p2.y-p1.y)*.65;roadQuad(mx1,my1,mx2,my2,6,asD)}
       }
     });
-    W.junctions.forEach(j=>{const p=prj(j.x,j.y,0);if(!p||p.z>MAXZ3)return;ctx.fillStyle=rgbs(mixc(hexc(j.col),NCT,aln*1.8));ctx.beginPath();ctx.ellipse(p.x,p.y,j.r*p.s,j.r*p.s*Math.max(.18,Math.min(.55,260/p.z)),0,0,7);ctx.fill()});
-    W.pads.forEach(p=>{const q=prj(p.x,p.y,0);if(!q||q.z>MAXZ3)return;ctx.fillStyle='rgba(56,189,248,.4)';ctx.beginPath();ctx.ellipse(q.x,q.y,22*q.s,9*q.s,0,0,7);ctx.fill()});
+    W.junctions.forEach(j=>{const p=prj(j.x,j.y,0);if(!p||p.z>MAXZ3)return;const jr=Math.min(j.r*p.s,170);ctx.fillStyle=rgbs(mixc(hexc(j.col),NCT,aln*1.8));ctx.beginPath();ctx.ellipse(p.x,p.y,jr,jr*Math.max(.18,Math.min(.55,260/p.z)),0,0,7);ctx.fill()});
+    W.pads.forEach(p=>{const q=prj(p.x,p.y,0);if(!q||q.z>MAXZ3)return;const pr2=Math.min(22*q.s,150);ctx.fillStyle='rgba(56,189,248,.4)';ctx.beginPath();ctx.ellipse(q.x,q.y,pr2,pr2*.4,0,0,7);ctx.fill()});
+    puddles.forEach(p=>{const q=prj(p.x,p.y,0);if(!q||q.z>MAXZ3)return;const pr2=Math.min(p.r*q.s,140);ctx.fillStyle='rgba(125,211,252,'+(rainT>0?.35:.2)+')';ctx.beginPath();ctx.ellipse(q.x,q.y,pr2,pr2*.6,0,0,7);ctx.fill()});
     const its=[];
-    const add=(wx,wy,k,ref)=>{const p=prj(wx,wy,0);if(!p||p.z>1650)return;its.push({z:p.z,x:p.x,y:p.y,s:p.s,k:k,r:ref})};
+    const add=(wx,wy,k,ref)=>{const p=prj(wx,wy,0);if(!p||p.z>2200)return;its.push({z:p.z,x:p.x,y:p.y,s:p.s,k:k,r:ref})};
     W.trees.forEach(t=>add(t.x,t.y,'tree',t));
     W.rocks.forEach(t=>add(t.x,t.y,'rock',t));
     W.buildings.forEach(t=>add(t.x,t.y,'bld',t));
@@ -2500,9 +2512,9 @@ function aventure(){
       add(rx,ry3,'rex',1);
     }
     const tg3=mis.ph?mis.b:mis.a,tcol3=mis.ph?'#22c55e':(mis.vip?'#a855f7':'#facc15');
-    {const p=prj(tg3.x,tg3.y,0);if(p&&p.z<1650)its.push({z:p.z,x:p.x,y:p.y,s:p.s,k:'tg',r:tcol3})}
+    {const p=prj(tg3.x,tg3.y,0);if(p&&p.z<2200)its.push({z:p.z,x:p.x,y:p.y,s:p.s,k:'tg',r:tcol3})}
     its.sort((a,b)=>b.z-a.z);
-    its.forEach(it=>{
+    try{its.forEach(it=>{
       const x=it.x,y=it.y,sc=it.s;
       if(it.k==='tree'){
         const t=it.r,wpx=t.r*1.7*sc,hpx=t.r*(t.kind==='pine'?3.4:t.kind==='cactus'?2.2:2.7)*sc;
@@ -2580,7 +2592,7 @@ function aventure(){
         const es=24*sc;
         if(es>7){ctx.font=Math.round(es)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(mis.ph?'🏁':(mis.vip?'💎':'📦'),x,y-(70+Math.sin(tick/10)*6)*sc);ctx.textBaseline='alphabetic'}
       }
-    });
+    });}catch(e){}
     {
       const p3=prj(tg3.x,tg3.y,0);
       const on3=p3&&p3.x>12&&p3.x<348&&p3.y>HY3-6&&p3.y<548;
