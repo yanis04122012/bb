@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.38</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.39</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.38</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.39</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#fbbf24"><h3>v2.39 — 💡 PHARES RÉALISTES + FINI LES GROS PIXELS !</h3><ul>
+  <li>💡 <b>Fini l'ovale gris géant !</b> Les phares sont maintenant un vrai cône de lumière qui s'élargit devant la voiture et s'estompe en douceur.</li>
+  <li>🧱 <b>Le sol est 50% plus fin</b> (18 colonnes au lieu de 12) — l'escalier de pixels sur les côtés est réduit au maximum.</li>
+</ul></div>
             <div class="majcard" style="border-color:#2563eb"><h3>v2.38 — 🌊 FINI LE BLEU GÉANT EN ESCALIER !</h3><ul>
   <li>🌊 <b>La rivière est maintenant un beau ruban d'eau lisse</b> — plus jamais le gros bleu carré qui remplissait la moitié de l'écran !</li>
   <li>🌉 Les routes qui traversent l'eau font maintenant des <b>vrais ponts</b> (la route passe au-dessus du ruban).</li>
@@ -834,7 +838,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.38 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.39 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2527,18 +2531,18 @@ function aventure(){
     if(dark3<.55){const sph=dark3/.55,ssx=CX3-120+sph*240,ssy=60+Math.abs(sph-.5)*90;const gr2=ctx.createRadialGradient(ssx,ssy,2,ssx,ssy,46);gr2.addColorStop(0,'rgba(255,240,180,.95)');gr2.addColorStop(.35,'rgba(255,220,120,.4)');gr2.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=gr2;ctx.fillRect(ssx-46,ssy-46,92,92);ctx.fillStyle='rgba(255,236,160,'+(0.9-aln*.7)+')';ctx.beginPath();ctx.arc(ssx,Math.min(HY3-30,ssy),14,0,7);ctx.fill()}
     else{ctx.fillStyle='rgba(226,232,240,.9)';ctx.beginPath();ctx.arc(250,60,11,0,7);ctx.fill()}
     ctx.fillStyle=rgbs(horC);ctx.fillRect(0,HY3,360,560-HY3);
-    const colX=[0,30,60,90,120,150,180,210,240,270,300,330,360];
+    const NC3=18,cw3g=360/NC3;
     for(let i=0;i<32;i++){
       const y1=HY3+2+i*(560-HY3-2)/26,y2=HY3+2+(i+1)*(560-HY3-2)/26;
       const zm=F3*ch3/((y1+y2)/2-HY3);
       const fog=Math.max(0,Math.min(1,(zm-1200)/(MAXZ3-1200)))*.85;
-      for(let cc=0;cc<12;cc++){
-        const scx=(colX[cc]+colX[cc+1])/2,off=(scx-CX3)*zm/F3;
+      for(let cc=0;cc<NC3;cc++){
+        const scx=(cc+.5)*cw3g,off=(scx-CX3)*zm/F3;
         const wx=cx3+ca3*zm-sa3*off,wy=cy3+sa3*zm+ca3*off;
         const bm=W.getBiome(wx,wy);let col=B3[bm]||B3.meadow;
         if(aln>0)col=mixc(col,NCT,aln*.9);
         if(fog>0)col=mixc(col,horC,fog);
-        ctx.fillStyle=rgbs(col);ctx.fillRect(colX[cc],y1,30.5,y2-y1+.5);
+        ctx.fillStyle=rgbs(col);ctx.fillRect(cc*cw3g,y1,cw3g+.5,y2-y1+.5);
       }
     }
     const asB=mixc([148,163,184],NCT,aln*1.8),asS=mixc([74,77,85],NCT,aln*1.8),asD=mixc([248,250,252],NCT,aln*1.8);
@@ -2790,7 +2794,17 @@ function aventure(){
       if(brake){ctx.fillStyle='rgba(255,59,48,.25)';ctx.beginPath();ctx.ellipse(180-cw3*.3,y0-chh2*.1,cw3*.2,5,0,0,7);ctx.ellipse(180+cw3*.3,y0-chh2*.1,cw3*.2,5,0,0,7);ctx.fill()}
       if(K.Shift&&nitro>0){ctx.fillStyle=tick%4<2?'#f59e0b':'#38bdf8';ctx.beginPath();ctx.moveTo(180-cw3*.16,y0);ctx.lineTo(180-cw3*.08,y0+8+Math.random()*6);ctx.lineTo(180,y0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(180,y0);ctx.lineTo(180+cw3*.08,y0+8+Math.random()*6);ctx.lineTo(180+cw3*.16,y0);ctx.closePath();ctx.fill()}
       ctx.restore();
-      if(al3>0.1){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,244,200,'+(0.11*al3/.46)+')';ctx.beginPath();ctx.ellipse(180,y0-150,75,115,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+      if(al3>0.1){
+        const hla=al3/.46,hl1=y0-chh2*.9,hl2=hl1-200;
+        ctx.globalCompositeOperation='lighter';
+        const hg2=ctx.createLinearGradient(0,hl1,0,hl2);
+        hg2.addColorStop(0,'rgba(255,244,200,'+(0.20*hla)+')');
+        hg2.addColorStop(.55,'rgba(255,244,200,'+(0.09*hla)+')');
+        hg2.addColorStop(1,'rgba(255,244,200,0)');
+        ctx.fillStyle=hg2;
+        ctx.beginPath();ctx.moveTo(180-cw3*.42,hl1);ctx.lineTo(180+cw3*.42,hl1);ctx.lineTo(180+cw3*1.7,hl2);ctx.lineTo(180-cw3*1.7,hl2);ctx.closePath();ctx.fill();
+        ctx.globalCompositeOperation='source-over';
+      }
     }
   }
 
