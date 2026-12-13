@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.37</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.38</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.37</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.38</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#2563eb"><h3>v2.38 — 🌊 FINI LE BLEU GÉANT EN ESCALIER !</h3><ul>
+  <li>🌊 <b>La rivière est maintenant un beau ruban d'eau lisse</b> — plus jamais le gros bleu carré qui remplissait la moitié de l'écran !</li>
+  <li>🌉 Les routes qui traversent l'eau font maintenant des <b>vrais ponts</b> (la route passe au-dessus du ruban).</li>
+  <li>💧 L'eau ralentit ta voiture seulement SI tu roules vraiment dedans — les bords sont fidèles.</li>
+</ul></div>
             <div class="majcard" style="border-color:#06b6d4"><h3>v2.37 — 🏝️ STYLE MOTORFEST : plus aucun bug en vue 3D !</h3><ul>
   <li>🏠 <b>Plus rien ne disparaît quand tu passes près !</b> Les maisons, stations et décors sont maintenant découpés proprement au bord de l'écran (technique de vrai jeu 3D).</li>
   <li>🌳 Les arbres et bâtiments du bord de route ne clignotent plus quand tu les dépasses.</li>
@@ -829,7 +834,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.37 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.38 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2531,7 +2536,6 @@ function aventure(){
         const scx=(colX[cc]+colX[cc+1])/2,off=(scx-CX3)*zm/F3;
         const wx=cx3+ca3*zm-sa3*off,wy=cy3+sa3*zm+ca3*off;
         const bm=W.getBiome(wx,wy);let col=B3[bm]||B3.meadow;
-        if(bm!=='sea'&&bm!=='beach'&&W.distToRiver(wx,wy)<52)col=[37,99,235];
         if(aln>0)col=mixc(col,NCT,aln*.9);
         if(fog>0)col=mixc(col,horC,fog);
         ctx.fillStyle=rgbs(col);ctx.fillRect(colX[cc],y1,30.5,y2-y1+.5);
@@ -2616,6 +2620,12 @@ function aventure(){
         fillV([T[e],T[j],r2,r1],(e===0||e===2)?roofC:roofD);
       }
       return true;
+    }
+    {
+      const rivO=mixc([30,80,190],NCT,aln*.8),rivC=mixc([37,99,235],NCT,aln*.8);
+      const rp=W.riverPts;
+      for(let i=0;i<rp.length-1;i++)roadQuad(rp[i].x,rp[i].y,rp[i+1].x,rp[i+1].y,74,rivO);
+      for(let i=0;i<rp.length-1;i++)roadQuad(rp[i].x,rp[i].y,rp[i+1].x,rp[i+1].y,60,rivC);
     }
     for(let pass=0;pass<4;pass++)W.roads.forEach(r=>{
       const p=r.pts,n=p.length,lim=n-(r.closed?0:1);
@@ -2977,7 +2987,7 @@ function aventure(){
       // Calcul adhérence selon la surface organique sous les roues !
       const rd=W.distToRoad(c.x,c.y);
       const onRoad=rd.d<=0;
-      const inWater=!onRoad && (W.distToRiver(c.x,c.y)<52||c.y>8650);
+      const inWater=!onRoad && (W.distToRiver(c.x,c.y)<36||c.y>8650);
       const biome=W.getBiome(c.x,c.y);
       const isUfo=mine.st==='ufo';
       let fric=1;
