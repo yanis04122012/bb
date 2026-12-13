@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.41</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.42</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.41</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.42</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#34d399"><h3>v2.42 — 🚗 PLUS AUCUNE VOITURE DE TRAVERS EN 3D+ !</h3><ul>
+  <li>🔄 <b>Correction de rotation</b> : en 3D+, les voitures roulaient avec le côté en avant (90° de travers) — c'est réparé, tout le monde roule dans le bon sens !</li>
+</ul></div>
             <div class="majcard" style="border-color:#22d3ee"><h3>v2.41 — 🎥 CAMÉRA PARFAITE EN 3D+ !</h3><ul>
   <li>🎥 <b>Finie la voiture géante !</b> La caméra est reculée et haussée — tu vois maintenant la route et le décor, pas un mur rouge.</li>
   <li>🚗 <b>Voitures aux bonnes proportions</b> par rapport aux routes (comme un vrai jeu de course).</li>
@@ -851,7 +854,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.41 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.42 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -3067,7 +3070,7 @@ function aventure(){
     if(!GL3D.player){GL3D.player=glCar(pCol,d);GL3D.sc.add(GL3D.player)}
     const P=GL3D.player,pb=(K.ArrowLeft?-1:0)+(K.ArrowRight?1:0);
     P.position.set(c.x,Math.abs(Math.sin(tick/3))*(.2+Math.abs(c.v)*.02),c.y);
-    P.rotation.y=-c.a;P.rotation.z=pb*.05;
+    P.rotation.y=Math.PI/2-c.a;P.rotation.z=pb*.05;
     P.children[0].material.color.set(pCol);
     const brk=!!K.ArrowDown||(!K.ArrowUp&&c.v>2.5);
     P.userData.bm.color.set(brk?0xff3b30:0x8b1a1a);
@@ -3080,12 +3083,12 @@ function aventure(){
       let m=GL3D.npcM[i];
       if(!m){m=glCar(n.col,STY[n.st]||null);GL3D.sc.add(m);GL3D.npcM[i]=m}
       m.position.set(n.x-Math.sin(n.a)*n.laneOff,0,n.y+Math.cos(n.a)*n.laneOff);
-      m.rotation.y=-n.a;
+      m.rotation.y=Math.PI/2-n.a;
     });
     cops.forEach(function(cp,i){
       let m=GL3D.copM[i];
       if(!m){m=glCar(0x1d4ed8,null);GL3D.sc.add(m);GL3D.copM[i]=m}
-      m.position.set(cp.x,0,cp.y);m.rotation.y=-cp.a;
+      m.position.set(cp.x,0,cp.y);m.rotation.y=Math.PI/2-cp.a;
     });
     const tg=mis.ph?mis.b:mis.a,tcol=mis.ph?0x22c55e:(mis.vip?0xa855f7:0xfacc15);
     if(!GL3D.beacon){
