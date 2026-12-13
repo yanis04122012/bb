@@ -1,5 +1,5 @@
 /*
- * Serveur calcul.com v2.18 — comptes (pseudo ou mail), sauvegarde en ligne, classements mondiaux.
+ * Serveur calcul.com v2.19 — comptes (pseudo ou mail), sauvegarde en ligne, classements mondiaux.
  * Zéro dépendance : Node.js seul suffit.  Lancer :  node server.js
  * Port configurable :  PORT=3000 node server.js
  * Données stockées dans ./data/db.json (créé automatiquement).
@@ -46,6 +46,12 @@ function loadDb() {
     const raw = fs.readFileSync(DB_FILE, 'utf8');
     const parsed = JSON.parse(raw);
     db.users = parsed.users || {};
+    Object.keys(db.users).forEach(n => {
+      const u = db.users[n];
+      u.friends = Array.isArray(u.friends) ? u.friends : [];
+      u.reqIn = Array.isArray(u.reqIn) ? u.reqIn : [];
+      u.reqOut = Array.isArray(u.reqOut) ? u.reqOut : [];
+    });
     db.scores = parsed.scores || {};
     MODES.forEach(m => { if (!Array.isArray(db.scores[m])) db.scores[m] = []; });
   } catch (e) { /* première exécution : base vide */ }
@@ -196,7 +202,7 @@ const server = http.createServer(async (req, res) => {
       if (db.users[name]) return send(res, 409, { error: 'Ce pseudo est déjà pris' });
       const salt = newSalt();
       const sess = newSession();
-      db.users[name] = { pseudo: name, email, salt, hash: hashPin(b.pin, salt), token: sess.token, texp: sess.texp, save: null, updated: Date.now() };
+      db.users[name] = { pseudo: name, email, salt, hash: hashPin(b.pin, salt), token: sess.token, texp: sess.texp, save: null, updated: Date.now(), friends: [], reqIn: [], reqOut: [] };
       addScore('aventure', name, 0, null);
       saveDb();
       return send(res, 200, { ok: true, token: sess.token });
@@ -262,6 +268,83 @@ const server = http.createServer(async (req, res) => {
     if (route === '/api/logout' && req.method === 'POST') {
       const u = findUserByToken(bearerToken(req));
       if (u) { u.token = ''; u.texp = 0; saveDb(); }
+      return send(res, 200, { ok: true });
+    }
+
+    // ---------- Amis ----------
+    if (route === '/api/friends' && req.method === 'GET') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const info = n => { const f = db.users[n]; return { p: n, xp: f && f.save && typeof f.save.xp === 'number' ? f.save.xp : null }; };
+      return send(res, 200, { ok: true, friends: (u.friends || []).map(info), in: u.reqIn || [], out: u.reqOut || [] });
+    }
+
+    if (route === '/api/friends/request' && req.method === 'POST') {
+      if (!rateLimit('F' + ipOf(req), 20, 60000)) return send(res, 429, { error: 'Trop de demandes — attends un moment' });
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const b = await readBody(req);
+      const name = String(b.pseudo || '');
+      if (!validPseudo(name)) return send(res, 400, { error: 'Pseudo invalide' });
+      if (name === u.pseudo) return send(res, 400, { error: 'Tu ne peux pas t\u2019ajouter toi-même 😄' });
+      const t = db.users[name];
+      if (!t) return send(res, 404, { error: 'Joueur inconnu — vérifie le pseudo' });
+      t.friends = t.friends || []; t.reqIn = t.reqIn || []; t.reqOut = t.reqOut || [];
+      if (t.friends.includes(u.pseudo)) return send(res, 200, { ok: true, friends: true });
+      if (t.reqOut.includes(u.pseudo) && (u.reqIn || []).includes(name)) {
+        u.reqIn = u.reqIn.filter(x => x !== name);
+        t.reqOut = t.reqOut.filter(x => x !== u.pseudo);
+        if (!u.friends.includes(name)) u.friends.push(name);
+        if (!t.friends.includes(u.pseudo)) t.friends.push(u.pseudo);
+        saveDb();
+        return send(res, 200, { ok: true, friends: true });
+      }
+      if (!t.reqIn.includes(u.pseudo)) t.reqIn.push(u.pseudo);
+      u.reqOut = u.reqOut || [];
+      if (!u.reqOut.includes(name)) u.reqOut.push(name);
+      saveDb();
+      return send(res, 200, { ok: true, sent: true });
+    }
+
+    if (route === '/api/friends/accept' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const b = await readBody(req);
+      const name = String(b.pseudo || '');
+      u.reqIn = u.reqIn || [];
+      if (!u.reqIn.includes(name)) return send(res, 404, { error: 'Aucune demande de ce joueur' });
+      u.reqIn = u.reqIn.filter(x => x !== name);
+      const t = db.users[name];
+      if (!t) return send(res, 404, { error: 'Joueur inconnu' });
+      t.friends = t.friends || []; t.reqOut = t.reqOut || [];
+      if (!u.friends.includes(name)) u.friends.push(name);
+      if (!t.friends.includes(u.pseudo)) t.friends.push(u.pseudo);
+      t.reqOut = t.reqOut.filter(x => x !== u.pseudo);
+      saveDb();
+      return send(res, 200, { ok: true });
+    }
+
+    if (route === '/api/friends/refuse' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const b = await readBody(req);
+      const name = String(b.pseudo || '');
+      u.reqIn = (u.reqIn || []).filter(x => x !== name);
+      const t = db.users[name];
+      if (t) t.reqOut = (t.reqOut || []).filter(x => x !== u.pseudo);
+      saveDb();
+      return send(res, 200, { ok: true });
+    }
+
+    if (route === '/api/friends/remove' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const b = await readBody(req);
+      const name = String(b.pseudo || '');
+      u.friends = (u.friends || []).filter(x => x !== name);
+      const t = db.users[name];
+      if (t) t.friends = (t.friends || []).filter(x => x !== u.pseudo);
+      saveDb();
       return send(res, 200, { ok: true });
     }
 
