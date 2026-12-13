@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.40</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.41</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.40</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.41</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,11 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#22d3ee"><h3>v2.41 — 🎥 CAMÉRA PARFAITE EN 3D+ !</h3><ul>
+  <li>🎥 <b>Finie la voiture géante !</b> La caméra est reculée et haussée — tu vois maintenant la route et le décor, pas un mur rouge.</li>
+  <li>🚗 <b>Voitures aux bonnes proportions</b> par rapport aux routes (comme un vrai jeu de course).</li>
+  <li>📖 La ligne d'histoire ne se chevauche plus avec le panneau de mission.</li>
+</ul></div>
             <div class="majcard" style="border-color:#8b5cf6"><h3>v2.40 — ✨ 3D+ WEBGL : LE GRAND SAUT !</h3><ul>
   <li>🚀 <b>Nouveau moteur 3D réel (Three.js/WebGL)</b> — la techno des jeux 3D dans le navigateur, le plus proche d'Unreal possible sur ton Chromebook !</li>
   <li>🎥 Nouvelle vue <b>« ✨ 3D+ »</b> : touche B ou le bouton pour cycler 🗺️ Carte → 🎥 3D → ✨ 3D+</li>
@@ -846,7 +851,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.40 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.41 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2849,21 +2854,21 @@ function aventure(){
   }
   function glCar(col,d){
     const g=new THREE.Group();
-    const w=d?Math.max(20,d.w*1.5):40,L=d?Math.max(34,d.h*1.9):68;
-    const body=new THREE.Mesh(new THREE.BoxGeometry(w,15,L),new THREE.MeshLambertMaterial({color:col}));
-    body.position.y=13;g.add(body);
-    const cab=new THREE.Mesh(new THREE.BoxGeometry(w*.72,11,L*.45),new THREE.MeshLambertMaterial({color:0x1a2436}));
-    cab.position.set(0,23,-L*.05);g.add(cab);
-    const wg=new THREE.CylinderGeometry(6.5,6.5,6,10),wm=new THREE.MeshLambertMaterial({color:0x111318});
+    const w=d?Math.max(13,d.w*.92):26,L=d?Math.max(22,d.h*1.15):44;
+    const body=new THREE.Mesh(new THREE.BoxGeometry(w,10,L),new THREE.MeshLambertMaterial({color:col}));
+    body.position.y=9;g.add(body);
+    const cab=new THREE.Mesh(new THREE.BoxGeometry(w*.72,8,L*.42),new THREE.MeshLambertMaterial({color:0x1a2436}));
+    cab.position.set(0,15,-L*.05);g.add(cab);
+    const wg=new THREE.CylinderGeometry(4.2,4.2,4.5,10),wm=new THREE.MeshLambertMaterial({color:0x111318});
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s2){
       const wh=new THREE.Mesh(wg,wm);wh.rotation.z=Math.PI/2;
-      wh.position.set(s2[0]*(w/2),6.5,s2[1]*L*.32);g.add(wh);
+      wh.position.set(s2[0]*(w/2),4.2,s2[1]*L*.32);g.add(wh);
     });
     const lm=new THREE.MeshBasicMaterial({color:0xfff2b0});
-    [-1,1].forEach(function(s2){const l=new THREE.Mesh(new THREE.BoxGeometry(6,4,3),lm);l.position.set(s2[0]*w*.3,13,L/2);g.add(l)});
+    [-1,1].forEach(function(s2){const l=new THREE.Mesh(new THREE.BoxGeometry(5,3,2.5),lm);l.position.set(s2[0]*w*.3,9,L/2);g.add(l)});
     const bm2=new THREE.MeshBasicMaterial({color:0x8b1a1a});
-    [-1,1].forEach(function(s2){const bl=new THREE.Mesh(new THREE.BoxGeometry(6,4,3),bm2);bl.position.set(s2[0]*w*.3,13,-L/2);g.add(bl)});
-    const sh=new THREE.Mesh(new THREE.CircleGeometry(L*.42,14),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3}));
+    [-1,1].forEach(function(s2){const bl=new THREE.Mesh(new THREE.BoxGeometry(5,3,2.5),bm2);bl.position.set(s2[0]*w*.3,9,-L/2);g.add(bl)});
+    const sh=new THREE.Mesh(new THREE.CircleGeometry(L*.5,14),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28}));
     sh.rotation.x=-Math.PI/2;sh.position.y=.9;g.add(sh);
     g.userData={bm:bm2};
     return g;
@@ -3052,8 +3057,8 @@ function aventure(){
     const dark3=(1-Math.cos(2*Math.PI*clk/(60*240)))/2,n3=Math.min(.46,Math.max(0,dark3-.35)*.8)/.46;
     const daw=((c.a-GL3D.a3w+Math.PI*3)%(Math.PI*2))-Math.PI;GL3D.a3w+=daw*.09;
     const aw=GL3D.a3w;
-    GL3D.cam.position.set(c.x-Math.cos(aw)*112,92,c.y-Math.sin(aw)*112);
-    GL3D.cam.lookAt(c.x+Math.cos(aw)*140,0,c.y+Math.sin(aw)*140);
+    GL3D.cam.position.set(c.x-Math.cos(aw)*165,118,c.y-Math.sin(aw)*165);
+    GL3D.cam.lookAt(c.x+Math.cos(aw)*200,0,c.y+Math.sin(aw)*200);
     const sky=new THREE.Color(0x74b9f0).lerp(new THREE.Color(0x0b1026),n3);
     GL3D.sc.background=sky;GL3D.sc.fog.color.copy(sky);
     GL3D.hemi.intensity=.95*(1-n3*.8)+.12;
@@ -3686,7 +3691,7 @@ function aventure(){
       txt((mis.ph?'🏁 Livre le colis':(mis.vip?'💎 Livraison VIP':'📦 Va chercher le colis'))+(wanted>0?'  '+'🚨'.repeat(wanted):'')+(SV.camUp?'  🎥':''),16,26,13);
       const dist=Math.round(Math.hypot(c.x-tg.x,c.y-tg.y)/10);
       txt(dist+' m'+(mis.ph?'  ⏱ '+Math.ceil(mis.t/60)+' s':'  📸 '+doneRadars.size+'/'+W.radars.length),16,44,12,mis.ph&&mis.t<600?'#fca5a5':'#e5e7eb');
-      txt(storyHud(),16,62,11,'#93c5fd');
+      txt(storyHud(),16,78,11,'#93c5fd');
 
       // Mini-carte organique 96x96 + Brouillard de guerre + Points d'intérêt
       const msc=96/WSIZE;
