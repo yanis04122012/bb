@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.1</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.2</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.1</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.2</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#38bdf8"><h3>v3.2 — 🗺️ FINI LA 3D, PLACE À LA CARTE !</h3><ul>
+  <li>🗺️ <b>Vue 3D et 3D+ retirées</b> : plus de voitures de travers, plus de caméra folle — la vue carte (vue du dessus) est la seule, ultra stable !</li>
+  <li>🧹 <b>Corrections de bugs</b> : le bouton 🎥 et la touche B ont disparu, plus aucun repli WebGL ni erreur de caméra.</li>
+</ul></div>
             <div class="majcard" style="border-color:#eab308"><h3>v3.1 — ⭐ LES NIVEAUX SANS LIMITE !</h3><ul>
   <li>⭐ <b>Monte au-dessus du niveau 10</b> : badge Niv. X/10 jusqu'à 10, puis Niv. 11, 12, 13… vise toujours plus haut !</li>
   <li>🏆 La Légende demande toujours le niveau 10 — après, c'est du bonus infini !</li>
@@ -835,7 +839,6 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <button class="btn" onclick="cur&&cur.restart()">↻ Recommencer</button>
   <button class="btn sec" id="pz" onclick="togglePause()">⏸ Pause</button>
   <button class="btn sec" onclick="toggleFS()">⛶ Plein écran</button>
-  <button class="btn sec" id="cam3dBtn" style="display:none" onclick="toggleCam3d()">🎥 3D</button>
   <button class="btn sec" id="zoomBtn" style="display:none" onclick="cur&&cur.toggleZoom&&cur.toggleZoom()">🔍 Zoom</button>
   <div id="info"></div>
   <canvas id="c" width="360" height="560"></canvas>
@@ -867,14 +870,14 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.1 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.2 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
 })();
 const cv=document.getElementById('c'),info=document.getElementById('info');let ctx=cv.getContext('2d');
 const KEY='calcul_jeux_v3';
-let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,cam3d:1,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
+let SV={xp:0,best:{auto:0,circuit:0,lap:0,laps:{},r3d:0},sel:0,ach:{},stat:{},theme:'',cols:{},credits:2500,owned:[],sold:[],tune:{},rims:{},spoil:{},migSR:false,profil:{pseudo:'Pilote',avatar:'🏎️',body:'#e5484d',suit:'#1e293b',skin:'#f1c27d'},title:'',hist:[],shop:{},story:null,anim:1,acct:{srv:'',token:''},daily:'',music:0,lastPlay:0,camUp:0,cam3d:0,fav:[],km:{},plate:{},tint:{},stripes:{},exh:{},side:{},fin:{},colC:{},gq:1,fpsOn:0,vol:90};
 if(SV.acct&&SV.acct.srv&&!SV.acct.token&&SV.acct.rk){setTimeout(()=>{try{tryAutoRelogin()}catch(e){}},2500)}
 let RS=Math.max(2,Math.min(4,Math.round((window.devicePixelRatio||1)*2)));
 if((SV.gq|0)===0)RS=1;else if((SV.gq|0)===2)RS=4;
@@ -917,7 +920,7 @@ try{
     SV.music=r.music?1:0;
     SV.lastPlay=+r.lastPlay||0;
     SV.camUp=r.camUp?1:0;
-    if(r.cam3d!=null)SV.cam3d=r.cam3d?1:0;
+    SV.cam3d=0;
     SV.best.auto=+(r.best&&r.best.auto)||0;
     SV.best.lap=+(r.best&&r.best.lap)||0;
     SV.best.circuit=+(r.best&&r.best.circuit)||0;
@@ -1178,7 +1181,6 @@ addEventListener('keydown',e=>{
   if((e.key==='h'||e.key==='H')&&gameOpen()){e.preventDefault();if(!paused&&!e.repeat){snd('horn');inc('horn')}}
   if((e.key==='r'||e.key==='R')&&gameOpen()&&cur&&cur.restart&&!paused&&!e.repeat){e.preventDefault();cur.restart();toast('🔄 Partie relancée !')}
   if((e.key==='v'||e.key==='V')&&gameOpen()&&curMode==='aventure'&&!e.repeat){SV.camUp=SV.camUp?0:1;save();toast(SV.camUp?'🎥 Caméra voiture : la voiture reste droite !':'🎥 Caméra libre : le monde est fixe')}
-  if((e.key==='b'||e.key==='B')&&gameOpen()&&curMode==='aventure'&&!e.repeat){e.preventDefault();toggleCam3d()}
   if((e.key==='p'||e.key==='P'||e.key==='Escape')&&gameOpen())togglePause();
   if((e.key==='z'||e.key==='Z')&&gameOpen()&&cur&&cur.toggleZoom&&!e.repeat){
     // Ne pas déclencher zoom si on avance avec Z en mode ZQSD, utiliser C pour zoom ou bouton
@@ -4220,11 +4222,10 @@ applyAnim();
 
 let curMode=null,sessT0=0,sessDel0=0,sessSta0=0;
 function toggleCam3d(){
-  SV.cam3d=((SV.cam3d||0)+1)%3;save();
-  const b=document.getElementById('cam3dBtn');if(b)b.textContent=cam3dLabel();
-  toast(SV.cam3d===0?'🗺️ Vue carte (vue du dessus)':SV.cam3d===1?'🎥 Vue 3D derrière la voiture !':'✨ Vue 3D+ WebGL (ultra) !');
+  SV.cam3d=0;save();
+  toast('🗺️ La vue 3D a été retirée — la vue carte est plus stable !');
 }
-function cam3dLabel(){return SV.cam3d===0?'🗺️ Carte':SV.cam3d===1?'🎥 3D':'✨ 3D+'}
+function cam3dLabel(){return '🗺️ Carte'}
 function start(id){try{const g=document.getElementById('glcv');if(g)g.style.display='none'}catch(e){}
   curMode=id;sessT0=Date.now();SV.lastPlay=Date.now();
   const A=SV.adv||{};sessDel0=A.del||0;sessSta0=A.stars||0;
