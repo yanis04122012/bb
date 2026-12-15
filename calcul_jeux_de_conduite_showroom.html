@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v2.42</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.0</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v2.42</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.0</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#f97316"><h3>v3.0 — 🚦 LA GROSSE MISE À JOUR !</h3><ul>
+  <li>🚦 <b>Feux tricolores</b> : les voitures respectent le rouge aux carrefours (visibles en carte, 3D et 3D+) !</li>
+  <li>🏙️ <b>Néo-Vitesse</b> : une grande ville au sud-est avec sa boucle, ses avenues et ses tours.</li>
+  <li>🏭 <b>Zone industrielle</b> : des entrepôts géants, une nouvelle station ⛽ et un garage 🔧.</li>
+  <li>🚪 <b>2 raccourcis secrets</b> : des chemins en terre invisibles sur la mini-carte. À toi de les trouver !</li>
+  <li>🧠 <b>Difficulté adaptative</b> : la police et le trafic accélèrent quand tu livres bien, ralentissent quand tu galères.</li>
+</ul></div>
             <div class="majcard" style="border-color:#34d399"><h3>v2.42 — 🚗 PLUS AUCUNE VOITURE DE TRAVERS EN 3D+ !</h3><ul>
   <li>🔄 <b>Correction de rotation</b> : en 3D+, les voitures roulaient avec le côté en avant (90° de travers) — c'est réparé, tout le monde roule dans le bon sens !</li>
 </ul></div>
@@ -854,7 +861,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v2.42 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.0 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -2058,11 +2065,34 @@ function buildOrganicWorld(){
   ];
   const desertTrail=catmullRom(desertTrailCtrl,false,18);
 
+  // 🏙️ V3.0 — Grande ville Néo-Vitesse + zone industrielle + raccourcis secrets
+  const cityLoopCtrl=[
+    {x:6800,y:6000},{x:7600,y:5900},{x:8300,y:6100},{x:8500,y:6600},
+    {x:8300,y:7100},{x:7600,y:7250},{x:6900,y:7100},{x:6650,y:6550}
+  ];
+  const cityLoop=catmullRom(cityLoopCtrl,true,18);
+  const cityAvCtrl=[{x:8300,y:4100},{x:8050,y:5100},{x:7550,y:6600},{x:7200,y:7300}];
+  const cityAv=catmullRom(cityAvCtrl,false,20);
+  const cityAv2Ctrl=[{x:6650,y:6550},{x:7500,y:6600},{x:8900,y:6700}];
+  const cityAv2=catmullRom(cityAv2Ctrl,false,16);
+  const indusRdCtrl=[{x:6900,y:7100},{x:6400,y:7500},{x:5700,y:7800}];
+  const indusRd=catmullRom(indusRdCtrl,false,14);
+  const secret1Ctrl=[{x:4800,y:4500},{x:5300,y:3000},{x:5600,y:1500}];
+  const secret1=catmullRom(secret1Ctrl,false,14);
+  const secret2Ctrl=[{x:1900,y:7600},{x:3000,y:8100},{x:4100,y:8350}];
+  const secret2=catmullRom(secret2Ctrl,false,14);
+
   const roads=[
     {pts:mainLoop,closed:true,w:92,type:'asphalt'},
     {pts:roadCross1,closed:false,w:84,type:'asphalt'},
     {pts:roadCross2,closed:false,w:84,type:'asphalt'},
-    {pts:desertTrail,closed:false,w:68,type:'dirt'}
+    {pts:desertTrail,closed:false,w:68,type:'dirt'},
+    {pts:cityLoop,closed:true,w:76,type:'asphalt'},
+    {pts:cityAv,closed:false,w:72,type:'asphalt'},
+    {pts:cityAv2,closed:false,w:68,type:'asphalt'},
+    {pts:indusRd,closed:false,w:60,type:'asphalt'},
+    {pts:secret1,closed:false,w:44,type:'dirt',hidden:true},
+    {pts:secret2,closed:false,w:44,type:'dirt',hidden:true}
   ];
 
   // Carrefours détectés automatiquement : chaque croisement reçoit une plaque propre
@@ -2085,6 +2115,9 @@ function buildOrganicWorld(){
     }
   }
 
+  // 🚦 V3.0 — Feux tricolores : un feu à chaque carrefour, phases décalées
+  const lights=junctions.map((j,i)=>({x:j.x,y:j.y,ph:(i*97)%720}));
+
   // 3. Villages, bâtiments aux formes variées (ronds, octogonaux, L, manoirs), rochers, arbres
   const landmarks=[
     {name:'Bourg-Val',x:4800,y:4500,icon:'🏘️'},
@@ -2094,11 +2127,13 @@ function buildOrganicWorld(){
     {name:'Pic-Granit',x:1900,y:1900,icon:'⛰️'},
     {name:'Plage-Soleil',x:4200,y:8450,icon:'🏖️'}
   ];
+  landmarks.push({name:'Néo-Vitesse',x:7600,y:6500,icon:'🏙️'});
 
   // Fonction utilitaire distance à la route / rivière / lac
   function distToRoad(x,y){
     let best=1e9,type='asphalt';
     for(const r of roads){
+      if(r.hidden)continue;
       const p=r.pts,n=p.length;
       for(let i=0;i<n-1;i++){
         const d=distSeg(x,y,p[i].x,p[i].y,p[i+1].x,p[i+1].y)-r.w/2;
@@ -2109,6 +2144,7 @@ function buildOrganicWorld(){
         if(d<best){best=d;type=r.type}
       }
     }
+    if(typeof best!=='number'||!isFinite(best))best=1e9;
     return{d:best,type};
   }
 
@@ -2180,11 +2216,23 @@ function buildOrganicWorld(){
     }
   }
 
+  // 🏙️ V3.0 — Tours du centre-ville Néo-Vitesse & entrepôts de la zone industrielle
+  for(let i=0;i<8;i++){
+    const ang=i/8*6.283;
+    const tx=7600+Math.cos(ang)*430,ty=6500+Math.sin(ang)*390;
+    if(distToRoad(tx,ty).d>60)buildings.push({x:tx,y:ty,r:54+((i*37)%22),ang:ang,shape:['rect','hex'][i%2],col:['#64748b','#475569','#334155'][i%3]});
+  }
+  for(let i=0;i<12;i++){
+    const bx=5760+((i*163)%760),by=7430+((i*127)%520);
+    if(distToRoad(bx,by).d>60)buildings.push({x:bx,y:by,r:44+((i*29)%20),ang:(i%4)*1.5708,shape:'rect',col:['#94a3b8','#6b7280','#78716c'][i%3]});
+  }
+
   // Points de livraison sur les routes & lieux notables
   const pts=[];
   for(let i=0;i<mainLoop.length;i+=7)pts.push({...mainLoop[i]});
   for(let i=4;i<roadCross1.length-3;i+=6)pts.push({...roadCross1[i]});
   for(let i=4;i<roadCross2.length-3;i+=6)pts.push({...roadCross2[i]});
+  for(let i=2;i<cityLoop.length;i+=9)pts.push({...cityLoop[i]});
   landmarks.forEach(l=>pts.push({x:l.x,y:l.y}));
 
   // Étoiles disséminées dans les clairières, plages, oasis et sentiers
@@ -2211,6 +2259,7 @@ function buildOrganicWorld(){
     {x:1420,y:5480,type:'repair'},
     {x:8280,y:4120,type:'repair'}
   ];
+  stations.push({x:7420,y:6880,type:'fuel'},{x:6520,y:7620,type:'repair'});
 
   const radars=[
     {x:3600,y:1350,target:145},
@@ -2245,6 +2294,7 @@ function buildOrganicWorld(){
   riverPts.forEach((p,i)=>i===0?mb.moveTo(p.x*sc,p.y*sc):mb.lineTo(p.x*sc,p.y*sc));mb.stroke();
   // Routes
   roads.forEach(r=>{
+    if(r.hidden)return;
     mb.strokeStyle=r.type==='dirt'?'#9a6b3b':'#3f424a';mb.lineWidth=2.4;mb.beginPath();
     r.pts.forEach((p,i)=>i===0?mb.moveTo(p.x*sc,p.y*sc):mb.lineTo(p.x*sc,p.y*sc));
     if(r.closed)mb.closePath();mb.stroke();
@@ -2252,7 +2302,7 @@ function buildOrganicWorld(){
 
   return ORG_WORLD={
     lakes,riverPts,roads,landmarks,trees,rocks,buildings,pts,stars,stations,radars,pads,
-    distToRoad,inLake,distToRiver,getBiome,MMBase,junctions
+    distToRoad,inLake,distToRiver,getBiome,MMBase,junctions,lights
   };
 }
 
@@ -2663,6 +2713,7 @@ function aventure(){
       }
     });
     W.junctions.forEach(j=>{const p=prj(j.x,j.y,0);if(!p||p.z>MAXZ3||p.z<130)return;const jr=Math.min(j.r*p.s,170);ctx.fillStyle=rgbs(mixc(hexc(j.col),NCT,aln*1.8));ctx.beginPath();ctx.ellipse(p.x,p.y,jr,jr*Math.max(.18,Math.min(.55,260/p.z)),0,0,7);ctx.fill()});
+    W.lights.forEach(L=>{const p=prj(L.x,L.y,0);if(!p||p.z>MAXZ3||p.z<130)return;const s2=(tick+L.ph)%720;ctx.fillStyle='#334155';ctx.fillRect(p.x-2*p.s,p.y-46*p.s,4*p.s,46*p.s);ctx.fillStyle=s2>=480?'#ef4444':s2>=420?'#f59e0b':'#22c55e';ctx.beginPath();ctx.arc(p.x,p.y-48*p.s,Math.min(6*p.s,60),0,7);ctx.fill()});
     W.pads.forEach(p=>{const q=prj(p.x,p.y,0);if(!q||q.z>MAXZ3||q.z<130)return;const pr2=Math.min(22*q.s,150);ctx.fillStyle='rgba(56,189,248,.4)';ctx.beginPath();ctx.ellipse(q.x,q.y,pr2,pr2*.4,0,0,7);ctx.fill()});
     puddles.forEach(p=>{const q=prj(p.x,p.y,0);if(!q||q.z>MAXZ3||q.z<130)return;const pr2=Math.min(p.r*q.s,140);ctx.fillStyle='rgba(125,211,252,'+(rainT>0?.35:.2)+')';ctx.beginPath();ctx.ellipse(q.x,q.y,pr2,pr2*.6,0,0,7);ctx.fill()});
     const its=[];
@@ -3036,6 +3087,17 @@ function aventure(){
       const sp3=glSprite(t.icon+' '+t.name,84);sp3.position.y=58;g2.add(sp3);
       g2.position.set(t.x,0,t.y);SC.add(g2);
     });
+    // 🚦 V3.0 — Feux tricolores
+    GL3D.lights=[];
+    W.lights.forEach(function(L){
+      const g2=new THREE.Group();
+      const pol=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,44,6),new THREE.MeshLambertMaterial({color:0x334155}));
+      pol.position.y=22;g2.add(pol);
+      const lamp=new THREE.Mesh(new THREE.SphereGeometry(5,10,8),new THREE.MeshBasicMaterial({color:0x22c55e}));
+      lamp.position.y=47;g2.add(lamp);
+      g2.position.set(L.x+15,0,L.y+15);SC.add(g2);
+      GL3D.lights.push({ph:L.ph,lamp:lamp});
+    });
     // Personnages de l'histoire + Rex
     CITIES.forEach(function(ct){
       const gu=glGuy(ct.pc);gu.visible=false;SC.add(gu);ct._glg=gu;
@@ -3058,6 +3120,7 @@ function aventure(){
       GL3D.el.style.display='block';
     }
     const dark3=(1-Math.cos(2*Math.PI*clk/(60*240)))/2,n3=Math.min(.46,Math.max(0,dark3-.35)*.8)/.46;
+    if(GL3D.lights)for(let li=0;li<GL3D.lights.length;li++){const L2=GL3D.lights[li],s2=(tick+L2.ph)%720;L2.lamp.material.color.setHex(s2>=480?0xef4444:s2>=420?0xf59e0b:0x22c55e)}
     const daw=((c.a-GL3D.a3w+Math.PI*3)%(Math.PI*2))-Math.PI;GL3D.a3w+=daw*.09;
     const aw=GL3D.a3w;
     GL3D.cam.position.set(c.x-Math.cos(aw)*165,118,c.y-Math.sin(aw)*165);
@@ -3129,9 +3192,11 @@ function aventure(){
   }
 
   // Trafic IA qui suit véritablement les courbes des routes organiques !
+  // 🧠 V3.0 — Difficulté adaptative : le monde s'adapte à ton niveau
+  let diffA=1;
   const NPT=['berline','sport','van','taxi','camion','pickup','jeep','bus','police','ambulance','retro'];
   const npcs=[];
-  for(let n=0;n<34;n++){
+  for(let n=0;n<40;n++){
     const rIdx=n%W.roads.length;
     const road=W.roads[rIdx];
     const pIdx=Math.floor((n*13)%road.pts.length);
@@ -3153,6 +3218,13 @@ function aventure(){
 
   function stepNpc(n){
     if(n.wait>0){n.wait--;return}
+    for(let li=0;li<W.lights.length;li++){
+      const L=W.lights[li],dx=L.x-n.x,dy=L.y-n.y;
+      if(dx*dx+dy*dy>4900)continue;
+      if(((tick+L.ph)%720)<480)continue;
+      const dot=Math.cos(n.a)*dx+Math.sin(n.a)*dy;
+      if(dot>8&&dot<70){n.wait=40;return}
+    }
     const road=W.roads[n.rIdx],pts=road.pts,len=pts.length;
     const tgt=pts[n.pIdx];
     const dx=tgt.x-n.x,dy=tgt.y-n.y,d=Math.hypot(dx,dy);
@@ -3164,8 +3236,8 @@ function aventure(){
       const ta=Math.atan2(dy,dx);
       const da=Math.atan2(Math.sin(ta-n.a),Math.cos(ta-n.a));
       n.a+=da*0.14;
-      n.x+=Math.cos(n.a)*n.sp;
-      n.y+=Math.sin(n.a)*n.sp;
+      n.x+=Math.cos(n.a)*n.sp*diffA;
+      n.y+=Math.sin(n.a)*n.sp*diffA;
     }
   }
 
@@ -3189,7 +3261,7 @@ function aventure(){
       const targetA=Math.atan2(c.y-cp.y,c.x-cp.x)+(idx===0?0.08:-0.08);
       const da=Math.atan2(Math.sin(targetA-cp.a),Math.cos(targetA-cp.a));
       cp.a+=da*0.09;
-      const topCop=Math.min(5.4,3.9+wanted*0.45);
+      const topCop=Math.min(5.4,(3.9+wanted*0.45)*diffA);
       cp.v+=(topCop-cp.v)*0.08;
       cp.x+=Math.cos(cp.a)*cp.v;cp.y+=Math.sin(cp.a)*cp.v;
 
@@ -3251,6 +3323,7 @@ function aventure(){
 
   function respawn(msgTxt){
     c.x=4800;c.y=4500;c.a=0;c.v=0;fuel=100;hp=100;wanted=0;
+    diffA=Math.max(.7,diffA-.12);
     if(msgTxt)toast(msgTxt);
     newMission();
   }
@@ -3407,7 +3480,7 @@ function aventure(){
       if(mis.ph){mis.t--;if(mis.t<=0){toast('⏱ Trop tard ! Livraison manquée');snd('fail');newMission()}}
       if(Math.hypot(c.x-tg.x,c.y-tg.y)<48){
         if(!mis.ph){mis.ph=1;mis.t=mis.lim*60;snd('pick');toast((mis.vip?'💎 Livraison VIP':'📦 Colis')+' récupéré ! Livre-le à temps')}
-        else{del++;if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
+        else{del++;diffA=Math.min(1.35,diffA+.05);if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
       }
       if(tick%30===0){GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🎯 Objectif secondaire : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});storyCheck();storyVisit();updQhud()}
       if(tick%30===0){stMax('del',del);stMax('stars',nstar);stMax('expl',expPct)}
@@ -3491,12 +3564,19 @@ function aventure(){
 
       // 3. Routes organiques sinueuses & ponts par-dessus l'eau !
       const roadPath=r=>{ctx.beginPath();r.pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));if(r.closed)ctx.closePath()};
-      W.roads.forEach(r=>{roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#78350f':'#94a3b8';ctx.lineWidth=r.w+12;ctx.stroke()});
-      W.roads.forEach(r=>{roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#a16207':'#4a4d55';ctx.lineWidth=r.w;ctx.stroke()});
-      W.roads.forEach(r=>{if(r.type!=='asphalt')return;roadPath(r);ctx.strokeStyle='#f8fafc';ctx.lineWidth=3;ctx.setLineDash([24,28]);ctx.stroke();ctx.setLineDash([])});
+      W.roads.forEach(r=>{if(r.hidden)return;roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#78350f':'#94a3b8';ctx.lineWidth=r.w+12;ctx.stroke()});
+      W.roads.forEach(r=>{if(r.hidden)return;roadPath(r);ctx.strokeStyle=r.type==='dirt'?'#a16207':'#4a4d55';ctx.lineWidth=r.w;ctx.stroke()});
+      W.roads.forEach(r=>{if(r.hidden||r.type!=='asphalt')return;roadPath(r);ctx.strokeStyle='#f8fafc';ctx.lineWidth=3;ctx.setLineDash([24,28]);ctx.stroke();ctx.setLineDash([])});
       W.junctions.forEach(j=>{
         if(j.x<minX-80||j.x>maxX+80||j.y<minY-80||j.y>maxY+80)return;
         ctx.fillStyle=j.col;ctx.beginPath();ctx.arc(j.x,j.y,j.r,0,7);ctx.fill();
+      });
+      W.lights.forEach(L=>{
+        if(L.x<minX-100||L.x>maxX+100||L.y<minY-100||L.y>maxY+100)return;
+        const s2=(tick+L.ph)%720;
+        ctx.fillStyle='#334155';ctx.beginPath();ctx.arc(L.x,L.y,9,0,7);ctx.fill();
+        ctx.fillStyle=s2>=480?'#ef4444':s2>=420?'#f59e0b':'#22c55e';
+        ctx.beginPath();ctx.arc(L.x,L.y,6,0,7);ctx.fill();
       });
 
       // Traces de dérapage
