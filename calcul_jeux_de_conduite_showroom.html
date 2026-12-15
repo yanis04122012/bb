@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.2</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.3</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.2</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.3</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -359,6 +359,8 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Serveur</b><small>URL de ton serveur (voir README-SERVEUR.md)</small></span><input id="srvUrl" style="max-width:170px;font-size:.75rem" placeholder="http://localhost:3000"></div>
   <div class="setrow"><span><b>Code PIN</b><small>4 à 8 chiffres, protège ton compte</small></span><input id="acctPin" style="max-width:120px;font-size:.75rem" maxlength="8" placeholder="1234"></div>
   <div class="setrow"><span><b>📧 Adresse mail</b><small>Pour créer ton compte et te connecter avec ton mail</small></span><input id="acctMail" style="max-width:170px;font-size:.75rem" maxlength="80" placeholder="yanis@exemple.fr"></div>
+  <div class="setrow"><span><b>🔐 Double protection (2FA)</b><small id="tfaState">Connecte-toi pour gérer la 2FA</small></span><button class="btn sec" id="tfaBtn" style="display:none;font-size:.8rem">🔐 Activer</button></div>
+  <div class="setrow" id="tfaBox" style="display:none"><span><b>📱 Appli d'authentification</b><small id="tfaHelp">Recopie la clé dans Google Authenticator / Authy, puis entre le code à 6 chiffres</small><input id="tfaCode" style="max-width:110px;font-size:.75rem;margin-top:4px" maxlength="6" inputmode="numeric" placeholder="123456"></span><button class="btn sec" id="tfaConfirm" style="display:none;font-size:.8rem">✅ Confirmer</button></div>
   <p>
     <button class="btn sec" id="acctCreate" style="font-size:.8rem">✨ Créer le compte</button>
     <button class="btn sec" id="acctLogin" style="font-size:.8rem">🔑 Se connecter</button>
@@ -381,6 +383,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#a78bfa"><h3>v3.3 — 🔐 DOUBLE PROTECTION (2FA) !</h3><ul>
+  <li>🔐 <b>Authentification à 2 facteurs</b> : ajoute une clé dans Google Authenticator / Authy — même si quelqu'un trouve ton PIN, il ne peut pas entrer dans ton compte !</li>
+  <li>📱 Paramètres → compte : bouton « 🔐 Activer », recopie la clé, confirme avec le code à 6 chiffres. À chaque connexion, l'appli te donne le code magique.</li>
+</ul></div>
             <div class="majcard" style="border-color:#38bdf8"><h3>v3.2 — 🗺️ FINI LA 3D, PLACE À LA CARTE !</h3><ul>
   <li>🗺️ <b>Vue 3D et 3D+ retirées</b> : plus de voitures de travers, plus de caméra folle — la vue carte (vue du dessus) est la seule, ultra stable !</li>
   <li>🧹 <b>Corrections de bugs</b> : le bouton 🎥 et la touche B ont disparu, plus aucun repli WebGL ni erreur de caméra.</li>
@@ -870,7 +876,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.2 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.3 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -995,7 +1001,7 @@ function tryAutoRelogin(){
   let pin='';try{pin=atob(rk.k)}catch(e){relogging=false;return Promise.resolve(false)}
   const fin=r=>{relogging=false;return r};
   return api('/api/login',{method:'POST',body:{pseudo:(rk.em||rk.p),pin}})
-    .then(j=>{SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Reconnecté automatiquement');toast('🔑 Reconnecté automatiquement !');pushSave(true);return fin(true)})
+    .then(j=>{if(j.need2fa){setAcctState('🔐 Code 2FA requis — connecte-toi dans Paramètres');return fin(false)}SV.acct.token=j.token;save();snd('unlock');setAcctState('☁️ Reconnecté automatiquement');toast('🔑 Reconnecté automatiquement !');pushSave(true);return fin(true)})
     .catch(e=>{
       const probe=()=>api('/api/profile?pseudo='+encodeURIComponent(rk.p)).then(()=>true).catch(()=>false);
       return probe().then(exists=>{
@@ -1034,12 +1040,24 @@ function acctSettings(){
     if(!apiBase()){setAcctState('⚠️ Mets d\'abord l\'URL du serveur');return}
     const ident=((m&&m.value||'').trim())||SV.profil.pseudo;
     const em2=ident.indexOf('@')>=0?ident:((m&&m.value||'').trim());
+    const afterLogin=j=>{
+      SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin),em:em2};p.value='';if(m)m.value='';save();snd('unlock');
+      if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
+        localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
+      }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
+    };
     api('/api/login',{method:'POST',body:{pseudo:ident,pin}})
       .then(j=>{
-        SV.acct.token=j.token;SV.acct.rk={p:SV.profil.pseudo,k:btoa(pin),em:em2};p.value='';if(m)m.value='';save();snd('unlock');
-        if(j.save&&j.save.xp!=null&&j.save.xp>SV.xp&&confirm('Sauvegarde en ligne trouvée (XP '+j.save.xp+' contre '+SV.xp+').\nRemplacer ta progression locale par celle du serveur ?')){
-          localStorage.setItem(KEY,JSON.stringify(j.save));location.reload();
-        }else{toast('🔑 Connecté !');pushSave(true);renderSettings()}
+        if(j.need2fa){
+          setAcctState('🔐 2FA : entre le code de ton appli…');
+          const c2=prompt('🔐 Ton compte est protégé par la double authentification.\nEntre le code à 6 chiffres de ton appli :');
+          if(!c2){setAcctState('⚠️ Connexion annulée — code 2FA requis');return}
+          api('/api/2fa/login',{method:'POST',body:{ticket:j.ticket,code:c2}})
+            .then(j2=>{afterLogin(j2)})
+            .catch(e2=>{snd('fail');setAcctState('⚠️ '+e2.message)});
+          return;
+        }
+        afterLogin(j);
       })
       .catch(e=>{snd('fail');setAcctState(/Jeton expiré|Compte introuvable/i.test(e.message)?'⚠️ '+e.message+' (pseudo : '+SV.profil.pseudo+')':'⚠️ '+e.message)});
   };
@@ -1054,6 +1072,46 @@ function acctSettings(){
     SV.acct.token='';SV.acct.rk=null;save();setAcctState('Non connecté (jeton invalidé côté serveur)');snd('pick');toast('👋 Déconnecté');
     const p=document.getElementById('acctPin');if(p)p.value='';
   };
+  /* ---- 2FA : activation via appli d'authentification (TOTP) ---- */
+  const tfaState=document.getElementById('tfaState'),tfaBtn=document.getElementById('tfaBtn'),tfaBox=document.getElementById('tfaBox'),tfaCode=document.getElementById('tfaCode'),tfaConfirm=document.getElementById('tfaConfirm'),tfaHelp=document.getElementById('tfaHelp');
+  let tfaOn=false,tfaSetup=null;
+  function tfaUi(){
+    tfaBox.style.display=tfaSetup?'':'none';
+    tfaConfirm.style.display=tfaSetup?'inline-block':'none';
+    tfaBtn.style.display=acctOn()?'inline-block':'none';
+    tfaBtn.textContent=tfaOn?'🔓 Désactiver':'🔐 Activer';
+    tfaState.textContent=!acctOn()?'Connecte-toi pour gérer la 2FA':tfaSetup?'📱 Recopie la clé dans ton appli, puis entre le code':'🔐 Activée — ton compte est blindé !';
+    tfaHelp.textContent=tfaSetup?'Clé : '+tfaSetup.secret:'Recopie la clé dans Google Authenticator / Authy, puis entre le code à 6 chiffres';
+  }
+  function tfaStatus(){
+    tfaOn=false;tfaSetup=null;
+    if(!acctOn()){tfaUi();return}
+    api('/api/2fa/status',{headers:{Authorization:'Bearer '+SV.acct.token}}).then(j=>{tfaOn=!!(j&&j.on);tfaUi()}).catch(()=>tfaUi());
+  }
+  tfaBtn.onclick=()=>{
+    if(typeof fetch!=='function'){setAcctState('⚠️ Connexion en ligne non disponible ici');return}
+    const H={Authorization:'Bearer '+SV.acct.token};
+    if(tfaOn){
+      const c2=(tfaCode.value||'').trim();
+      if(!/^[0-9]{6}$/.test(c2)){tfaState.textContent='⚠️ Entre le code à 6 chiffres pour désactiver';return}
+      api('/api/2fa/disable',{method:'POST',headers:H,body:{code:c2}})
+        .then(()=>{tfaOn=false;tfaSetup=null;tfaCode.value='';tfaUi();snd('pick');toast('🔓 2FA désactivée')})
+        .catch(e=>{snd('fail');tfaState.textContent='⚠️ '+e.message});
+    }else{
+      api('/api/2fa/setup',{method:'POST',headers:H})
+        .then(j=>{tfaSetup=j;tfaCode.value='';tfaUi();snd('pick');toast('📱 Ajoute la clé dans ton appli, puis confirme le code')})
+        .catch(e=>{snd('fail');tfaState.textContent='⚠️ '+e.message});
+    }
+  };
+  tfaConfirm.onclick=()=>{
+    if(!tfaSetup)return;
+    const c2=(tfaCode.value||'').trim();
+    if(!/^[0-9]{6}$/.test(c2)){tfaState.textContent='⚠️ Code à 6 chiffres requis';return}
+    api('/api/2fa/enable',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{code:c2}})
+      .then(()=>{tfaOn=true;tfaSetup=null;tfaCode.value='';tfaUi();snd('unlock');toast('🔐 2FA activée — ton compte est blindé !')})
+      .catch(e=>{snd('fail');tfaState.textContent='⚠️ '+e.message});
+  };
+  tfaStatus();
   setAcctState(acctOn()?'Connecté à '+apiBase():'Non connecté');
   friendsRefresh();
 }

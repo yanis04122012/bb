@@ -1,5 +1,5 @@
 /*
- * Serveur calcul.com v2.19 — comptes (pseudo ou mail), sauvegarde en ligne, classements mondiaux.
+ * Serveur calcul.com v2.20 — comptes (pseudo ou mail), sauvegarde en ligne, classements, 2FA (TOTP).
  * Zéro dépendance : Node.js seul suffit.  Lancer :  node server.js
  * Port configurable :  PORT=3000 node server.js
  * Données stockées dans ./data/db.json (créé automatiquement).
@@ -108,6 +108,38 @@ function findUserByEmail(email) {
 }
 function validPseudo(p) { return typeof p === 'string' && /^[A-Za-z0-9_-]{3,16}$/.test(p); }
 function validPin(p) { return typeof p === 'string' && /^[0-9]{4,8}$/.test(p); }
+
+// ---------- 2FA : TOTP (RFC 6238) compatible Google Authenticator, zéro dépendance ----------
+const B32A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function b32e(buf) {
+  let bits = 0, val = 0, out = '';
+  for (const b of buf) { val = (val << 8) | b; bits += 8; while (bits >= 5) { out += B32A[(val >>> (bits - 5)) & 31]; bits -= 5; } }
+  if (bits > 0) out += B32A[(val << (5 - bits)) & 31];
+  return out;
+}
+function b32d(s) {
+  s = String(s || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, val = 0; const out = [];
+  for (const c of s) { const i = B32A.indexOf(c); if (i < 0) continue; val = (val << 5) | i; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } }
+  return Buffer.from(out);
+}
+function totpAt(secretBuf, counter) {
+  const buf = Buffer.alloc(8);
+  buf.writeUInt32BE(Math.floor(counter / 4294967296), 0);
+  buf.writeUInt32BE(counter >>> 0, 4);
+  const h = crypto.createHmac('sha1', secretBuf).update(buf).digest();
+  const off = h[h.length - 1] & 0xf;
+  const code = ((h[off] & 0x7f) << 24) | (h[off + 1] << 16) | (h[off + 2] << 8) | h[off + 3];
+  return String(code % 1000000).padStart(6, '0');
+}
+function totpVerify(sec, code) {
+  if (!sec || !/^[0-9]{6}$/.test(String(code || ''))) return false;
+  const key = b32d(sec), t = Math.floor(Date.now() / 30000);
+  for (let w = -1; w <= 1; w++) {
+    try { if (tokenEq(totpAt(key, t + w), String(code))) return true; } catch (e) {}
+  }
+  return false;
+}
 
 function publicUser(u) {
   return { pseudo: u.pseudo, updated: u.updated };
@@ -221,10 +253,67 @@ const server = http.createServer(async (req, res) => {
       }
       if (!ok) return send(res, 401, { error: 'Pseudo ou code PIN incorrect' });
       if (legacy) { const salt = newSalt(); u.salt = salt; u.hash = hashPin(b.pin, salt); delete u.pin; }
+      if (u.totp && u.totp.on) {
+        const t2 = newToken();
+        u.t2 = { t: t2, exp: Date.now() + 5 * 60000 };
+        saveDb();
+        return send(res, 200, { need2fa: true, ticket: t2 });
+      }
       const sess = newSession();
       u.token = sess.token; u.texp = sess.texp;
       saveDb();
       return send(res, 200, { ok: true, token: sess.token, save: u.save });
+    }
+
+    // ---------- Double authentification (2FA) ----------
+    if (route === '/api/2fa/login' && req.method === 'POST') {
+      if (!rateLimit('2L' + ipOf(req), 12, 5 * 60000)) return send(res, 429, { error: 'Trop de tentatives — attends quelques minutes' });
+      const b = await readBody(req);
+      for (const name of Object.keys(db.users)) {
+        const u = db.users[name];
+        if (u.t2 && u.t2.t && u.t2.exp > Date.now() && tokenEq(u.t2.t, String(b.ticket || ''))) {
+          delete u.t2;
+          if (!totpVerify(u.totp && u.totp.sec, b.code)) { saveDb(); return send(res, 401, { error: 'Code 2FA incorrect' }); }
+          const sess = newSession();
+          u.token = sess.token; u.texp = sess.texp; saveDb();
+          return send(res, 200, { ok: true, token: sess.token, save: u.save });
+        }
+      }
+      return send(res, 401, { error: 'Ticket 2FA inconnu ou expiré — reconnecte-toi' });
+    }
+    if (route === '/api/2fa/setup' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const sec = b32e(crypto.randomBytes(20));
+      u.totpPend = sec;
+      saveDb();
+      return send(res, 200, { ok: true, secret: sec, uri: 'otpauth://totp/calcul.com:' + encodeURIComponent(u.pseudo) + '?secret=' + sec + '&issuer=calcul.com&digits=6&period=30' });
+    }
+    if (route === '/api/2fa/enable' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      if (!u.totpPend) return send(res, 400, { error: 'Commence par générer ta clé 2FA' });
+      const b = await readBody(req);
+      if (!totpVerify(u.totpPend, b.code)) return send(res, 401, { error: 'Code incorrect — vérifie ton appli et réessaie' });
+      u.totp = { sec: u.totpPend, on: true };
+      delete u.totpPend;
+      saveDb();
+      return send(res, 200, { ok: true });
+    }
+    if (route === '/api/2fa/disable' && req.method === 'POST') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      const b = await readBody(req);
+      if (!(u.totp && u.totp.on)) return send(res, 400, { error: 'La 2FA est déjà désactivée' });
+      if (!totpVerify(u.totp.sec, b.code)) return send(res, 401, { error: 'Code incorrect — réessaie' });
+      delete u.totp;
+      saveDb();
+      return send(res, 200, { ok: true });
+    }
+    if (route === '/api/2fa/status' && req.method === 'GET') {
+      const u = findUserByToken(bearerToken(req));
+      if (!u) return send(res, 401, { error: 'Non connecté' });
+      return send(res, 200, { ok: true, on: !!(u.totp && u.totp.on) });
     }
 
     // ---------- Sauvegarde ----------
