@@ -387,6 +387,8 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <li>🏭 <b>Zone industrielle</b> : des entrepôts géants, une nouvelle station ⛽ et un garage 🔧.</li>
   <li>🚪 <b>2 raccourcis secrets</b> : des chemins en terre invisibles sur la mini-carte. À toi de les trouver !</li>
   <li>🧠 <b>Difficulté adaptative</b> : la police et le trafic accélèrent quand tu livres bien, ralentissent quand tu galères.</li>
+  <li>📦 <b>Caisses mystère limitées</b> : 5 ouvertures par jour maximum (toutes caisses confondues).</li>
+  <li>⭐ <b>10 niveaux</b> : le badge ⭐ en haut à droite affiche Niv. X/10, et la Légende demande maintenant le niveau 10 !</li>
 </ul></div>
             <div class="majcard" style="border-color:#34d399"><h3>v2.42 — 🚗 PLUS AUCUNE VOITURE DE TRAVERS EN 3D+ !</h3><ul>
   <li>🔄 <b>Correction de rotation</b> : en 3D+, les voitures roulaient avec le côté en avant (90° de travers) — c'est réparé, tout le monde roule dans le bon sens !</li>
@@ -697,7 +699,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="finbox">
     <div style="font-size:3rem">🏆</div>
     <h2 style="margin:4px 0">TU AS FINI CALCUL.COM !</h2>
-    <p style="opacity:.9;font-size:.9rem">Tu es devenu une <b>Légende de calcul.com</b> : 15 succès, niveau 8 et 10 véhicules !<br>Titre <b>« Légende Vivante »</b> débloqué + <b>3 000 💰</b> de prime !</p>
+    <p style="opacity:.9;font-size:.9rem">Tu es devenu une <b>Légende de calcul.com</b> : 15 succès, niveau 10 et 10 véhicules !<br>Titre <b>« Légende Vivante »</b> débloqué + <b>3 000 💰</b> de prime !</p>
     <p id="finStats" style="font-size:.85rem;opacity:.9"></p>
     <p style="font-size:.75rem;opacity:.7">Le jeu continue : reste des véhicules, des succès et des records à chercher !</p>
     <button class="btn" onclick="document.getElementById('finale').style.display='none'">Continuer à jouer !</button>
@@ -1361,11 +1363,16 @@ function recoverErr(m){
 }
 window.addEventListener('error',e=>recoverErr(e&&e.message));
 window.addEventListener('unhandledrejection',e=>recoverErr(e&&e.reason&&e.reason.message));
+function lvlOf(){return Math.min(10,Math.floor((SV.xp||0)/150)+1)}
+function crateCount(){const d=new Date().toDateString();if(!SV.shop.crate||SV.shop.crate.d!==d){SV.shop.crate={d,n:0}}return SV.shop.crate.n||0}
+function crateLeft(){return Math.max(0,5-crateCount())}
+function useCrate(){if(crateLeft()<=0){toast('🚫 Limite atteinte : 5 caisses par jour ! Reviens demain 🎁');snd('fail');return false}return true}
+function spendCrate(){SV.shop.crate={d:new Date().toDateString(),n:crateCount()+1};save()}
 function gain(n){
   const o=SV.xp;SV.xp+=n;SV.credits=(SV.credits||0)+Math.max(1,Math.round(n*3));
   PICKS.forEach(p=>{if(!p.ach&&!p.reqStat&&p.at>o&&p.at<=SV.xp){toast('🎉 Nouveau véhicule débloqué : '+p.n+' !');snd('unlock')}});
-  const l0=Math.floor(o/150),l1=Math.floor(SV.xp/150);
-  if(l1>l0){toast('🎉 Niveau '+(l1+1)+' atteint ! Continue comme ça !');snd('win')}
+  const l0=Math.min(10,Math.floor(o/150)),l1=Math.min(10,Math.floor(SV.xp/150));
+  if(l1>l0){toast('🎉 Niveau '+(l1+1)+'/10 atteint ! Continue comme ça !');snd('win')}
   syncOwned();
 }
 
@@ -2316,7 +2323,7 @@ const CINES={
         {ico:'🏎️',t:"Mais un rival rôde...",d:"Rex « l'Éclair » domine la région depuis des années. Tout le monde le salue. Pour l'instant..."}],
  rex:[{ico:'🏎️',t:"REX « L'ÉCLAIR »",d:"« Alors c'est toi, le nouveau ? Tu livres des colis... moi je gagne des courses ! On ne joue pas dans la même cour. »"},
       {ico:'😎',t:"Rex te nargue",d:"« Rejoins-moi au Pic-Granit si tu oses. En attendant... reste sur ta route, petit. »"}],
- duel:()=>{const st=SV.story||{},lv=Math.floor((SV.xp||0)/150)+1,rv=Math.max(1,Math.min(lv,st.ch||1));
+ duel:()=>{const st=SV.story||{},lv=lvlOf(),rv=Math.max(1,Math.min(lv,st.ch||1));
    return[{ico:'🏔️',t:'Le duel final',d:'Rex (niveau '+rv+', contre ton niveau '+lv+') te défie au sommet ! « Premier à réussir une livraison VIP : le patron. Prêt ? »'}]},
  fin:[{ico:'🏁',t:'TU AS GAGNÉ !',d:'Rex est battu ! Toute la région acclame ton nom : tu es la nouvelle LÉGENDE DE LA ROUTE !'},
       {ico:'👑',t:"Rex s'incline",d:"« Bien joué... t'es le meilleur, point final. La route est à toi maintenant. »"},
@@ -3815,7 +3822,7 @@ function renderHeader(){
   set('hAv',p.avatar);set('hPseudo',p.pseudo);set('hPseudo2',p.pseudo);
   set('hTitle',SV.title||'Nouveau pilote');
   set('hCred',(SV.credits||0).toLocaleString('fr-FR'));
-  set('hLvl',Math.floor((SV.xp||0)/150)+1);
+  set('hLvl',lvlOf()+'/10');
   try{const hn=document.getElementById('hNet');if(hn){const on=acctOn();hn.style.display=on?'':'none';if(on)hn.title='Connecté à '+apiBase()}}catch(e){}
 }
 function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
@@ -3837,8 +3844,8 @@ updDailyBtn();
 
 function checkFin(){
   if(SV.finished)return;
-  const lvl=Math.floor((SV.xp||0)/150)+1;
-  if(achCount()<15||lvl<8||(SV.owned||[]).length<10)return;
+  const lvl=lvlOf();
+  if(achCount()<15||lvl<10||(SV.owned||[]).length<10)return;
   SV.finished=1;SV.title='legende';
   SV.shop.titles=SV.shop.titles||[];if(!SV.shop.titles.includes('legende'))SV.shop.titles.push('legende');
   SV.credits=(SV.credits||0)+3000;
@@ -3848,7 +3855,7 @@ function fmtPlay(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>
 function showFin(){
   const o=document.getElementById('finale');if(!o)return;
   const st2=document.getElementById('finStats');
-  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+Math.floor((SV.xp||0)/150)+1+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
+  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+lvlOf()+'/10 • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
   o.style.display='flex';snd('win');renderHeader();
 }
 
@@ -3911,15 +3918,17 @@ function renderShop(){
   SHOP_TITLES.forEach(t=>item('👑',t.n,'Titre prestige unique. Prix : '+t.price+' 💰.',t.price,SV.shop.titles.includes(t.id),()=>{
     if(!pay(t.price))return;SV.shop.titles.push(t.id);SV.title=t.id;save();renderShop();renderHeader();snd('win');toast('👑 Titre « '+t.n+' » acheté et équipé !');
   },'✓ Acquis — clique'));
-  section('🎁 Caisses mystère (3 niveaux)','Plus la caisse est chère, plus le jackpot est gros !');
+  section('🎁 Caisses mystère (3 niveaux — 5 par jour)','Plus la caisse est chère, plus le jackpot est gros ! Il te reste '+crateLeft()+' ouverture'+(crateLeft()>1?'s':'')+' aujourd\'hui.');
   item('📦','Caisse Bronze','Récompense aléatoire : crédits (x0,5 à x2,5) ou XP.',400,false,()=>{
-    if(!pay(400))return;const r=Math.random();
+    if(!useCrate())return;
+    if(!pay(400))return;spendCrate();const r=Math.random();
     if(r<.6){const amt=Math.round(200+Math.random()*800);SV.credits+=amt;toast('📦 La caisse contient '+amt+' 💰 !');snd(amt>=600?'win':'coin')}
     else{const amt=Math.round(50+Math.random()*150);SV.xp+=amt;syncOwned();toast('📦 La caisse contient '+amt+' XP !');snd('unlock')}
     save();renderShop();upd();
   },'Ouvrir');
   item('🥈','Caisse Argent','Meilleurs lots : crédits (x1 à x4), grosse XP, ou une peinture premium !',900,false,()=>{
-    if(!pay(900))return;const r=Math.random();
+    if(!useCrate())return;
+    if(!pay(900))return;spendCrate();const r=Math.random();
     if(r<.5){const amt=Math.round(900+Math.random()*2700);SV.credits+=amt;toast('🥈 La caisse contient '+amt+' 💰 !');snd(amt>=1800?'win':'coin')}
     else if(r<.8){const amt=Math.round(150+Math.random()*450);SV.xp+=amt;syncOwned();toast('🥈 La caisse contient '+amt+' XP !');snd('unlock')}
     else{const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
@@ -3929,7 +3938,8 @@ function renderShop(){
     save();renderShop();upd();
   },'Ouvrir');
   item('👑','Caisse Or','LA grosse loterie : jackpot jusqu\'à 10 000 💰, peinture rare garantie ou trésor d\'XP !',2000,false,()=>{
-    if(!pay(2000))return;const r=Math.random();
+    if(!useCrate())return;
+    if(!pay(2000))return;spendCrate();const r=Math.random();
     if(r<.35){const amt=Math.round(2000+Math.random()*8000);SV.credits+=amt;toast('👑 JACKPOT ! '+amt+' 💰 !');snd('win')}
     else if(r<.6){const left=PREMIUM_COLS.filter(c=>!SV.shop.cols.includes(c.id));
       if(left.length){const c=left[Math.floor(Math.random()*left.length)];SV.shop.cols.push(c.id);toast('👑 Peinture rare '+c.n+' débloquée !');snd('win')}
@@ -4008,7 +4018,7 @@ function renderStats(){
     ['📣',st('horn'),'Klaxons'],['🛣️',best.auto,'Record Autoroute (pts)'],
     ['⏱️',SV.best.lap?SV.best.lap.toFixed(2)+' s':'—','Meilleur tour (Ovale)'],
     ['🚗',isOwned(mine)?mine.n:'—','Véhicule actuel'],['🏅',achCount()+'/'+ACH.length,'Succès'],
-    ['⭐','Niv. '+(Math.floor((SV.xp||0)/150)+1),'Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
+    ['⭐','Niv. '+lvlOf()+'/10','Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
   ];
   rows.forEach(r=>{const d=document.createElement('div');d.className='scard';d.innerHTML='<div class="v">'+r[1]+'</div><div class="l">'+r[2]+'</div>';g.appendChild(d)});
 }
@@ -4042,7 +4052,7 @@ function renderLb(){
     if(!acctOn()){box.innerHTML='<p style="opacity:.6">☁️ Connecte-toi dans Paramètres pour chercher des joueurs !</p>';return}
     box.innerHTML='<p style="opacity:.6">🔎 Recherche…</p>';
     api('/api/profile?pseudo='+encodeURIComponent(name)).then(j=>{
-      const p=j.p||{},lvl=Math.floor((p.xp||0)/150)+1;
+      const p=j.p||{},lvl=Math.min(10,Math.floor((p.xp||0)/150)+1);
       const laps=Object.keys(p.laps||{}).map(k=>k+': '+(+p.laps[k]).toFixed(2)+' s').join(' • ');
       const d=new Date(p.updated||0);
       box.innerHTML='<div class="lbrow" style="background:rgba(128,128,128,.1);border-radius:10px;padding:8px 6px">'+
