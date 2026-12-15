@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.3</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.4</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.3</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.4</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -287,11 +287,12 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   </div>
   <div class="tab" id="t-jeux"><h2>Choisis ton jeu</h2>
   <p style="text-align:center;margin:0 0 10px"><button class="btn" id="dailyBtn">🎁 Bonus quotidien</button></p>
+  <div id="dqBox" style="max-width:560px;margin:0 auto 14px"></div>
   <div class="menu">
     <button class="card" onclick="start('auto')"><span>🚗</span><b>Autoroute</b>Esquive le trafic, frôle les voitures et attrape les bonus.<small>Mode endurance • combo & turbo</small></button>
     <button class="card" onclick="openTrackModal()"><span>🏎️</span><b>Circuit</b>4 tracés variés avec boost et adversaires redoutables.<small>Course 3 tours • records par circuit</small></button>
     <button class="card" onclick="start('aventure')"><span>🌍</span><b>Aventure</b>Monde ouvert organique immense : routes sinueuses, ponts, plages, désert, forêt.<small>Livraisons • radars • police • stations</small><small id="avPct"></small></button>
-    <button class="card" onclick="start('3d')"><span>🧪</span><b>Test 3D</b>Mode expérimental : route en relief avec virages, collines et trafic à doubler.<small>Béta • essai de la future 3D</small></button>
+    <button class="card" onclick="start('3d')"><span>🧪</span><b>Mode Rétro</b>Route en relief avec virages, collines, pièces à ramasser et trafic à doubler.<small>L'ancien banc d'essai, gardé pour le fun</small></button>
   </div></div>
   <div class="tab" id="t-garage" style="display:none"><h2>Ton garage (<span id="vcount"></span>)</h2>
   <p id="xp"></p>
@@ -349,6 +350,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="setrow"><span><b>Volume</b><small>Intensité des sons du jeu</small></span><input type="range" id="setVol" min="0" max="100" style="max-width:130px"></div>
   <div class="setrow"><span><b>Qualité graphique</b><small>Rendu jusqu'en 4K ultra net (Éco si le jeu rame)</small></span><button class="btn sec" id="setGq">✨</button></div>
   <div class="setrow"><span><b>Compteur FPS</b><small>Afficher les images/seconde pendant le jeu</small></span><button class="btn sec" id="setFps">📐</button></div>
+  <div class="setrow"><span><b>Difficulté</b><small>S'applique à l'Aventure et à l'Autoroute (🔥 Hardcore : Autoroute 1 vie, score ×2)</small></span><button class="btn sec" id="setDiff">🙂 Normal</button></div>
   <h2 style="font-size:.9rem;opacity:.7">Compte en ligne</h2>
   <p class="srvhelp">☁️ <b>Se connecter en 3 étapes :</b><br>
   <b>1.</b> L'URL du serveur est déjà remplie (<code id="srvHelpUrl">https://bb-tfha.onrender.com</code>)<br>
@@ -383,6 +385,13 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#22d3ee"><h3>v3.4 — 🎯 DÉFIS QUOTIDIENS, DIFFICULTÉ & ANTI-TRICHE !</h3><ul>
+  <li>🎯 <b>3 défis par jour</b> au menu : frôlements, livraisons sans dégât, victoires, turbos… avec des 💰 à récupérer !</li>
+  <li>🎚️ <b>Difficulté réglable</b> dans Paramètres : Facile 🟢, Normal 🙂, Difficile 🔴 et 🔥 HARDCORE (Autoroute : 1 vie, score ×2) !</li>
+  <li>⭐ <b>Niveaux infinis récompensés</b> : +2 000 💰 tous les 5 niveaux au-dessus du niveau 10.</li>
+  <li>🛡️ <b>Anti-triche serveur</b> : scores impossibles refusés + limite de 120 envois/heure.</li>
+  <li>📳 Vibrations aux chocs sur mobile, 🏆 +200 XP bonus de record en Autoroute, 🧹 « Test 3D » renommé « Mode Rétro ».</li>
+</ul></div>
             <div class="majcard" style="border-color:#a78bfa"><h3>v3.3 — 🔐 DOUBLE PROTECTION (2FA) !</h3><ul>
   <li>🔐 <b>Authentification à 2 facteurs</b> : ajoute une clé dans Google Authenticator / Authy — même si quelqu'un trouve ton PIN, il ne peut pas entrer dans ton compte !</li>
   <li>📱 Paramètres → compte : bouton « 🔐 Activer », recopie la clé, confirme avec le code à 6 chiffres. À chaque connexion, l'appli te donne le code magique.</li>
@@ -876,7 +885,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.3 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.4 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1149,6 +1158,7 @@ function friendRefuse(p){api('/api/friends/refuse',{method:'POST',headers:{Autho
 function friendRemove(p){if(!confirm('Retirer '+p+' de tes amis ?'))return;api('/api/friends/remove',{method:'POST',headers:{Authorization:'Bearer '+SV.acct.token},body:{pseudo:p}}).then(()=>{snd('pick');toast('👋 '+p+' retiré de tes amis');friendsRefresh()}).catch(e=>frState('⚠️ '+e.message))}
 document.getElementById('frAddBtn').onclick=friendAdd;
 document.getElementById('frAdd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();friendAdd()}});
+function vib(ms){try{if(navigator&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function st(k){return SV.stat[k]||0}
 function inc(k,n){SV.stat[k]=(SV.stat[k]||0)+(n||1)}
 function stMax(k,v){if(v>(SV.stat[k]||0))SV.stat[k]=v}
@@ -1437,6 +1447,7 @@ function gain(n){
   PICKS.forEach(p=>{if(!p.ach&&!p.reqStat&&p.at>o&&p.at<=SV.xp){toast('🎉 Nouveau véhicule débloqué : '+p.n+' !');snd('unlock')}});
   const l0=Math.floor(o/150),l1=Math.floor(SV.xp/150);
   if(l1>l0){toast('🎉 Niveau '+(l1+1)+(l1<10?'/10':'')+' atteint ! Continue comme ça !');snd('win')}
+  if(l1>l0&&l1>10&&(l1-10)%5===0){SV.credits=(SV.credits||0)+2000;toast('⭐ Récompense du niveau '+l1+' : +2 000 💰 !');snd('coin')}
   syncOwned();
 }
 
@@ -3264,7 +3275,7 @@ function aventure(){
 
   // Trafic IA qui suit véritablement les courbes des routes organiques !
   // 🧠 V3.0 — Difficulté adaptative : le monde s'adapte à ton niveau
-  let diffA=1;
+  let diffA=SV.diff==='easy'?.8:(SV.diff==='hard'||SV.diff==='hardcore')?1.2:1;
   const NPT=['berline','sport','van','taxi','camion','pickup','jeep','bus','police','ambulance','retro'];
   const npcs=[];
   for(let n=0;n<40;n++){
@@ -3341,7 +3352,7 @@ function aventure(){
         c.x+=(c.x-cp.x)*k*0.6;c.y+=(c.y-cp.y)*k*0.6;
         cp.v*=0.5;
         if(cool<=0){
-          cool=35;shk=10;hp=Math.max(0,hp-12);
+          cool=35;shk=10;hp=Math.max(0,hp-Math.round(12*(SV.diff==='easy'?.6:(SV.diff==='hard'||SV.diff==='hardcore')?1.5:1)));vib(90);
           spark((c.x-cam.x)*zoom,(c.y-cam.y)*zoom,12,false,['#ef4444','#3b82f6','#fff']);
           snd('hit');addFloat((c.x-cam.x)*zoom,(c.y-cam.y)*zoom-18,'🚨 PERCUTÉ PAR LA POLICE !','#ef4444');
         }
@@ -3384,7 +3395,7 @@ function aventure(){
       const sp=Math.abs(c.v);
       if(sp>2&&cool<=0){
         cool=25;shk=Math.min(14,sp*2.5);
-        const dmg=Math.max(3,Math.round((sp*4.2)/Math.sqrt(mine.lives)));
+        const dmg=Math.max(3,Math.round((sp*4.2)*(SV.diff==='easy'?.6:(SV.diff==='hard'||SV.diff==='hardcore')?1.5:1)/Math.sqrt(mine.lives)));vib(70);
         hp=Math.max(0,hp-dmg);
         spark((c.x-cam.x)*zoom,(c.y-cam.y)*zoom,10,false);snd('hit');
       }
@@ -3551,7 +3562,7 @@ function aventure(){
       if(mis.ph){mis.t--;if(mis.t<=0){toast('⏱ Trop tard ! Livraison manquée');snd('fail');newMission()}}
       if(Math.hypot(c.x-tg.x,c.y-tg.y)<48){
         if(!mis.ph){mis.ph=1;mis.t=mis.lim*60;snd('pick');toast((mis.vip?'💎 Livraison VIP':'📦 Colis')+' récupéré ! Livre-le à temps')}
-        else{del++;diffA=Math.min(1.35,diffA+.05);if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
+        else{del++;diffA=Math.min(1.35,diffA+.05);if(mis.vip){story.vip=(story.vip||0)+1}gain(mis.xp);if(hp>=70)inc('cleanDel');toast('🏁 Livraison réussie ! +'+mis.xp+' XP');snd('win');newMission()}
       }
       if(tick%30===0){GOALS.forEach((g,i)=>{if(!goals[i]&&g.ok()){goals[i]=1;gain(g.xp);toast('🎯 Objectif secondaire : '+g.t+' (+'+g.xp+' XP)');snd('unlock')}});storyCheck();storyVisit();updQhud()}
       if(tick%30===0){stMax('del',del);stMax('stars',nstar);stMax('expl',expPct)}
@@ -3897,6 +3908,7 @@ function updDailyBtn(){
   const b=document.getElementById('dailyBtn');if(!b)return;
   if(dailyAvail()){b.disabled=false;b.textContent='🎁 Bonus quotidien !'}
   else{b.disabled=true;b.textContent='🎁 Bonus déjà récupéré — reviens demain !'}
+  try{renderDailyQuests()}catch(e){}
 }
 document.getElementById('dailyBtn').onclick=()=>{
   if(!dailyAvail())return;
@@ -3905,6 +3917,52 @@ document.getElementById('dailyBtn').onclick=()=>{
   save();snd('coin');toast('🎁 Bonus quotidien : +'+amt+' 💰 !');renderHeader();updDailyBtn();
 };
 updDailyBtn();
+
+/* ---- Missions quotidiennes : 3 défis par jour, récompenses en 💰 ---- */
+const DQ_POOL=[
+  {id:'near',t:'Frôle 5 voitures en Autoroute',n:5,rw:300},
+  {id:'del',t:'Réussis 3 livraisons en Aventure',n:3,rw:400},
+  {id:'runs',t:'Fais 3 parties (tous modes)',n:3,rw:250},
+  {id:'wins',t:'Gagne 1 course de circuit',n:1,rw:450},
+  {id:'coins',t:'Ramasse 20 pièces (Mode Rétro)',n:20,rw:300},
+  {id:'dist',t:'Parcours 3 km (tous modes)',n:3000,rw:350},
+  {id:'boost',t:'Utilise 10 turbos',n:10,rw:250},
+  {id:'horn',t:'Klaxonne 5 fois 📯',n:5,rw:150},
+  {id:'cleanDel',t:'Réussis une livraison sans gros dégât',n:1,rw:500}
+];
+function dqSeed(){const d=new Date();const s2=d.getFullYear()*372+d.getMonth()*31+d.getDate();let h=0;for(let i=0;i<8;i++)h=(h*31+((s2>>i)%97))%997;return h}
+function dqToday(){
+  const d=new Date().toDateString();
+  if(!SV.dq||SV.dq.d!==d){
+    const h=dqSeed(),picks=[],used={};let i=0;
+    while(picks.length<3&&i<80){const idx=(h+i*211)%DQ_POOL.length;i++;if(!used[idx]){used[idx]=1;picks.push(idx)}}
+    SV.dq={d:d,picks:picks,base:{},claimed:{}};
+    DQ_POOL.forEach(q=>{SV.dq.base[q.id]=st(q.id)});
+    save();
+  }
+  if(!SV.dq.claimed)SV.dq.claimed={};
+  return SV.dq;
+}
+function dqProg(q){return Math.max(0,st(q.id)-((SV.dq.base||{})[q.id]||0))}
+function renderDailyQuests(){
+  const box=document.getElementById('dqBox');if(!box)return;
+  const dq=dqToday();
+  let h='<div style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;max-width:560px;margin:0 auto"><b>🎯 Défis du jour</b><small style="display:block;opacity:.6;margin-bottom:6px">De nouveaux défis chaque jour !</small>';
+  dq.picks.forEach(idx=>{
+    const q=DQ_POOL[idx],p=Math.min(q.n,dqProg(q)),done=p>=q.n,cl=dq.claimed[q.id];
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0"><span style="flex:1;text-align:left">'+(cl?'✅':done?'🎉':'⬜')+' '+q.t+' <small style="opacity:.6">('+p+'/'+q.n+')</small></span>';
+    h+=cl?'<small style="opacity:.5">💰 '+q.rw+'</small>':done?'<button class="btn" style="font-size:.72rem;padding:3px 10px" onclick="dqClaim('+idx+')">💰 '+q.rw+'</button>':'<small style="opacity:.4">💰 '+q.rw+'</small>';
+    h+='</div>';
+  });
+  box.innerHTML=h+'</div>';
+}
+function dqClaim(idx){
+  const dq=dqToday(),q=DQ_POOL[idx];
+  if(dq.claimed[q.id]||dqProg(q)<q.n)return;
+  dq.claimed[q.id]=1;SV.credits=(SV.credits||0)+q.rw;
+  save();snd('coin');toast('🎯 Défi réussi : +'+q.rw+' 💰 !');renderHeader();renderDailyQuests();
+}
+renderDailyQuests();
 
 function checkFin(){
   if(SV.finished)return;
@@ -4185,6 +4243,7 @@ function renderSettings(){
   const sv2=document.getElementById('setVol');if(sv2)sv2.value=SV.vol==null?90:SV.vol;
   document.getElementById('setGq').textContent=SV.gq===0?'🪫 Éco':SV.gq===2?'💎 4K Ultra':'✨ Normale';
   document.getElementById('setFps').textContent=SV.fpsOn?'📐 Affiché':'🚫 Caché';
+  document.getElementById('setDiff').textContent=SV.diff==='easy'?'🟢 Facile':SV.diff==='hard'?'🔴 Difficile':SV.diff==='hardcore'?'🔥 HARDCORE ×2':'🙂 Normal';
   const lp=document.getElementById('lastPlay');
   if(lp)lp.textContent='Dernière partie : '+(SV.lastPlay?new Date(SV.lastPlay).toLocaleDateString()+' à '+new Date(SV.lastPlay).toLocaleTimeString():'jamais joué — lance ton premier jeu !');
   acctSettings();
@@ -4218,6 +4277,11 @@ document.getElementById('setGq').onclick=()=>{
   toast(SV.gq===0?'🪫 Qualité Éco — plus fluide':SV.gq===2?'💎 Qualité 4K Ultra — ultra net !':'✨ Qualité Normale — haute définition');
 };
 document.getElementById('setFps').onclick=()=>{SV.fpsOn=SV.fpsOn?0:1;save();renderSettings();snd('pick')};
+document.getElementById('setDiff').onclick=()=>{
+  SV.diff=SV.diff==='easy'?'normal':SV.diff==='normal'?'hard':SV.diff==='hard'?'hardcore':'easy';
+  save();renderSettings();snd('pick');
+  toast('🎚️ Difficulté : '+(SV.diff==='easy'?'Facile 🟢':SV.diff==='hard'?'Difficile 🔴':SV.diff==='hardcore'?'HARDCORE 🔥 (1 vie, score ×2)':'Normale 🙂'));
+};
 function applyAnim(){document.body.classList.toggle('noanim',!SV.anim)}
 
 /* ---- Musique du menu ---- */
@@ -4560,8 +4624,9 @@ function mode3d(){
 /* ===== MODE 1 : AUTOROUTE ===== */
 function autoroute(){
   let px=180,score=0,over=false,t=0,off=0,en=[],pups=[],s=3.5,lives=1,inv=0,crashT=0,spin=0,cd=180,wo=0,xpRun=0,cruise=3.5,lvl=1,startBest=best.auto,newRec=false,nitro=100,shield=0,combo=0;
+  const HCF=SV.diff==='hardcore'?2:1;
   function reset(){
-    px=180;score=0;over=false;t=0;en=[];pups=[];s=3.5;cruise=3.5;lvl=1;lives=mine.lives;inv=0;crashT=0;spin=0;cd=180;xpRun=0;startBest=best.auto;newRec=false;parts=[];floatTxt=[];skids=[];shk=0;flash=0;nitro=100;shield=0;combo=0;engStart();
+    px=180;score=0;over=false;t=0;en=[];pups=[];s=3.5;cruise=3.5;lvl=1;lives=SV.diff==='hardcore'?1:Math.max(1,mine.lives+(SV.diff==='easy'?1:SV.diff==='hard'?-1:0));inv=0;crashT=0;spin=0;cd=180;xpRun=0;startBest=best.auto;newRec=false;parts=[];floatTxt=[];skids=[];shk=0;flash=0;nitro=100;shield=0;combo=0;engStart();
   }
   reset();
   cv.onclick=()=>{if(over&&crashT>40)reset()};
@@ -4624,7 +4689,7 @@ function autoroute(){
           if(shield>0){
             shield=0;inv=45;e.kx=e.x>=px?5:-5;shk=10;spark(hx,hy,22,false,['#a855f7','#fff']);snd('hit');addFloat(px,470,'🛡️ BOUCLIER BRISÉ','#c084fc');
           }else if(lives>1){lives--;inv=90;e.kx=e.x>=px?4:-4;shk=14;spark(hx,hy,20,false);snd('hit')}
-          else{over=true;crashT=0;e.kx=e.x>=px?3:-3;shk=26;flash=8;spark(hx,hy,55,true);newRec=Math.floor(score)>startBest;inc('crash');inc('runs');stMax('score',Math.floor(score));stMax('lvl',lvl);best.auto=Math.max(best.auto,Math.floor(score));addHist('auto',{score:Math.floor(score),rec:newRec});save();snd('crash');engStop();checkAch()}
+          else{over=true;crashT=0;e.kx=e.x>=px?3:-3;shk=26;flash=8;spark(hx,hy,55,true);vib(150);const fs2=Math.floor(score*HCF);newRec=fs2>startBest;inc('crash');inc('runs');stMax('score',fs2);stMax('lvl',lvl);best.auto=Math.max(best.auto,fs2);addHist('auto',{score:fs2,rec:newRec});if(newRec){gain(200);toast('🏆 Nouveau record : +200 XP bonus !')}save();snd('crash');engStop();checkAch()}
         }
       }
      }
@@ -4669,11 +4734,11 @@ function autoroute(){
     if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash/12+')';ctx.fillRect(0,0,360,560);flash--}
     ctx.restore();
     if(cd>0){ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(0,230,360,100);ctx.fillStyle='#fff';ctx.font='bold 64px system-ui';ctx.textAlign='center';ctx.fillText(String(Math.ceil(cd/60)),180,300)}
-    info.textContent='❤'.repeat(lives)+'  Niv '+lvl+'  •  Score : '+Math.floor(score)+'  •  '+Math.round(s*35)+' km/h  •  Record : '+best.auto;
+    info.textContent='❤'.repeat(lives)+'  Niv '+lvl+'  •  Score : '+Math.floor(score*HCF)+(HCF>1?' 🔥':'')+'  •  '+Math.round(s*35)+' km/h  •  Record : '+best.auto;
     if(over&&crashT>40){
       ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(30,170,300,230);
       ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 30px system-ui';ctx.fillText('Accident !',180,215);
-      ctx.font='18px system-ui';ctx.fillText('Score : '+Math.floor(score),180,255);
+      ctx.font='18px system-ui';ctx.fillText('Score : '+Math.floor(score*HCF)+(HCF>1?' 🔥':''),180,255);
       ctx.fillText(newRec?'🏆 Nouveau record !':'Record : '+best.auto,180,285);
       ctx.fillText('+'+Math.floor(xpRun)+' XP',180,315);
       ctx.font='14px system-ui';ctx.fillStyle='#ccc';ctx.fillText('Touche l’écran ou Entrée pour rejouer',180,360);

@@ -171,8 +171,11 @@ function publicProfile(u) {
   };
 }
 
+const SCORE_LIMITS = { auto: 5000000, circuit: 5000000, lap: 5000000, aventure: 5000000 };
 function addScore(mode, pseudo, value, meta) {
-  if (!MODES.includes(mode) || typeof value !== 'number' || !isFinite(value)) return null;
+  if (!MODES.includes(mode) || typeof value !== 'number' || !isFinite(value) || value < 0) return null;
+  if (value > (SCORE_LIMITS[mode] != null ? SCORE_LIMITS[mode] : 5000000)) return null;
+  if (!rateLimit('S' + pseudo, 120, 3600000)) return null;
   const list = db.scores[mode];
   list.push({ pseudo, value: Math.round(value), meta: meta || null, t: Date.now() });
   list.sort((a, b) => b.value - a.value);
