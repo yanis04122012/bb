@@ -250,7 +250,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.0</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.1</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -272,7 +272,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.0</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.1</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -381,6 +381,10 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
+            <div class="majcard" style="border-color:#eab308"><h3>v3.1 — ⭐ LES NIVEAUX SANS LIMITE !</h3><ul>
+  <li>⭐ <b>Monte au-dessus du niveau 10</b> : badge Niv. X/10 jusqu'à 10, puis Niv. 11, 12, 13… vise toujours plus haut !</li>
+  <li>🏆 La Légende demande toujours le niveau 10 — après, c'est du bonus infini !</li>
+</ul></div>
             <div class="majcard" style="border-color:#f97316"><h3>v3.0 — 🚦 LA GROSSE MISE À JOUR !</h3><ul>
   <li>🚦 <b>Feux tricolores</b> : les voitures respectent le rouge aux carrefours (visibles en carte, 3D et 3D+) !</li>
   <li>🏙️ <b>Néo-Vitesse</b> : une grande ville au sud-est avec sa boucle, ses avenues et ses tours.</li>
@@ -388,7 +392,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
   <li>🚪 <b>2 raccourcis secrets</b> : des chemins en terre invisibles sur la mini-carte. À toi de les trouver !</li>
   <li>🧠 <b>Difficulté adaptative</b> : la police et le trafic accélèrent quand tu livres bien, ralentissent quand tu galères.</li>
   <li>📦 <b>Caisses mystère limitées</b> : 5 ouvertures par jour maximum (toutes caisses confondues).</li>
-  <li>⭐ <b>10 niveaux</b> : le badge ⭐ en haut à droite affiche Niv. X/10, et la Légende demande maintenant le niveau 10 !</li>
+  <li>⭐ <b>Niveaux sans limite</b> : badge ⭐ Niv. X/10 jusqu'au niveau 10, puis Niv. 11, 12, 13… La Légende demande le niveau 10 !</li>
 </ul></div>
             <div class="majcard" style="border-color:#34d399"><h3>v2.42 — 🚗 PLUS AUCUNE VOITURE DE TRAVERS EN 3D+ !</h3><ul>
   <li>🔄 <b>Correction de rotation</b> : en 3D+, les voitures roulaient avec le côté en avant (90° de travers) — c'est réparé, tout le monde roule dans le bon sens !</li>
@@ -863,7 +867,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.0 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.1 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1363,7 +1367,7 @@ function recoverErr(m){
 }
 window.addEventListener('error',e=>recoverErr(e&&e.message));
 window.addEventListener('unhandledrejection',e=>recoverErr(e&&e.reason&&e.reason.message));
-function lvlOf(){return Math.min(10,Math.floor((SV.xp||0)/150)+1)}
+function lvlOf(){return Math.floor((SV.xp||0)/150)+1}
 function crateCount(){const d=new Date().toDateString();if(!SV.shop.crate||SV.shop.crate.d!==d){SV.shop.crate={d,n:0}}return SV.shop.crate.n||0}
 function crateLeft(){return Math.max(0,5-crateCount())}
 function useCrate(){if(crateLeft()<=0){toast('🚫 Limite atteinte : 5 caisses par jour ! Reviens demain 🎁');snd('fail');return false}return true}
@@ -1371,8 +1375,8 @@ function spendCrate(){SV.shop.crate={d:new Date().toDateString(),n:crateCount()+
 function gain(n){
   const o=SV.xp;SV.xp+=n;SV.credits=(SV.credits||0)+Math.max(1,Math.round(n*3));
   PICKS.forEach(p=>{if(!p.ach&&!p.reqStat&&p.at>o&&p.at<=SV.xp){toast('🎉 Nouveau véhicule débloqué : '+p.n+' !');snd('unlock')}});
-  const l0=Math.min(10,Math.floor(o/150)),l1=Math.min(10,Math.floor(SV.xp/150));
-  if(l1>l0){toast('🎉 Niveau '+(l1+1)+'/10 atteint ! Continue comme ça !');snd('win')}
+  const l0=Math.floor(o/150),l1=Math.floor(SV.xp/150);
+  if(l1>l0){toast('🎉 Niveau '+(l1+1)+(l1<10?'/10':'')+' atteint ! Continue comme ça !');snd('win')}
   syncOwned();
 }
 
@@ -3822,7 +3826,7 @@ function renderHeader(){
   set('hAv',p.avatar);set('hPseudo',p.pseudo);set('hPseudo2',p.pseudo);
   set('hTitle',SV.title||'Nouveau pilote');
   set('hCred',(SV.credits||0).toLocaleString('fr-FR'));
-  set('hLvl',lvlOf()+'/10');
+  const hl=lvlOf();set('hLvl',hl<=10?hl+'/10':String(hl));
   try{const hn=document.getElementById('hNet');if(hn){const on=acctOn();hn.style.display=on?'':'none';if(on)hn.title='Connecté à '+apiBase()}}catch(e){}
 }
 function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
@@ -3855,7 +3859,7 @@ function fmtPlay(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>
 function showFin(){
   const o=document.getElementById('finale');if(!o)return;
   const st2=document.getElementById('finStats');
-  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+lvlOf()+'/10 • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
+  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+(lvlOf()<=10?lvlOf()+'/10':lvlOf())+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
   o.style.display='flex';snd('win');renderHeader();
 }
 
@@ -4018,7 +4022,7 @@ function renderStats(){
     ['📣',st('horn'),'Klaxons'],['🛣️',best.auto,'Record Autoroute (pts)'],
     ['⏱️',SV.best.lap?SV.best.lap.toFixed(2)+' s':'—','Meilleur tour (Ovale)'],
     ['🚗',isOwned(mine)?mine.n:'—','Véhicule actuel'],['🏅',achCount()+'/'+ACH.length,'Succès'],
-    ['⭐','Niv. '+lvlOf()+'/10','Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
+    ['⭐','Niv. '+(lvlOf()<=10?lvlOf()+'/10':lvlOf()),'Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
   ];
   rows.forEach(r=>{const d=document.createElement('div');d.className='scard';d.innerHTML='<div class="v">'+r[1]+'</div><div class="l">'+r[2]+'</div>';g.appendChild(d)});
 }
@@ -4052,7 +4056,7 @@ function renderLb(){
     if(!acctOn()){box.innerHTML='<p style="opacity:.6">☁️ Connecte-toi dans Paramètres pour chercher des joueurs !</p>';return}
     box.innerHTML='<p style="opacity:.6">🔎 Recherche…</p>';
     api('/api/profile?pseudo='+encodeURIComponent(name)).then(j=>{
-      const p=j.p||{},lvl=Math.min(10,Math.floor((p.xp||0)/150)+1);
+      const p=j.p||{},lvl=Math.floor((p.xp||0)/150)+1;
       const laps=Object.keys(p.laps||{}).map(k=>k+': '+(+p.laps[k]).toFixed(2)+' s').join(' • ');
       const d=new Date(p.updated||0);
       box.innerHTML='<div class="lbrow" style="background:rgba(128,128,128,.1);border-radius:10px;padding:8px 6px">'+
