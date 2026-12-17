@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>calcul.com – Jeux de conduite</title>
-<meta name="claude:search" content="Site de jeux de conduite arcade jouables dans le navigateur : Autoroute (esquiver le trafic), Circuit (4 tracés contre des adversaires) et Aventure (monde ouvert organique immense : routes sinueuses, ponts, rivières, biomes variés, radars, police, carburant, garage). 35 véhicules à débloquer. Menu à onglets : Jeux, Garage, Succès, Sauvegarde.">
+<meta name="claude:search" content="Site de jeux de conduite arcade jouables dans le navigateur : Autoroute (esquiver le trafic), Circuit (4 tracés contre des adversaires) et Aventure (monde ouvert organique immense : routes sinueuses, ponts, rivières, biomes variés, radars, police, carburant, garage). 65 véhicules à débloquer. Menu à onglets : Jeux, Garage, Succès, Sauvegarde.">
 <style>
 :root{--bg:#f4f4f0;--fg:#1a1a1a;--card:#fff;--ac:#e5484d;--road:#4a4d55;--grass:#5fa35f;--line:#d8d8d0;--sand:#e2c792;--ice:#cde8f6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#eee;--card:#22242b;--road:#2c2e35;--grass:#2f5a2f;--line:#33353d;--sand:#7a6236;--ice:#28465c}}
@@ -27,7 +27,7 @@ p{margin:4px 12px}
 .card b{display:block;font-size:1.2rem;margin:6px 0}
 .card span{font-size:2.4rem}
 #game{display:none;padding:10px;position:relative}
-canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:none}
+canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:none;box-shadow:0 12px 34px rgba(0,0,0,.28)}
 #c{width:min(94vw,calc(66vh*360/560),420px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
 #c.big{width:min(100vw,calc(100vh*360/560));max-width:100vw;box-shadow:0 0 0 rgba(0,0,0,0)}
 #game.big{padding:4px}
@@ -260,7 +260,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="blogo">🏁 calcul.com</div>
   <div class="bbar"><i></i></div>
   <div class="btip" id="bootTip">Chargement du garage…</div>
-  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.5</div>
+  <div style="opacity:.45;font-size:.72rem" id="bootVer">v3.6</div>
 </div>
 <div class="top-btns">
   <button class="icon-btn" id="themeBtn" aria-label="Thème">🌓</button>
@@ -282,7 +282,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
   </div>
   <h1 style="margin-top:18px">Bienvenue, <span id="hPseudo2">Pilote</span> !</h1>
-  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.5</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
+  <p class="sub">Jeux de conduite arcade — <b style="color:var(--ac)">v3.6</b> ⚡lanceur instantané • 🔍recherche • ⚖️fiche technique • 💎finitions • ⛈️orage • 📖histoire</p>
   <div class="tabs" id="tabs">
     <button class="fbtn tb act" data-t="jeux">🎮 Jeux</button>
     <button class="fbtn tb" data-t="garage">🚗 Garage</button>
@@ -396,7 +396,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="tab" id="t-maj" style="display:none">
     <h2>🆕 Mises à jour</h2>
     <p style="opacity:.7;font-size:.85rem">Tout ce qui arrive dans le jeu, de la plus récente à la plus ancienne !</p>
-            <div class="majcard" style="border-color:#f472b6"><h3>v3.5 — ✨ GLOW UP : DIFFICULTÉ LÉGENDAIRE, FIN DU JEU & NOUVELLE PROGRESSION !</h3><ul><li>💀 <b>Nouvelle difficulté LÉGENDAIRE</b> : 1 vie, dégâts ×2, trafic plus rapide, score final ×3 !</li><li>🏆 <b>Vraie fin du jeu</b> : 15 succès + niveau 12 + 12 véhicules + histoire 100 % + record autoroute 3 000 — panneau d'objectifs au menu !</li><li>📈 <b>Nouvelle courbe de niveaux</b> : beaucoup plus d'XP demandée — le jeu se finit maintenant en 3 h minimum !</li><li>💰 Prix des véhicules augmentés de 50 % : économise tes crédits !</li><li>🎨 <b>Glow-up visuel</b> : fond animé, cartes du menu en cascade, lueurs sur les boutons et voitures</li></ul></div><div class="majcard" style="border-color:#22d3ee"><h3>v3.4 — 🎯 DÉFIS QUOTIDIENS, DIFFICULTÉ & ANTI-TRICHE !</h3><ul>
+            <div class="majcard" style="border-color:#34d399"><h3>v3.6 — 🔍 GRAND NETTOYAGE & 🌟 GRAPHISMES AMÉLIORÉS !</h3><ul><li>🧹 <b>Grand ménage des textes</b> : « Champion du 3D » devient « Champion du Rétro », les succès parlent du bon mode, l'objectif de niveau aligné sur 12, la fiche du jeu annonce 65 véhicules (le vrai nombre !)</li><li>🌑 <b>Ombres des voitures</b> dans les 3 modes : les caisses se posent vraiment sur la route, plus de relief !</li><li>🎞️ <b>Vignette cinéma</b> : coins de l'écran légèrement assombris — look de jeu pro</li><li>🛣️ <b>Asphalte détaillé</b> qui défile + <b>lignes de vitesse</b> quand tu boostes en Autoroute</li><li>🌊 <b>Vagues animées</b> sur l'océan de l'Aventure + ombre élégante autour du terrain de jeu</li></ul></div><div class="majcard" style="border-color:#f472b6"><h3>v3.5 — ✨ GLOW UP : DIFFICULTÉ LÉGENDAIRE, FIN DU JEU & NOUVELLE PROGRESSION !</h3><ul><li>💀 <b>Nouvelle difficulté LÉGENDAIRE</b> : 1 vie, dégâts ×2, trafic plus rapide, score final ×3 !</li><li>🏆 <b>Vraie fin du jeu</b> : 15 succès + niveau 12 + 12 véhicules + histoire 100 % + record autoroute 3 000 — panneau d'objectifs au menu !</li><li>📈 <b>Nouvelle courbe de niveaux</b> : beaucoup plus d'XP demandée — le jeu se finit maintenant en 3 h minimum !</li><li>💰 Prix des véhicules augmentés de 50 % : économise tes crédits !</li><li>🎨 <b>Glow-up visuel</b> : fond animé, cartes du menu en cascade, lueurs sur les boutons et voitures</li></ul></div><div class="majcard" style="border-color:#22d3ee"><h3>v3.4 — 🎯 DÉFIS QUOTIDIENS, DIFFICULTÉ & ANTI-TRICHE !</h3><ul>
   <li>🎯 <b>3 défis par jour</b> au menu : frôlements, livraisons sans dégât, victoires, turbos… avec des 💰 à récupérer !</li>
   <li>🎚️ <b>Difficulté réglable</b> dans Paramètres : Facile 🟢, Normal 🙂, Difficile 🔴 et 🔥 HARDCORE (Autoroute : 1 vie, score ×2) !</li>
   <li>⭐ <b>Niveaux infinis récompensés</b> : +2 000 💰 tous les 5 niveaux au-dessus du niveau 10.</li>
@@ -896,7 +896,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       if(bt)bt.innerHTML='⚠️ Erreur de démarrage : <b>'+String(bootErr).slice(0,140)+'</b><br><small>Fais une capture d\'écran et envoie-la !</small>';
     }catch(e2){}
   },true);
-  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.5 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
+  function hideBoot(){try{const b=document.getElementById('boot');if(b&&!bootErr){const bv=document.getElementById('bootVer');if(bv)bv.textContent='v3.6 • prêt en '+Math.round(performance.now()-bootT0)+' ms';b.style.opacity='0';b.style.pointerEvents='none';setTimeout(function(){try{b.style.display='none'}catch(e){}},250)}}catch(e){}}
   setTimeout(hideBoot,150);
   document.addEventListener('keydown',hideBoot,{once:true});
   document.addEventListener('click',hideBoot,{once:true});
@@ -1433,6 +1433,11 @@ function drawParts(){
   ctx.globalAlpha=1;floatTxt=floatTxt.filter(f=>f.l>0);
 }
 
+let VIG=null;
+function vignette(){
+  if(!VIG){VIG=document.createElement('canvas');VIG.width=360;VIG.height=560;const v=VIG.getContext('2d');const g=v.createRadialGradient(180,280,190,180,280,430);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,8,18,.32)');v.fillStyle=g;v.fillRect(0,0,360,560)}
+  ctx.drawImage(VIG,0,0);
+}
 let mine=effP(PICKS[SV.sel]&&isOwned(PICKS[SV.sel])?PICKS[SV.sel]:PICKS[0]);
 let curFilter='all';
 const pk=document.getElementById('pick');
@@ -1505,9 +1510,9 @@ const ACH=[
  {id:'a23',t:'Champion des circuits',d:'Gagne sur les 4 circuits différents',xp:450,ok:()=>['oval','gp','desert','ice'].every(k=>st('win_'+k)>=1)},
  {id:'a24',t:'Frôleur fou',d:'Réussis 15 frôlements en Autoroute',xp:180,ok:()=>st('near')>=15},
  {id:'a25',t:'Maître du boost',d:'Active 25 turbos / plaques boost',xp:160,ok:()=>st('boost')>=25},
- {id:'a26',t:'Ramasseur d’or',d:'Ramasse 50 pièces en Test 3D',xp:150,ok:()=>st('coins')>=50},
- {id:'a27',t:'Grand routier',d:'Parcours 5 km en Test 3D',xp:200,ok:()=>st('dist')>=5000},
- {id:'a28',t:'As de la 3D',d:'Score de 100 en Test 3D',xp:250,ok:()=>(SV.best.r3d||0)>=100}
+ {id:'a26',t:'Ramasseur d’or',d:'Ramasse 50 pièces en Mode Rétro',xp:150,ok:()=>st('coins')>=50},
+ {id:'a27',t:'Grand routier',d:'Parcours 5 km en Mode Rétro',xp:200,ok:()=>st('dist')>=5000},
+ {id:'a28',t:'As du Rétro',d:'Score de 100 en Mode Rétro',xp:250,ok:()=>(SV.best.r3d||0)>=100}
 ];
 
 function checkAch(){
@@ -3638,6 +3643,7 @@ function aventure(){
         const og=ctx.createLinearGradient(0,8650,0,9600);
         og.addColorStop(0,'#38bdf8');og.addColorStop(0.25,'#2563eb');og.addColorStop(1,'#1e3a8a');
         ctx.fillStyle=og;ctx.fillRect(minX,8650,viewW+pad*2,960);
+        ctx.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<6;i++){const wy=8700+((tick*.7+i*160)%900);ctx.fillRect(minX,wy,viewW+pad*2,4)}
         // Écume animée des vagues
         ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=4;ctx.beginPath();
         for(let wx=Math.floor(minX/60)*60;wx<=maxX;wx+=60){
@@ -3753,16 +3759,17 @@ function aventure(){
         const nx=n.x-Math.sin(n.a)*n.laneOff,ny=n.y+Math.cos(n.a)*n.laneOff;
         if(nx<minX||nx>maxX||ny<minY||ny>maxY)return;
         const d=STY[n.st],z=Math.min(34/d.h,22/d.w);
-        ctx.save();ctx.translate(nx,ny);ctx.rotate(n.a+Math.PI/2);ctx.scale(z,z);car(0,0,d.w,d.h,n.col,{st:n.st,brake:n.wait>0});ctx.restore();
+        ctx.save();ctx.translate(nx,ny);ctx.rotate(n.a+Math.PI/2);ctx.scale(z,z);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(2,3,d.w*.55,d.h*.55,0,0,7);ctx.fill();car(0,0,d.w,d.h,n.col,{st:n.st,brake:n.wait>0});ctx.restore();
       });
       cops.forEach(cp=>{
         if(cp.x<minX||cp.x>maxX||cp.y<minY||cp.y>maxY)return;
         const d=STY.police,z=Math.min(34/d.h,22/d.w);
-        ctx.save();ctx.translate(cp.x,cp.y);ctx.rotate(cp.a+Math.PI/2);ctx.scale(z,z);car(0,0,d.w,d.h,'#1d4ed8',{st:'police'});ctx.restore();
+        ctx.save();ctx.translate(cp.x,cp.y);ctx.rotate(cp.a+Math.PI/2);ctx.scale(z,z);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(2,3,d.w*.55,d.h*.55,0,0,7);ctx.fill();car(0,0,d.w,d.h,'#1d4ed8',{st:'police'});ctx.restore();
       });
       {
         const d=STY[mine.st],z=Math.min(36/d.h,22/d.w);
         ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a+Math.PI/2);ctx.scale(z,z);
+        ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(2,3,d.w*.55,d.h*.55,0,0,7);ctx.fill();
         car(0,0,d.w,d.h,pCol,{st:mine.st,player:1,brake:!!K.ArrowDown||(!K.ArrowUp&&c.v>2.5),rev:!!K.ArrowDown,blink:(K.ArrowLeft?-1:0)+(K.ArrowRight?1:0)});
         ctx.restore();
       }
@@ -3853,6 +3860,7 @@ function aventure(){
 
       // Particules & textes flottants en coordonnées écran
       drawParts();
+      vignette();
       // Pluie à l'écran + teinte sombre
       if(rainT>0){
         ctx.strokeStyle='rgba(174,214,241,0.5)';ctx.lineWidth=1.4;ctx.beginPath();
@@ -3911,7 +3919,7 @@ function renderHeader(){
   set('hAv',p.avatar);set('hPseudo',p.pseudo);set('hPseudo2',p.pseudo);
   set('hTitle',SV.title||'Nouveau pilote');
   set('hCred',(SV.credits||0).toLocaleString('fr-FR'));
-  const hl=lvlOf();set('hLvl',hl<=10?hl+'/10':String(hl));
+  const hl=lvlOf();set('hLvl',hl<=12?hl+'/12':String(hl));
   try{const hn=document.getElementById('hNet');if(hn){const on=acctOn();hn.style.display=on?'':'none';if(on)hn.title='Connecté à '+apiBase()}}catch(e){}
 }
 function openProfilEdit(){document.querySelector('#tabs .tb[data-t="save"]').click()}
@@ -4008,7 +4016,7 @@ function fmtPlay(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>
 function showFin(){
   const o=document.getElementById('finale');if(!o)return;
   const st2=document.getElementById('finStats');
-  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+(lvlOf()<=10?lvlOf()+'/10':lvlOf())+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
+  if(st2)st2.innerHTML='⏱ Temps joué : '+fmtPlay(SV.playSec||0)+'<br>🏅 Succès : '+achCount()+'/'+ACH.length+' • 🚗 Véhicules : '+(SV.owned||[]).length+'/'+PICKS.length+'<br>⭐ Niveau '+(lvlOf()<=12?lvlOf()+'/12':lvlOf())+' • '+(SV.xp||0)+' XP • 💰 '+(SV.credits||0).toLocaleString('fr-FR');
   o.style.display='flex';snd('win');renderHeader();
 }
 
@@ -4038,12 +4046,12 @@ const PREMIUM_COLS=[
 const SHOP_TITLES=[
   {id:'roi',n:'Roi de la Route',price:1500},
   {id:'tete',n:'Tête Brûlée',price:900},
-  {id:'champ3d',n:'Champion du 3D',price:1400},
+  {id:'champ3d',n:'Champion du Rétro',price:1400},
   {id:'faucon',n:'Faucon du Bitume',price:2500},
   {id:'tycoon',n:'Magnat du Volant',price:4000},
   {id:'legende',n:'Légende Vivante',price:5000}
 ];
-const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',tete:'Tête Brûlée',champ3d:'Champion du 3D',faucon:'Faucon du Bitume',tycoon:'Magnat du Volant',legende:'Légende Vivante'};
+const TITLE_NAME={'':'Nouveau pilote',roi:'Roi de la Route',tete:'Tête Brûlée',champ3d:'Champion du Rétro',faucon:'Faucon du Bitume',tycoon:'Magnat du Volant',legende:'Légende Vivante'};
 function palAll(){return PALETTE.concat((SV.shop&&SV.shop.cols||[]).map(id=>(PREMIUM_COLS.find(p=>p.id===id)||{}).c).filter(Boolean))}
 
 cardsDefer=true;upd();
@@ -4171,7 +4179,7 @@ function renderStats(){
     ['📣',st('horn'),'Klaxons'],['🛣️',best.auto,'Record Autoroute (pts)'],
     ['⏱️',SV.best.lap?SV.best.lap.toFixed(2)+' s':'—','Meilleur tour (Ovale)'],
     ['🚗',isOwned(mine)?mine.n:'—','Véhicule actuel'],['🏅',achCount()+'/'+ACH.length,'Succès'],
-    ['⭐','Niv. '+(lvlOf()<=10?lvlOf()+'/10':lvlOf()),'Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
+    ['⭐','Niv. '+(lvlOf()<=12?lvlOf()+'/12':lvlOf()),'Niveau ('+Math.floor(SV.xp||0)+' XP)'],['💰',(SV.credits||0).toLocaleString('fr-FR'),'Crédits']
   ];
   rows.forEach(r=>{const d=document.createElement('div');d.className='scard';d.innerHTML='<div class="v">'+r[1]+'</div><div class="l">'+r[2]+'</div>';g.appendChild(d)});
 }
@@ -4349,7 +4357,7 @@ renderHeader();
 applyAnim();
 (function(){
   const b=document.getElementById('boot');if(!b)return;
-  const tips=['💡 Astuce : Shift = nitro !','🛞 Passe au showroom pour personnaliser ta voiture','⭐ Mets tes voitures préférées en favori','🌧️ Il pleut parfois en MODE 3D… allume tes phares !','☁️ Connecte ton compte pour retrouver ta progression partout','🪄 Plaque, vitres teintées, bandes : onglet Extras du showroom'];
+  const tips=['💡 Astuce : Shift = nitro !','🛞 Passe au showroom pour personnaliser ta voiture','⭐ Mets tes voitures préférées en favori','🌧️ Il pleut parfois en Mode Rétro… allume tes phares !','☁️ Connecte ton compte pour retrouver ta progression partout','🪄 Plaque, vitres teintées, bandes : onglet Extras du showroom'];
   const bt=document.getElementById('bootTip');if(bt)bt.textContent=tips[Math.floor(Math.random()*tips.length)];
   setTimeout(()=>{b.style.opacity='0';setTimeout(()=>{b.style.display='none'},300)},300);
 })();
@@ -4742,6 +4750,8 @@ function autoroute(){
     ctx.fillStyle='#ddd';for(let y=-60+off;y<560;y+=60){ctx.fillRect(128,y,4,30);ctx.fillRect(228,y,4,30)}
     ctx.fillStyle='#f8fafc';ctx.fillRect(28,-10,3,580);ctx.fillRect(329,-10,3,580);
     ctx.fillStyle='#e5484d';for(let y=-40+off;y<560;y+=40){ctx.fillRect(32,y,2,20);ctx.fillRect(326,y+20,2,20)}
+    ctx.fillStyle='rgba(0,0,0,.05)';for(let y=-120+((off*1.6)%120);y<560;y+=120){ctx.fillRect(58,y,90,50);ctx.fillRect(210,y+60,80,46)}
+    if(!over&&K.Shift&&nitro>0&&K.ArrowUp){ctx.fillStyle='rgba(255,255,255,.13)';for(let i=0;i<7;i++){const ly=((t*26+i*89)%640)-40;ctx.fillRect(46+((i*61)%250),ly,2.5,52)}}
 
     pups.forEach(p=>{
       ctx.fillStyle=p.kind==='nitro'?'#0284c7':p.kind==='shield'?'#7e22ce':'#ca8a04';
@@ -4751,10 +4761,11 @@ function autoroute(){
       ctx.fillText(p.kind==='nitro'?'⚡':p.kind==='shield'?'🛡️':'⭐',p.x,p.y+5);
     });
 
-    en.forEach(e=>{ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rot||0);car(0,0,e.w,e.h,e.col,{st:e.st,brake:e.bk>0,blink:(e.sig>0||e.mv)?e.dir:0});ctx.restore()});
+    en.forEach(e=>{ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rot||0);ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(2.5,4,e.w*.55,e.h*.55,0,0,7);ctx.fill();car(0,0,e.w,e.h,e.col,{st:e.st,brake:e.bk>0,blink:(e.sig>0||e.mv)?e.dir:0});ctx.restore()});
     if(!(inv>0&&Math.floor(inv/5)%2)){
       ctx.save();ctx.translate(px,500);ctx.rotate(spin);if(over)ctx.globalAlpha=Math.max(.3,1-crashT/90);
       if(shield>0){ctx.strokeStyle='rgba(168,85,247,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,Math.max(P.w,P.h)*.65,0,7);ctx.stroke()}
+      ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(2.5,4,P.w*.55,P.h*.55,0,0,7);ctx.fill();
       car(0,0,P.w,P.h,pCol,{st:M.st,player:1,brake:!over&&!K.ArrowUp&&s>cruise+.3,rev:!!K.ArrowDown,blink:(K.ArrowLeft?-1:0)+(K.ArrowRight?1:0)});ctx.restore();
     }
     drawParts();
@@ -4764,6 +4775,7 @@ function autoroute(){
 
     if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash/12+')';ctx.fillRect(0,0,360,560);flash--}
     ctx.restore();
+    vignette();
     if(cd>0){ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(0,230,360,100);ctx.fillStyle='#fff';ctx.font='bold 64px system-ui';ctx.textAlign='center';ctx.fillText(String(Math.ceil(cd/60)),180,300)}
     info.textContent='❤'.repeat(lives)+'  Niv '+lvl+'  •  Score : '+Math.floor(score*HCF)+(HCF>1?' 🔥':'')+'  •  '+Math.round(s*35)+' km/h  •  Record : '+best.auto;
     if(over&&crashT>40){
@@ -4956,14 +4968,15 @@ function circuit(){
 
     ai.forEach(q=>{
       const p=aiPos(q);const d=STY[q.st],z=Math.min(28/d.h,18/d.w);
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.h+Math.PI/2);ctx.scale(z,z);car(0,0,d.w,d.h,q.col,{st:q.st,brake:state==='done'&&q.v>0.001});ctx.restore();
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.h+Math.PI/2);ctx.scale(z,z);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(2,3,d.w*.55,d.h*.55,0,0,7);ctx.fill();car(0,0,d.w,d.h,q.col,{st:q.st,brake:state==='done'&&q.v>0.001});ctx.restore();
     });
 
     const pCol=getCarCol(mine);
     ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a+Math.PI/2);
-    {const d=STY[mine.st],z=Math.min(28/d.h,18/d.w);ctx.scale(z,z);car(0,0,d.w,d.h,pCol,{st:mine.st,player:1,brake:!!K.ArrowDown||(state==='done'&&c.v>0.1),rev:!!K.ArrowDown,blink:(K.ArrowLeft?-1:0)+(K.ArrowRight?1:0)})}
+    {const d=STY[mine.st],z=Math.min(28/d.h,18/d.w);ctx.scale(z,z);ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(2,3,d.w*.55,d.h*.55,0,0,7);ctx.fill();car(0,0,d.w,d.h,pCol,{st:mine.st,player:1,brake:!!K.ArrowDown||(state==='done'&&c.v>0.1),rev:!!K.ArrowDown,blink:(K.ArrowLeft?-1:0)+(K.ArrowRight?1:0)})}
     ctx.restore();
     drawParts();ctx.restore();
+    vignette();
 
     const tm=state==='race'?((now-t0)/1000).toFixed(1):(state==='done'?total.toFixed(1):'0.0');
     info.textContent=tr.name+' • Tour '+Math.min(laps+1,LAPS)+'/'+LAPS+' • Pos '+place+'/4 • '+tm+' s'+(bestLap?' • Rec '+bestLap.toFixed(2)+' s':'');
