@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>calcul.com — chargement…</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#15161a;color:#eee;font-family:system-ui,sans-serif;text-align:center}
+button{background:#e5484d;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer;margin-top:10px}
+#l small{opacity:.6;display:block;margin-top:6px}
+.bar{width:min(260px,70vw);height:8px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin:10px auto 0}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#38bdf8,#f59e0b);transition:width .2s}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.25);border-top-color:#38bdf8;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="l"><span class="spin"></span>Chargement de calcul.com…<div class="bar"><i id="pb"></i></div><small id="pt"></small><small id="lv">Lanceur v7</small></div>
+<script>
+const VURLS=[
+ 'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/version.txt',
+ 'https://cdn.jsdelivr.net/gh/yanis04122012/bb@vibe/showroom-upload-2e128f/version.txt',
+ 'https://raw.githubusercontent.com/yanis04122012/bb/main/version.txt'
+];
+const URLS=[
+ 'https://raw.githubusercontent.com/yanis04122012/bb/vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html',
+ 'https://cdn.jsdelivr.net/gh/yanis04122012/bb@vibe/showroom-upload-2e128f/calcul_jeux_de_conduite_showroom.html',
+ 'https://raw.githubusercontent.com/yanis04122012/bb/main/calcul_jeux_de_conduite_showroom.html',
+ 'https://cdn.jsdelivr.net/gh/yanis04122012/bb@main/calcul_jeux_de_conduite_showroom.html'
+];
+const CK='calcul_game_cache';
+const RACE_MS=1500,VER_TIMEOUT=6000,DL_TIMEOUT=25000;
+const ok=h=>h&&h.length>50000&&h.indexOf('mode3d')>=0;
+function launch(html){
+  /* Remplacement réel de <head> et <body> : le texte de chargement du
+     lanceur disparaît toujours (document.write peut ajouter au lieu de
+     remplacer sur certains navigateurs). Le repli ne s'exécute que si le
+     remplacement lui-même échoue. */
+  let replaced=false,scripts=[];
+  try{
+    const hi=html.indexOf('<head'),he=html.indexOf('</head>');
+    const bi=html.indexOf('<body'),be=html.lastIndexOf('</body>');
+    let head=hi>=0&&he>hi?html.slice(html.indexOf('>',hi)+1,he):'';
+    let body=bi>=0&&be>bi?html.slice(html.indexOf('>',bi)+1,be):html;
+    body=body.replace(/<script[^>]*>([\s\S]*?)<\/script>/g,function(m,code){
+      scripts.push(code);return '';
+    });
+    document.head.innerHTML=head;
+    document.body.innerHTML=body;
+    replaced=true;
+  }catch(e){}
+  if(replaced){
+    scripts.forEach(code=>{
+      try{
+        const s=document.createElement('script');
+        s.textContent=code;
+        document.body.appendChild(s);
+      }catch(e){}
+    });
+  }else{
+    try{document.open();document.write(html);document.close();}catch(e2){
+      document.documentElement.innerHTML=html.slice(html.indexOf('<head'));
+    }
+  }
+  try{document.title='calcul.com'}catch(e){}
+  try{const ol=document.getElementById('l');if(ol&&ol.parentNode)ol.parentNode.removeChild(ol)}catch(e3){}
+}
+function cacheGet(){
+  try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&ok(c.html))return c.html}catch(e){}
+  return null;
+}
+function cacheSet(html){
+  try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),html:html}))}catch(e){}
+}
+function cachedVersion(html){
+  const m=/Jeux de conduite arcade[^<]*<b[^>]*>v(\d+\.\d+)/.exec(html||'');
+  return m?m[1]:'0';
+}
+function cmpVer(a,b){
+  const pa=String(a||'0').split('.').map(Number),pb=String(b||'0').split('.').map(Number);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){const d=(pa[i]||0)-(pb[i]||0);if(d)return d<0?-1:1}
+  return 0;
+}
+function withTimeout(p,ms){
+  return new Promise((res,rej)=>{
+    const t=setTimeout(()=>rej(new Error('timeout')),ms);
+    p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)});
+  });
+}
+function bust(u){try{return u+(u.indexOf('?')>=0?'&':'?')+'t='+Date.now()}catch(e){return u}}
+function fetchTO(u,ms){
+  u=bust(u);
+  const c=('AbortController' in window)?new AbortController():null;
+  const t=setTimeout(()=>{try{if(c)c.abort()}catch(e){}},ms);
+  return fetch(u,{cache:'no-store',signal:c?c.signal:undefined}).finally(()=>clearTimeout(t));
+}
+function setProg(got,total){
+  try{
+    const pb=document.getElementById('pb'),pt=document.getElementById('pt');
+    if(total>0){const p2=Math.min(100,Math.round(got/total*100));if(pb)pb.style.width=p2+'%';if(pt)pt.textContent='⬇️ '+p2+'%  ('+Math.round(got/1024)+' Ko / '+Math.round(total/1024)+' Ko)'}
+    else if(pt)pt.textContent='⬇️ '+Math.round(got/1024)+' Ko…';
+  }catch(e){}
+}
+async function dl(u){
+  const r=await fetchTO(u,DL_TIMEOUT);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  let html=null;
+  try{
+    const total=+r.headers.get('content-length')||0;
+    if(r.body&&r.body.getReader&&typeof TextDecoder!=='undefined'){
+      const rd=r.body.getReader(),dec=new TextDecoder();let got=0,out='';
+      while(true){const st=await rd.read();if(st.done)break;got+=st.value.length;out+=dec.decode(st.value,{stream:true});setProg(got,total)}
+      out+=dec.decode();html=out;
+    }
+  }catch(e){html=null}
+  if(html==null)html=await r.text();
+  return html;
+}
+async function latestVersion(){
+  const attempt=async u=>{
+    const r=await fetchTO(u,VER_TIMEOUT);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const t=(await r.text()).trim();
+    if(!/^\d+\.\d+$/.test(t))throw new Error('format inattendu');
+    return t;
+  };
+  let lastErr=null;
+  for(const u of VURLS){
+    try{return await attempt(u)}catch(e){lastErr=e}
+  }
+  throw lastErr||new Error('version indisponible');
+}
+function setStat(msg){
+  try{const pt=document.getElementById('pt');if(pt&&!pt.textContent.startsWith('⬇️'))pt.textContent=msg}catch(e){}
+}
+async function bgUpdate(cached){
+  try{
+    const lv=await withTimeout(latestVersion(),15000);
+    if(!lv||lv===cachedVersion(cached))return;
+    for(const u of URLS){
+      try{
+        const html=await withTimeout(dl(u),DL_TIMEOUT);
+        if(!ok(html))throw new Error('version incomplète');
+        const hv=cachedVersion(html);
+        if(cmpVer(hv,cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        if(lv&&cmpVer(hv,lv)<0)throw new Error('CDN pas à jour');
+        cacheSet(html);
+        return;
+      }catch(e){}
+    }
+  }catch(e){}
+}
+const cached=cacheGet();
+if(cached){
+  (async function(){
+    let lv=null;
+    setStat('🔎 Vérification de la mise à jour…');
+    try{lv=await withTimeout(latestVersion(),RACE_MS)}catch(e){}
+    if(lv===null){
+      launch(cached);
+      bgUpdate(cached);
+      return;
+    }
+    if(lv===cachedVersion(cached)){launch(cached);return}
+    setStat('⬇️ Nouvelle version v'+lv+' !');
+    for(const u of URLS){
+      try{
+        const html=await withTimeout(dl(u),DL_TIMEOUT);
+        if(!ok(html))throw new Error('version incomplète');
+        const hv=cachedVersion(html);
+        if(cmpVer(hv,cachedVersion(cached))<0)throw new Error('version plus ancienne');
+        if(lv&&cmpVer(hv,lv)<0)throw new Error('CDN pas à jour');
+        cacheSet(html);launch(html);return;
+      }catch(e){}
+    }
+    launch(cached);
+    bgUpdate(cached);
+  })();
+}else{
+  (async function(){
+    for(const u of URLS){
+      try{
+        const html=await withTimeout(dl(u),DL_TIMEOUT);
+        if(!ok(html))throw new Error('version incomplète');
+        cacheSet(html);launch(html);return;
+      }catch(e){}
+    }
+    document.getElementById('l').innerHTML='❌ Impossible de charger le jeu.<br>Vérifie ta connexion Internet puis réessaie.<br><button onclick="location.reload()">🔄 Réessayer</button>';
+  })();
+}
+</script>
+</body>
+</html>

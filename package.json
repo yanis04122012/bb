@@ -1,0 +1,13 @@
+{
+  "name": "calcul-serveur",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur calcul.com : comptes, sauvegarde en ligne, classements",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
